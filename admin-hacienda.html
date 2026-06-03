@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulo Hacienda Potosí — Administración</title>
+<link rel="stylesheet" href="css/design-tokens.css">
+<link rel="stylesheet" href="css/admin-hacienda.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+<div class="sidebar-overlay" id="overlay-sidebar"></div>
+<div class="panel-overlay" id="overlay-panel"></div>
+
+<div class="app">
+
+<!-- ══════════════════════════════════
+     SIDEBAR
+══════════════════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar__logo">
+    <img src="assets/images/logo.png" alt="Hacienda Potosí" class="sidebar__logo-img">
+    <div class="sidebar__logo-text">
+      <span class="sidebar__logo-name">Hacienda Potosí</span>
+      <span class="sidebar__logo-sub">Módulo Operativo</span>
+    </div>
+  </div>
+
+  <a href="dashboard.html" class="sidebar__back">
+    <i data-lucide="arrow-left"></i> Volver al Dashboard
+  </a>
+
+  <nav class="sidebar__nav">
+    <span class="sidebar__section-label">Operación</span>
+    <a class="nav-item active" data-view="v-dashboard" href="#">
+      <i data-lucide="layout-dashboard"></i> Dashboard Hacienda
+    </a>
+    <a class="nav-item" data-view="v-reservas" href="#">
+      <i data-lucide="calendar-check"></i> Reservas
+      <span class="badge">5</span>
+    </a>
+    <a class="nav-item" data-view="v-calendario" href="#">
+      <i data-lucide="calendar-days"></i> Calendario
+    </a>
+    <a class="nav-item" data-view="v-huespedes" href="#">
+      <i data-lucide="users"></i> Huéspedes
+    </a>
+    <a class="nav-item" data-view="v-actividades" href="#">
+      <i data-lucide="tree-pine"></i> Actividades
+    </a>
+
+    <span class="sidebar__section-label">Logística</span>
+    <a class="nav-item" data-view="v-transporte" href="#">
+      <i data-lucide="truck"></i> Transporte Willys
+    </a>
+    <a class="nav-item" data-view="v-personal" href="#">
+      <i data-lucide="user-check"></i> Personal
+    </a>
+    <a class="nav-item" data-view="v-inventario" href="#">
+      <i data-lucide="package"></i> Inventario
+    </a>
+    <a class="nav-item" data-view="v-mantenimiento" href="#">
+      <i data-lucide="wrench"></i> Mantenimiento
+    </a>
+
+    <span class="sidebar__section-label">Administración</span>
+    <a class="nav-item" data-view="v-finanzas" href="#">
+      <i data-lucide="wallet"></i> Finanzas
+    </a>
+    <a class="nav-item" data-view="v-galeria" href="#">
+      <i data-lucide="image"></i> Galería
+    </a>
+    <a class="nav-item" data-view="v-config" href="#">
+      <i data-lucide="settings"></i> Configuración
+    </a>
+  </nav>
+
+  <div class="sidebar__footer">
+    <div class="sidebar__user">
+      <div class="sidebar__avatar">AS</div>
+      <div class="sidebar__user-info">
+        <p class="sidebar__user-name">Administrador</p>
+        <p class="sidebar__user-role">Super Admin</p>
+      </div>
+      <i data-lucide="log-out" style="width:14px;height:14px;color:rgba(255,255,255,.32);cursor:pointer"></i>
+    </div>
+  </div>
+</aside>
+
+<!-- ══════════════════════════════════
+     TOPBAR
+══════════════════════════════════ -->
+<header class="topbar">
+  <div class="topbar__left">
+    <button class="topbar__hamburger" id="hamburger-btn">
+      <i data-lucide="menu" style="width:18px;height:18px"></i>
+    </button>
+    <div class="topbar__breadcrumb">
+      <a href="dashboard.html">Dashboard</a>
+      <span class="topbar__breadcrumb-sep">/</span>
+      <span class="topbar__title" id="topbar-title">Dashboard Hacienda</span>
+    </div>
+    <div class="topbar__search">
+      <i data-lucide="search"></i>
+      <input type="text" placeholder="Buscar reservas, huéspedes...">
+    </div>
+  </div>
+  <div class="topbar__right">
+    <button class="topbar__icon-btn" title="Notificaciones">
+      <i data-lucide="bell" style="width:16px;height:16px"></i>
+      <span class="topbar__notif-dot"></span>
+    </button>
+    <div class="topbar__divider"></div>
+    <div class="topbar__profile">
+      <div class="topbar__profile-av">AS</div>
+      <i data-lucide="chevron-down" style="width:13px;height:13px;color:var(--color-texto-muted)"></i>
+    </div>
+  </div>
+</header>
+
+<!-- ══════════════════════════════════
+     MAIN
+══════════════════════════════════ -->
+<main class="main" id="main-content">
+
+<!-- ══ VISTA 1: DASHBOARD ══ -->
+<div class="view active" id="v-dashboard">
+  <div class="ph">
+    <div class="ph__left">
+      <span class="ph__eyebrow">— Hacienda Potosí · Quimbaya, Quindío —</span>
+      <h1 class="ph__title">Estado Operativo Hoy</h1>
+    </div>
+    <div class="ph__actions">
+      <button class="btn btn--outline btn--sm"><i data-lucide="download"></i> Reporte</button>
+      <button class="btn btn--primary btn--sm" onclick="openModal('modal-reserva')"><i data-lucide="plus"></i> Nueva Reserva</button>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi-card" style="--kpi-color:#2F4F3E">
+      <div class="kpi-icon"><i data-lucide="calendar-check"></i></div>
+      <div class="kpi-body">
+        <span class="kpi-label">Reservas activas</span>
+        <div class="kpi-value">12</div>
+        <div class="kpi-trend kpi-trend--up"><i data-lucide="trending-up"></i> +3 este mes</div>
+      </div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:#B08D57;--kpi-icon-bg:rgba(176,141,87,.1);--kpi-svg:#8C6D3F">
+      <div class="kpi-icon"><i data-lucide="wallet"></i></div>
+      <div class="kpi-body">
+        <span class="kpi-label">Ingresos del mes</span>
+        <div class="kpi-value">$12,4M</div>
+        <div class="kpi-trend kpi-trend--up"><i data-lucide="trending-up"></i> +8%</div>
+      </div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:#556B2F;--kpi-icon-bg:rgba(85,107,47,.1);--kpi-svg:#556B2F">
+      <div class="kpi-icon"><i data-lucide="percent"></i></div>
+      <div class="kpi-body">
+        <span class="kpi-label">Ocupación</span>
+        <div class="kpi-value">92%</div>
+        <div class="kpi-trend kpi-trend--neutral"><i data-lucide="minus"></i> Sin variación</div>
+      </div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:#2D6A4F;--kpi-icon-bg:rgba(45,106,79,.1);--kpi-svg:#2D6A4F">
+      <div class="kpi-icon"><i data-lucide="tree-pine"></i></div>
+      <div class="kpi-body">
+        <span class="kpi-label">Actividades hoy</span>
+        <div class="kpi-value">4</div>
+        <div class="kpi-trend kpi-trend--up"><i data-lucide="trending-up"></i> +1 vs ayer</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Próximos eventos -->
+  <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr)">
+    <div class="kpi-card" style="--kpi-color:#2D6A4F;--kpi-icon-bg:rgba(45,106,79,.1);--kpi-svg:#2D6A4F">
+      <div class="kpi-icon"><i data-lucide="log-in"></i></div>
+      <div class="kpi-body">
+        <span class="kpi-label">Próx. check-ins</span>
+        <div class="kpi-value" style="font-size:1.2rem">2 hoy · 3 mañana</div>
+      </div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:#C0392B;--kpi-icon-bg:rgba(192,57,43,.1);--kpi-svg:#C0392B">
+      <div class="kpi-icon"><i data-lucide="log-out"></i></div>
+      <div class="kpi-body">
+        <span class="kpi-label">Próx. check-outs</span>
+        <div class="kpi-value" style="font-size:1.2rem">1 hoy · 2 mañana</div>
+      </div>
+    </div>
+    <div class="kpi-card" style="--kpi-color:#556B2F;--kpi-icon-bg:rgba(85,107,47,.1);--kpi-svg:#556B2F">
+      <div class="kpi-icon"><i data-lucide="zap"></i></div>
+      <div class="kpi-body">
+        <span class="kpi-label">Experiencias semana</span>
+        <div class="kpi-value" style="font-size:1.2rem">9 programadas</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-main-side--wide" style="margin-bottom:1.25rem">
+    <!-- Estado finca -->
+    <div>
+      <div class="section-label">Estado actual de la finca</div>
+      <div class="finca-status-card" style="margin-bottom:1rem">
+        <div class="finca-status-card__bg" style="background-image:url('assets/images/hacienda-hero.jpg')"></div>
+        <div class="finca-status-card__overlay"></div>
+        <div class="finca-status-card__content">
+          <p class="finca-status-card__label">Hoy · Operación normal</p>
+          <h2 class="finca-status-card__title">Hacienda Potosí está activa<br>con 11 de 14 huéspedes</h2>
+          <div class="finca-status-stats">
+            <div class="finca-stat"><div class="finca-stat__val">14</div><div class="finca-stat__lbl">Cap. total</div></div>
+            <div class="finca-stat"><div class="finca-stat__val">11</div><div class="finca-stat__lbl">Alojados</div></div>
+            <div class="finca-stat"><div class="finca-stat__val">4/5</div><div class="finca-stat__lbl">Hab. ocupadas</div></div>
+            <div class="finca-stat"><div class="finca-stat__val">1</div><div class="finca-stat__lbl">Hab. libre</div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section-label">Habitaciones</div>
+      <div class="rooms-grid">
+        <div class="room-card room-card--ocupada">
+          <div class="room-card__icon"><i data-lucide="bed" style="width:18px;height:18px"></i></div>
+          <div class="room-card__name">Hab. Principal</div>
+          <div class="room-card__guest">Familia García · 4 per.</div>
+        </div>
+        <div class="room-card room-card--ocupada">
+          <div class="room-card__icon"><i data-lucide="bed" style="width:18px;height:18px"></i></div>
+          <div class="room-card__name">Hab. Verde</div>
+          <div class="room-card__guest">Rodríguez · 3 per.</div>
+        </div>
+        <div class="room-card room-card--ocupada">
+          <div class="room-card__icon"><i data-lucide="bed" style="width:18px;height:18px"></i></div>
+          <div class="room-card__name">Hab. Cafetal</div>
+          <div class="room-card__guest">López · 2 per.</div>
+        </div>
+        <div class="room-card room-card--ocupada">
+          <div class="room-card__icon"><i data-lucide="bed" style="width:18px;height:18px"></i></div>
+          <div class="room-card__name">Hab. Mirador</div>
+          <div class="room-card__guest">Martínez · 2 per.</div>
+        </div>
+        <div class="room-card room-card--libre">
+          <div class="room-card__icon"><i data-lucide="bed" style="width:18px;height:18px"></i></div>
+          <div class="room-card__name">Hab. Jardín</div>
+          <div class="room-card__guest">Disponible</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alertas + actividad -->
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <div class="sc">
+        <div class="sc__head">
+          <span class="sc__title"><i data-lucide="alert-circle"></i> Alertas</span>
+          <span style="font-size:.6rem;font-weight:700;background:var(--color-error-bg);color:var(--color-error);padding:.15rem .5rem;border-radius:var(--radius-full);border:1px solid var(--color-error-border)">2 urgentes</span>
+        </div>
+        <div class="sc__body" style="display:flex;flex-direction:column;gap:.5rem;padding-top:.85rem">
+          <div class="alert-item alert-item--err">
+            <div class="alert-item__icon"><i data-lucide="coffee"></i></div>
+            <div class="alert-item__body">
+              <p class="alert-item__title">Desayuno sin asignar</p>
+              <p class="alert-item__desc">Reserva #HP-089 · mañana 7:00 AM</p>
+            </div>
+            <span class="alert-item__meta">Urgente</span>
+          </div>
+          <div class="alert-item alert-item--warn">
+            <div class="alert-item__icon"><i data-lucide="user-x"></i></div>
+            <div class="alert-item__body">
+              <p class="alert-item__title">Actividad sin guía</p>
+              <p class="alert-item__desc">Senderismo · 18 jul · 09:00</p>
+            </div>
+            <span class="alert-item__meta">2 días</span>
+          </div>
+          <div class="alert-item alert-item--warn">
+            <div class="alert-item__icon"><i data-lucide="package"></i></div>
+            <div class="alert-item__body">
+              <p class="alert-item__title">Inventario bajo</p>
+              <p class="alert-item__desc">Amenities · 3 días de stock</p>
+            </div>
+            <span class="alert-item__meta">Hoy</span>
+          </div>
+          <div class="alert-item alert-item--warn">
+            <div class="alert-item__icon"><i data-lucide="wrench"></i></div>
+            <div class="alert-item__body">
+              <p class="alert-item__title">Mantenimiento pendiente</p>
+              <p class="alert-item__desc">Piscina · Revisión programada</p>
+            </div>
+            <span class="alert-item__meta">Hoy</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sc">
+        <div class="sc__head">
+          <span class="sc__title"><i data-lucide="activity"></i> Actividad del día</span>
+        </div>
+        <div class="sc__body" style="padding-top:.9rem">
+          <div class="timeline">
+            <div class="tl-item">
+              <div class="tl-item__left"><div class="tl-icon tl-icon--ok"><i data-lucide="log-in"></i></div><div class="tl-line"></div></div>
+              <div class="tl-body"><div class="tl-header"><span class="tl-title">Check-in Familia García</span><span class="tl-time">10:30</span></div><p class="tl-desc">Hab. Principal · 4 personas</p></div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-item__left"><div class="tl-icon tl-icon--gold"><i data-lucide="banknote"></i></div><div class="tl-line"></div></div>
+              <div class="tl-body"><div class="tl-header"><span class="tl-title">Pago recibido</span><span class="tl-time">11:15</span></div><p class="tl-desc">$850.000 · Anticipo reserva #HP-092</p></div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-item__left"><div class="tl-icon tl-icon--verde"><i data-lucide="map"></i></div><div class="tl-line"></div></div>
+              <div class="tl-body"><div class="tl-header"><span class="tl-title">Cabalgata programada</span><span class="tl-time">14:00</span></div><p class="tl-desc">6 participantes · Guía: Carlos</p></div>
+            </div>
+            <div class="tl-item">
+              <div class="tl-item__left"><div class="tl-icon tl-icon--warn"><i data-lucide="star"></i></div></div>
+              <div class="tl-body"><div class="tl-header"><span class="tl-title">Observatorio estrellas</span><span class="tl-time">20:00</span></div><p class="tl-desc">8 personas · Sin guía confirmado</p></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /v-dashboard -->
+
+<!-- ══ VISTA 2: RESERVAS ══ -->
+<div class="view" id="v-reservas">
+  <div class="ph">
+    <div class="ph__left">
+      <span class="ph__eyebrow">— Gestión de Reservas —</span>
+      <h1 class="ph__title">Reservas · Hacienda Potosí</h1>
+    </div>
+    <div class="ph__actions">
+      <button class="btn btn--outline btn--sm"><i data-lucide="download"></i> Exportar</button>
+      <button class="btn btn--primary btn--sm" onclick="openModal('modal-reserva')"><i data-lucide="plus"></i> Nueva Reserva</button>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-tab active" data-filter="todas">Todas <span class="n">(12)</span></button>
+    <button class="filter-tab" data-filter="confirmadas">Confirmadas <span class="n">(7)</span></button>
+    <button class="filter-tab" data-filter="pendientes">Pendientes <span class="n">(3)</span></button>
+    <button class="filter-tab" data-filter="canceladas">Canceladas <span class="n">(1)</span></button>
+    <button class="filter-tab" data-filter="finalizadas">Finalizadas <span class="n">(1)</span></button>
+    <div style="margin-left:auto;display:flex;gap:.4rem">
+      <div class="topbar__search" style="max-width:220px"><i data-lucide="search"></i><input type="text" placeholder="Buscar..."></div>
+    </div>
+  </div>
+
+  <div class="sc">
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th>Código</th><th>Cliente</th><th>Ingreso</th><th>Salida</th>
+            <th>Personas</th><th>Estado</th><th>Valor</th><th style="text-align:center">Acciones</th>
+          </tr>
+        </thead>
+        <tbody id="reservas-tbody">
+          <tr onclick="openResDetail('HP-089')" style="cursor:pointer">
+            <td><span class="cell-mono">#HP-089</span></td>
+            <td><div style="display:flex;align-items:center;gap:.55rem"><div class="av">MG</div><div><div class="cell-name">María García</div><div class="cell-sub">+57 310 234 5678</div></div></div></td>
+            <td><div class="cell-name">15 jul 2025</div><div class="cell-sub">3:00 PM</div></td>
+            <td><div class="cell-name">18 jul 2025</div><div class="cell-sub">12:00 PM</div></td>
+            <td style="text-align:center;font-weight:600">8</td>
+            <td><span class="badge badge--confirmado">Confirmado</span></td>
+            <td><span class="cell-monto">$2.550.000</span></td>
+            <td><div class="act-group" style="justify-content:center"><button class="act-btn" title="Ver"><i data-lucide="eye"></i></button><button class="act-btn" title="Editar"><i data-lucide="edit-3"></i></button><button class="act-btn" title="Más"><i data-lucide="more-vertical"></i></button></div></td>
+          </tr>
+          <tr onclick="openResDetail('HP-090')" style="cursor:pointer">
+            <td><span class="cell-mono">#HP-090</span></td>
+            <td><div style="display:flex;align-items:center;gap:.55rem"><div class="av avatar--gold">CR</div><div><div class="cell-name">Carlos Rodríguez</div><div class="cell-sub">+57 315 876 5432</div></div></div></td>
+            <td><div class="cell-name">17 jul 2025</div><div class="cell-sub">2:00 PM</div></td>
+            <td><div class="cell-name">20 jul 2025</div><div class="cell-sub">12:00 PM</div></td>
+            <td style="text-align:center;font-weight:600">6</td>
+            <td><span class="badge badge--pendiente">Pendiente</span></td>
+            <td><span class="cell-monto">$2.550.000</span></td>
+            <td><div class="act-group" style="justify-content:center"><button class="act-btn"><i data-lucide="eye"></i></button><button class="act-btn"><i data-lucide="edit-3"></i></button><button class="act-btn"><i data-lucide="more-vertical"></i></button></div></td>
+          </tr>
+          <tr onclick="openResDetail('HP-091')" style="cursor:pointer">
+            <td><span class="cell-mono">#HP-091</span></td>
+            <td><div style="display:flex;align-items:center;gap:.55rem"><div class="av">AL</div><div><div class="cell-name">Ana López</div><div class="cell-sub">+57 320 543 2109</div></div></div></td>
+            <td><div class="cell-name">20 jul 2025</div></td>
+            <td><div class="cell-name">23 jul 2025</div></td>
+            <td style="text-align:center;font-weight:600">10</td>
+            <td><span class="badge badge--confirmado">Confirmado</span></td>
+            <td><span class="cell-monto">$2.550.000</span></td>
+            <td><div class="act-group" style="justify-content:center"><button class="act-btn"><i data-lucide="eye"></i></button><button class="act-btn"><i data-lucide="edit-3"></i></button><button class="act-btn"><i data-lucide="more-vertical"></i></button></div></td>
+          </tr>
+          <tr>
+            <td><span class="cell-mono">#HP-088</span></td>
+            <td><div style="display:flex;align-items:center;gap:.55rem"><div class="av">JP</div><div><div class="cell-name">Juan Pérez</div><div class="cell-sub">+57 318 765 4321</div></div></div></td>
+            <td><div class="cell-name">10 jul 2025</div></td>
+            <td><div class="cell-name">13 jul 2025</div></td>
+            <td style="text-align:center;font-weight:600">5</td>
+            <td><span class="badge badge--finalizado">Finalizado</span></td>
+            <td><span class="cell-monto" style="color:var(--color-texto-muted)">$2.550.000</span></td>
+            <td><div class="act-group" style="justify-content:center"><button class="act-btn"><i data-lucide="eye"></i></button></div></td>
+          </tr>
+          <tr>
+            <td><span class="cell-mono">#HP-087</span></td>
+            <td><div style="display:flex;align-items:center;gap:.55rem"><div class="av">SM</div><div><div class="cell-name">Sara Martínez</div><div class="cell-sub">+57 312 098 7654</div></div></div></td>
+            <td><div class="cell-name">5 jul 2025</div></td>
+            <td><div class="cell-name">8 jul 2025</div></td>
+            <td style="text-align:center;font-weight:600">4</td>
+            <td><span class="badge badge--cancelado">Cancelado</span></td>
+            <td><span class="cell-monto" style="color:var(--color-texto-muted);text-decoration:line-through">$2.550.000</span></td>
+            <td><div class="act-group" style="justify-content:center"><button class="act-btn"><i data-lucide="eye"></i></button></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sc__foot">
+      <span style="font-size:.72rem;color:var(--color-texto-muted)">Mostrando 5 de 12 reservas</span>
+      <button class="btn-link">Ver todas <i data-lucide="arrow-right"></i></button>
+    </div>
+  </div>
+</div><!-- /v-reservas -->
+
+<!-- Panel detalle reserva -->
+<div class="res-detail" id="res-detail-panel">
+  <div class="res-detail__head">
+    <span class="res-detail__head-title" id="res-detail-title">Reserva #HP-089</span>
+    <button class="res-detail__close" onclick="closeResDetail()"><i data-lucide="x"></i></button>
+  </div>
+  <div class="res-detail__body">
+    <div class="res-detail__section">
+      <p class="res-detail__section-title">Datos del huésped</p>
+      <div class="res-detail__row"><span class="res-detail__key">Nombre</span><span class="res-detail__val">María García</span></div>
+      <div class="res-detail__row"><span class="res-detail__key">Teléfono</span><span class="res-detail__val">+57 310 234 5678</span></div>
+      <div class="res-detail__row"><span class="res-detail__key">Correo</span><span class="res-detail__val">m.garcia@email.com</span></div>
+      <div class="res-detail__row"><span class="res-detail__key">Ciudad</span><span class="res-detail__val">Bogotá, Colombia</span></div>
+    </div>
+    <div class="res-detail__section">
+      <p class="res-detail__section-title">Estadía</p>
+      <div class="res-detail__row"><span class="res-detail__key">Ingreso</span><span class="res-detail__val">15 jul 2025 · 3:00 PM</span></div>
+      <div class="res-detail__row"><span class="res-detail__key">Salida</span><span class="res-detail__val">18 jul 2025 · 12:00 PM</span></div>
+      <div class="res-detail__row"><span class="res-detail__key">Noches</span><span class="res-detail__val">3</span></div>
+      <div class="res-detail__row"><span class="res-detail__key">Personas</span><span class="res-detail__val">8</span></div>
+    </div>
+    <div class="res-detail__section">
+      <p class="res-detail__section-title">Actividades contratadas</p>
+      <div class="res-detail__row"><span class="res-detail__key">Cabalgata</span><span class="res-detail__val badge badge--activo badge--no-dot">Confirmada</span></div>
+      <div class="res-detail__row"><span class="res-detail__key">Senderismo</span><span class="res-detail__val badge badge--pendiente badge--no-dot">Pendiente</span></div>
+      <div class="res-detail__row"><span class="res-detail__key">Transporte Willys</span><span class="res-detail__val badge badge--activo badge--no-dot">Incluido</span></div>
+    </div>
+    <div class="res-detail__section">
+      <p class="res-detail__section-title">Financiero</p>
+      <div class="res-detail__row"><span class="res-detail__key">Valor total</span><span class="res-detail__val" style="font-family:var(--font-titulo);font-size:.95rem;color:var(--color-verde-bosque-dark)">$2.550.000</span></div>
+      <div class="res-detail__row"><span class="res-detail__key">Anticipo (30%)</span><span class="res-detail__val badge badge--confirmado badge--no-dot">$765.000 · Pagado</span></div>
+      <div class="res-detail__row"><span class="res-detail__key">Saldo</span><span class="res-detail__val" style="color:var(--color-advertencia);font-weight:700">$1.785.000</span></div>
+    </div>
+    <div class="res-detail__section">
+      <p class="res-detail__section-title">Observaciones</p>
+      <p style="font-size:.78rem;color:var(--color-texto-muted);line-height:1.6">Solicita decoración especial para cumpleaños. Requieren cuna para bebé de 8 meses. Dieta sin gluten para 2 personas.</p>
+    </div>
+    <div class="res-detail__section">
+      <p class="res-detail__section-title">Historial</p>
+      <div class="timeline">
+        <div class="tl-item"><div class="tl-item__left"><div class="tl-icon tl-icon--verde"><i data-lucide="calendar-plus"></i></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-header"><span class="tl-title">Reserva creada</span><span class="tl-time">10 jul</span></div><p class="tl-desc">Por el sistema</p></div></div>
+        <div class="tl-item"><div class="tl-item__left"><div class="tl-icon tl-icon--gold"><i data-lucide="banknote"></i></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-header"><span class="tl-title">Anticipo recibido</span><span class="tl-time">11 jul</span></div><p class="tl-desc">$765.000 · Nequi</p></div></div>
+        <div class="tl-item"><div class="tl-item__left"><div class="tl-icon tl-icon--ok"><i data-lucide="check-circle"></i></div></div><div class="tl-body"><div class="tl-header"><span class="tl-title">Confirmada</span><span class="tl-time">11 jul</span></div><p class="tl-desc">Confirmación enviada al huésped</p></div></div>
+      </div>
+    </div>
+  </div>
+  <div class="res-detail__foot">
+    <button class="btn btn--ghost btn--sm" onclick="closeResDetail()"><i data-lucide="x"></i> Cerrar</button>
+    <button class="btn btn--outline btn--sm"><i data-lucide="edit-3"></i> Editar</button>
+    <button class="btn btn--primary btn--sm"><i data-lucide="send"></i> Enviar confirmación</button>
+  </div>
+</div>
+
+<!-- ══ VISTA 3: CALENDARIO ══ -->
+<div class="view" id="v-calendario">
+  <div class="ph">
+    <div class="ph__left"><span class="ph__eyebrow">— Programación —</span><h1 class="ph__title">Calendario Operativo</h1></div>
+    <div class="ph__actions">
+      <div class="cal-views">
+        <button class="cal-view-btn active">Mensual</button>
+        <button class="cal-view-btn">Semanal</button>
+        <button class="cal-view-btn">Diario</button>
+      </div>
+      <button class="btn btn--primary btn--sm" onclick="openModal('modal-bloqueo')"><i data-lucide="lock"></i> Bloquear fechas</button>
+    </div>
+  </div>
+  <div class="cal-main">
+    <div class="cal-header">
+      <button class="cal-nav-btn" id="cal-prev"><i data-lucide="chevron-left"></i></button>
+      <span class="cal-month-title" id="cal-month-title">Julio 2025</span>
+      <button class="cal-nav-btn" id="cal-next"><i data-lucide="chevron-right"></i></button>
+    </div>
+    <div class="cal-weekdays">
+      <div class="cal-weekday">Dom</div><div class="cal-weekday">Lun</div><div class="cal-weekday">Mar</div>
+      <div class="cal-weekday">Mié</div><div class="cal-weekday">Jue</div><div class="cal-weekday">Vie</div>
+      <div class="cal-weekday">Sáb</div>
+    </div>
+    <div class="cal-grid" id="cal-grid"></div>
+    <div class="cal-legend">
+      <div class="cal-legend-item"><div class="cal-legend-dot" style="background:rgba(45,106,79,.5)"></div> Check-in</div>
+      <div class="cal-legend-item"><div class="cal-legend-dot" style="background:rgba(192,57,43,.5)"></div> Check-out</div>
+      <div class="cal-legend-item"><div class="cal-legend-dot" style="background:rgba(85,107,47,.5)"></div> Actividad</div>
+      <div class="cal-legend-item"><div class="cal-legend-dot" style="background:rgba(176,141,87,.5)"></div> Transporte</div>
+      <div class="cal-legend-item"><div class="cal-legend-dot" style="background:rgba(176,125,32,.5)"></div> Mantenimiento</div>
+      <div class="cal-legend-item"><div class="cal-legend-dot" style="background:rgba(85,85,85,.35)"></div> Bloqueo</div>
+    </div>
+  </div>
+</div><!-- /v-calendario -->
+
+<!-- ══ VISTA 4: HUÉSPEDES ══ -->
+<div class="view" id="v-huespedes">
+  <div class="ph">
+    <div class="ph__left"><span class="ph__eyebrow">— Directorio —</span><h1 class="ph__title">Huéspedes</h1></div>
+    <div class="ph__actions">
+      <div class="topbar__search" style="max-width:240px"><i data-lucide="search"></i><input type="text" placeholder="Buscar huésped..."></div>
+      <button class="btn btn--primary btn--sm" onclick="openModal('modal-huesped')"><i data-lucide="user-plus"></i> Nuevo huésped</button>
+    </div>
+  </div>
+  <div class="huespedes-grid">
+    <div class="huesped-card" onclick="openModal('modal-huesped-detail')">
+      <div class="huesped-card__top"><div class="avatar avatar--lg">MG</div><div class="huesped-card__info"><div class="huesped-card__name">María García</div><div class="huesped-card__city">Bogotá · Colombia</div><span class="badge badge--confirmado badge--no-dot" style="margin-top:.3rem">Activo ahora</span></div></div>
+      <div class="huesped-card__meta"><div class="huesped-card__meta-item"><div class="huesped-card__meta-val">4</div><div>Visitas</div></div><div class="huesped-card__meta-item"><div class="huesped-card__meta-val">15 jul</div><div>Última estadía</div></div><div class="huesped-card__meta-item"><div class="huesped-card__meta-val">4,9★</div><div>Calificación</div></div></div>
+    </div>
+    <div class="huesped-card">
+      <div class="huesped-card__top"><div class="avatar avatar--lg avatar--gold">CR</div><div class="huesped-card__info"><div class="huesped-card__name">Carlos Rodríguez</div><div class="huesped-card__city">Medellín · Colombia</div><span class="badge badge--pendiente badge--no-dot" style="margin-top:.3rem">Próximo</span></div></div>
+      <div class="huesped-card__meta"><div class="huesped-card__meta-item"><div class="huesped-card__meta-val">2</div><div>Visitas</div></div><div class="huesped-card__meta-item"><div class="huesped-card__meta-val">17 jul</div><div>Próxima</div></div><div class="huesped-card__meta-item"><div class="huesped-card__meta-val">5,0★</div><div>Calificación</div></div></div>
+    </div>
+    <div class="huesped-card">
+      <div class="huesped-card__top"><div class="avatar avatar--lg">AL</div><div class="huesped-card__info"><div class="huesped-card__name">Ana López</div><div class="huesped-card__city">Cali · Colombia</div></div></div>
+      <div class="huesped-card__meta"><div class="huesped-card__meta-item"><div class="huesped-card__meta-val">1</div><div>Visitas</div></div><div class="huesped-card__meta-item"><div class="huesped-card__meta-val">20 jul</div><div>Próxima</div></div><div class="huesped-card__meta-item"><div class="huesped-card__meta-val">—</div><div>Calificación</div></div></div>
+    </div>
+    <div class="huesped-card">
+      <div class="huesped-card__top"><div class="avatar avatar--lg">JP</div><div class="huesped-card__info"><div class="huesped-card__name">Juan Pérez</div><div class="huesped-card__city">Manizales · Colombia</div></div></div>
+      <div class="huesped-card__meta"><div class="huesped-card__meta-item"><div class="huesped-card__meta-val">3</div><div>Visitas</div></div><div class="huesped-card__meta-item"><div class="huesped-card__meta-val">13 jul</div><div>Última</div></div><div class="huesped-card__meta-item"><div class="huesped-card__meta-val">4,8★</div><div>Calificación</div></div></div>
+    </div>
+    <div class="huesped-card">
+      <div class="huesped-card__top"><div class="avatar avatar--lg">SM</div><div class="huesped-card__info"><div class="huesped-card__name">Sara Martínez</div><div class="huesped-card__city">Pereira · Colombia</div></div></div>
+      <div class="huesped-card__meta"><div class="huesped-card__meta-item"><div class="huesped-card__meta-val">2</div><div>Visitas</div></div><div class="huesped-card__meta-item"><div class="huesped-card__meta-val">8 jul</div><div>Última</div></div><div class="huesped-card__meta-item"><div class="huesped-card__meta-val">4,7★</div><div>Calificación</div></div></div>
+    </div>
+    <div class="huesped-card">
+      <div class="huesped-card__top"><div class="avatar avatar--lg">RT</div><div class="huesped-card__info"><div class="huesped-card__name">Roberto Torres</div><div class="huesped-card__city">Bucaramanga · Col.</div></div></div>
+      <div class="huesped-card__meta"><div class="huesped-card__meta-item"><div class="huesped-card__meta-val">1</div><div>Visitas</div></div><div class="huesped-card__meta-item"><div class="huesped-card__meta-val">2 jun</div><div>Última</div></div><div class="huesped-card__meta-item"><div class="huesped-card__meta-val">5,0★</div><div>Calificación</div></div></div>
+    </div>
+  </div>
+</div><!-- /v-huespedes -->
+
+<!-- ══ VISTA 5: ACTIVIDADES ══ -->
+<div class="view" id="v-actividades">
+  <div class="ph">
+    <div class="ph__left"><span class="ph__eyebrow">— Experiencias —</span><h1 class="ph__title">Actividades de la Hacienda</h1></div>
+    <div class="ph__actions">
+      <button class="btn btn--primary btn--sm" onclick="openModal('modal-actividad')"><i data-lucide="plus"></i> Nueva actividad</button>
+    </div>
+  </div>
+  <div class="act-grid">
+    <div class="act-card"><div class="act-card__img"><img src="assets/images/exp-cabalgatas.png" alt="Cabalgatas"><div class="act-card__img-overlay"></div><div class="act-card__img-badge"><span class="badge badge--activo badge--no-dot">Activa</span></div></div><div class="act-card__body"><div class="act-card__icon"><i data-lucide="horse" style="width:17px;height:17px"></i></div><div class="act-card__name">Cabalgatas</div><div class="act-card__stats"><div class="act-stat"><i data-lucide="clock"></i> 14:00 – 16:30</div><div class="act-stat"><i data-lucide="users"></i> Máx. 8 pers.</div><div class="act-stat"><i data-lucide="user-check"></i> Guía: Carlos</div></div></div><div class="act-card__footer"><span class="badge badge--activo badge--no-dot">4 reservas hoy</span><button class="btn btn--ghost btn--sm"><i data-lucide="eye"></i> Ver</button></div></div>
+
+    <div class="act-card"><div class="act-card__img"><img src="assets/images/exp-naturaleza.png" alt="Senderismo"><div class="act-card__img-overlay"></div><div class="act-card__img-badge"><span class="badge badge--warn badge--no-dot" style="background:var(--color-advertencia-bg);color:var(--color-advertencia);border-color:var(--color-advertencia-border)">Sin guía</span></div></div><div class="act-card__body"><div class="act-card__icon"><i data-lucide="footprints"></i></div><div class="act-card__name">Senderismo</div><div class="act-card__stats"><div class="act-stat"><i data-lucide="clock"></i> 08:00 – 10:30</div><div class="act-stat"><i data-lucide="users"></i> Máx. 12 pers.</div><div class="act-stat"><i data-lucide="user-x"></i> Sin asignar</div></div></div><div class="act-card__footer"><span class="badge badge--pendiente badge--no-dot">2 reservas</span><button class="btn btn--ghost btn--sm"><i data-lucide="eye"></i> Ver</button></div></div>
+
+    <div class="act-card"><div class="act-card__img"><img src="assets/images/avistamiento.jpg" alt="Aves"><div class="act-card__img-overlay"></div><div class="act-card__img-badge"><span class="badge badge--activo badge--no-dot">Activa</span></div></div><div class="act-card__body"><div class="act-card__icon"><i data-lucide="bird"></i></div><div class="act-card__name">Avistamiento de Aves</div><div class="act-card__stats"><div class="act-stat"><i data-lucide="clock"></i> 06:00 – 08:00</div><div class="act-stat"><i data-lucide="users"></i> Máx. 6 pers.</div><div class="act-stat"><i data-lucide="user-check"></i> Guía: Ana</div></div></div><div class="act-card__footer"><span class="badge badge--disponible badge--no-dot">Sin reservas</span><button class="btn btn--ghost btn--sm"><i data-lucide="eye"></i> Ver</button></div></div>
+
+    <div class="act-card"><div class="act-card__img"><img src="assets/images/imagen de noche editada.png" alt="Estrellas"><div class="act-card__img-overlay"></div><div class="act-card__img-badge"><span class="badge badge--warn badge--no-dot" style="background:var(--color-advertencia-bg);color:var(--color-advertencia);border-color:var(--color-advertencia-border)">Sin guía</span></div></div><div class="act-card__body"><div class="act-card__icon"><i data-lucide="moon"></i></div><div class="act-card__name">Observatorio Estrellas</div><div class="act-card__stats"><div class="act-stat"><i data-lucide="clock"></i> 20:00 – 22:00</div><div class="act-stat"><i data-lucide="users"></i> Máx. 14 pers.</div><div class="act-stat"><i data-lucide="user-x"></i> Sin asignar</div></div></div><div class="act-card__footer"><span class="badge badge--activo badge--no-dot">8 reservas hoy</span><button class="btn btn--ghost btn--sm"><i data-lucide="eye"></i> Ver</button></div></div>
+
+    <div class="act-card"><div class="act-card__img"><img src="assets/images/Imagen con caballo.png" alt="Hamacas"><div class="act-card__img-overlay"></div><div class="act-card__img-badge"><span class="badge badge--activo badge--no-dot">Activa</span></div></div><div class="act-card__body"><div class="act-card__icon"><i data-lucide="sun"></i></div><div class="act-card__name">Zona de Hamacas</div><div class="act-card__stats"><div class="act-stat"><i data-lucide="clock"></i> Todo el día</div><div class="act-stat"><i data-lucide="users"></i> Sin límite</div><div class="act-stat"><i data-lucide="check"></i> Libre acceso</div></div></div><div class="act-card__footer"><span class="badge badge--disponible badge--no-dot">Disponible</span><button class="btn btn--ghost btn--sm"><i data-lucide="eye"></i> Ver</button></div></div>
+
+    <div class="act-card"><div class="act-card__img"><img src="assets/images/hero-bg.jpg" alt="Ping pong"><div class="act-card__img-overlay"></div><div class="act-card__img-badge"><span class="badge badge--activo badge--no-dot">Activa</span></div></div><div class="act-card__body"><div class="act-card__icon"><i data-lucide="gamepad-2"></i></div><div class="act-card__name">Ping Pong & Juegos</div><div class="act-card__stats"><div class="act-stat"><i data-lucide="clock"></i> Todo el día</div><div class="act-stat"><i data-lucide="users"></i> Sin límite</div><div class="act-stat"><i data-lucide="check"></i> Libre acceso</div></div></div><div class="act-card__footer"><span class="badge badge--disponible badge--no-dot">Disponible</span><button class="btn btn--ghost btn--sm"><i data-lucide="eye"></i> Ver</button></div></div>
+  </div>
+</div><!-- /v-actividades -->
+
+<!-- ══ VISTA 6: TRANSPORTE ══ -->
+<div class="view" id="v-transporte">
+  <div class="ph">
+    <div class="ph__left"><span class="ph__eyebrow">— Logística —</span><h1 class="ph__title">Transporte Willys</h1></div>
+    <div class="ph__actions">
+      <button class="btn btn--primary btn--sm" onclick="openModal('modal-transporte')"><i data-lucide="plus"></i> Programar transporte</button>
+    </div>
+  </div>
+  <div class="sc">
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr><th>Reserva</th><th>Cliente</th><th>Fecha</th><th>Hora</th><th>Conductor</th><th>Vehículo</th><th>Destino</th><th>Estado</th><th style="text-align:center">Acciones</th></tr></thead>
+        <tbody>
+          <tr><td><span class="cell-mono">#T-041</span></td><td><div class="cell-name">Familia García</div><div class="cell-sub">#HP-089</div></td><td>15 jul 2025</td><td>2:00 PM</td><td>Miguel A.</td><td><span class="badge badge--activo badge--no-dot">Willys #1</span></td><td>Armenia → Finca</td><td><span class="badge badge--activo">Programado</span></td><td><div class="act-group" style="justify-content:center"><button class="act-btn"><i data-lucide="eye"></i></button><button class="act-btn"><i data-lucide="edit-3"></i></button></div></td></tr>
+          <tr><td><span class="cell-mono">#T-042</span></td><td><div class="cell-name">Carlos Rodríguez</div><div class="cell-sub">#HP-090</div></td><td>17 jul 2025</td><td>1:30 PM</td><td>Pedro L.</td><td><span class="badge badge--activo badge--no-dot">Willys #2</span></td><td>Montenegro → Finca</td><td><span class="badge badge--activo">Programado</span></td><td><div class="act-group" style="justify-content:center"><button class="act-btn"><i data-lucide="eye"></i></button><button class="act-btn"><i data-lucide="edit-3"></i></button></div></td></tr>
+          <tr><td><span class="cell-mono">#T-040</span></td><td><div class="cell-name">Juan Pérez</div><div class="cell-sub">#HP-088</div></td><td>13 jul 2025</td><td>11:00 AM</td><td>Miguel A.</td><td><span class="badge badge--activo badge--no-dot">Willys #1</span></td><td>Finca → Armenia</td><td><span class="badge badge--finalizado">Completado</span></td><td><div class="act-group" style="justify-content:center"><button class="act-btn"><i data-lucide="eye"></i></button></div></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div><!-- /v-transporte -->
+
+<!-- ══ VISTA 7: PERSONAL ══ -->
+<div class="view" id="v-personal">
+  <div class="ph">
+    <div class="ph__left"><span class="ph__eyebrow">— Equipo —</span><h1 class="ph__title">Personal de la Finca</h1></div>
+    <div class="ph__actions"><button class="btn btn--primary btn--sm" onclick="openModal('modal-empleado')"><i data-lucide="user-plus"></i> Agregar empleado</button></div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:1.5rem">
+    <!-- Cocina -->
+    <div>
+      <div class="section-label"><i data-lucide="chef-hat" style="width:13px;height:13px;color:var(--color-dorado-dark)"></i> Cocina</div>
+      <div class="staff-grid">
+        <div class="staff-card"><div class="staff-card__top"><div class="avatar avatar--md">LR</div><div class="staff-card__info"><div class="staff-card__name">Lucía Ríos</div><div class="staff-card__role">Cocinera principal</div></div><span class="badge badge--activo badge--no-dot">Activo</span></div><div class="staff-card__meta"><span class="staff-tag">Cocina</span><span class="staff-tag">Desayuno</span></div><div class="staff-card__foot"><span class="staff-card__turno">Turno: 6AM–2PM</span><span class="staff-card__tel">+57 312 456</span></div></div>
+        <div class="staff-card"><div class="staff-card__top"><div class="avatar avatar--md">PM</div><div class="staff-card__info"><div class="staff-card__name">Pedro Muñoz</div><div class="staff-card__role">Auxiliar cocina</div></div><span class="badge badge--activo badge--no-dot">Activo</span></div><div class="staff-card__meta"><span class="staff-tag">Cocina</span></div><div class="staff-card__foot"><span class="staff-card__turno">Turno: 7AM–3PM</span><span class="staff-card__tel">+57 315 789</span></div></div>
+      </div>
+    </div>
+    <!-- Limpieza -->
+    <div>
+      <div class="section-label"><i data-lucide="sparkles" style="width:13px;height:13px;color:var(--color-dorado-dark)"></i> Limpieza</div>
+      <div class="staff-grid">
+        <div class="staff-card"><div class="staff-card__top"><div class="avatar avatar--md">MA</div><div class="staff-card__info"><div class="staff-card__name">María Arias</div><div class="staff-card__role">Jefe de limpieza</div></div><span class="badge badge--activo badge--no-dot">Activo</span></div><div class="staff-card__meta"><span class="staff-tag">Limpieza</span><span class="staff-tag">Hab.</span></div><div class="staff-card__foot"><span class="staff-card__turno">Turno: 7AM–3PM</span><span class="staff-card__tel">+57 318 234</span></div></div>
+        <div class="staff-card"><div class="staff-card__top"><div class="avatar avatar--md">SC</div><div class="staff-card__info"><div class="staff-card__name">Sandra Castro</div><div class="staff-card__role">Camarera</div></div><span class="badge badge--mant badge--no-dot">Descanso</span></div><div class="staff-card__meta"><span class="staff-tag">Limpieza</span></div><div class="staff-card__foot"><span class="staff-card__turno">Turno: 8AM–4PM</span><span class="staff-card__tel">+57 320 567</span></div></div>
+      </div>
+    </div>
+    <!-- Guías -->
+    <div>
+      <div class="section-label"><i data-lucide="map" style="width:13px;height:13px;color:var(--color-dorado-dark)"></i> Guías</div>
+      <div class="staff-grid">
+        <div class="staff-card"><div class="staff-card__top"><div class="avatar avatar--md">CV</div><div class="staff-card__info"><div class="staff-card__name">Carlos Vargas</div><div class="staff-card__role">Guía senior</div></div><span class="badge badge--activo badge--no-dot">Activo</span></div><div class="staff-card__meta"><span class="staff-tag">Cabalgatas</span><span class="staff-tag">Senderismo</span></div><div class="staff-card__foot"><span class="staff-card__turno">Turno: Variable</span><span class="staff-card__tel">+57 310 890</span></div></div>
+        <div class="staff-card"><div class="staff-card__top"><div class="avatar avatar--md">AM</div><div class="staff-card__info"><div class="staff-card__name">Ana Morales</div><div class="staff-card__role">Guía naturaleza</div></div><span class="badge badge--activo badge--no-dot">Activo</span></div><div class="staff-card__meta"><span class="staff-tag">Aves</span><span class="staff-tag">Estrellas</span></div><div class="staff-card__foot"><span class="staff-card__turno">Turno: Variable</span><span class="staff-card__tel">+57 311 123</span></div></div>
+      </div>
+    </div>
+    <!-- Conductores -->
+    <div>
+      <div class="section-label"><i data-lucide="truck" style="width:13px;height:13px;color:var(--color-dorado-dark)"></i> Conductores</div>
+      <div class="staff-grid">
+        <div class="staff-card"><div class="staff-card__top"><div class="avatar avatar--md">MH</div><div class="staff-card__info"><div class="staff-card__name">Miguel Herrera</div><div class="staff-card__role">Conductor Willys #1</div></div><span class="badge badge--activo badge--no-dot">Activo</span></div><div class="staff-card__meta"><span class="staff-tag">Willys</span><span class="staff-tag">Transporte</span></div><div class="staff-card__foot"><span class="staff-card__turno">Turno: Variable</span><span class="staff-card__tel">+57 316 456</span></div></div>
+        <div class="staff-card"><div class="staff-card__top"><div class="avatar avatar--md">PL</div><div class="staff-card__info"><div class="staff-card__name">Pedro López</div><div class="staff-card__role">Conductor Willys #2</div></div><span class="badge badge--activo badge--no-dot">Activo</span></div><div class="staff-card__meta"><span class="staff-tag">Willys</span></div><div class="staff-card__foot"><span class="staff-card__turno">Turno: Variable</span><span class="staff-card__tel">+57 317 789</span></div></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /v-personal -->
+
+<!-- ══ VISTA 8: INVENTARIO ══ -->
+<div class="view" id="v-inventario">
+  <div class="ph">
+    <div class="ph__left"><span class="ph__eyebrow">— Control —</span><h1 class="ph__title">Inventario</h1></div>
+    <div class="ph__actions"><button class="btn btn--primary btn--sm" onclick="openModal('modal-inventario')"><i data-lucide="plus"></i> Registrar entrada</button></div>
+  </div>
+  <div class="grid-2">
+    <!-- Alimentos -->
+    <div class="sc">
+      <div class="sc__head"><span class="sc__title"><i data-lucide="apple"></i> Alimentos</span><span class="badge badge--warn badge--no-dot" style="background:var(--color-advertencia-bg);color:var(--color-advertencia);border-color:var(--color-advertencia-border)">1 bajo</span></div>
+      <div class="sc__body">
+        <div class="inv-row"><div class="inv-row__left"><div class="inv-row__icon"><i data-lucide="egg"></i></div><div><div class="inv-row__name">Huevos</div><div class="inv-row__cat">Proteína</div></div></div><div class="inv-row__bar-wrap"><div class="inv-row__bar inv-row__bar--ok" style="width:80%"></div></div><div class="inv-row__qty">40 u.</div><div class="inv-row__min">Mín: 12</div></div>
+        <div class="inv-row"><div class="inv-row__left"><div class="inv-row__icon"><i data-lucide="milk"></i></div><div><div class="inv-row__name">Leche</div><div class="inv-row__cat">Lácteo</div></div></div><div class="inv-row__bar-wrap"><div class="inv-row__bar inv-row__bar--low" style="width:25%"></div></div><div class="inv-row__qty" style="color:var(--color-advertencia)">2 lt.</div><div class="inv-row__min">Mín: 6</div></div>
+        <div class="inv-row"><div class="inv-row__left"><div class="inv-row__icon"><i data-lucide="wheat"></i></div><div><div class="inv-row__name">Arepa / Pan</div><div class="inv-row__cat">Carbohidrato</div></div></div><div class="inv-row__bar-wrap"><div class="inv-row__bar inv-row__bar--ok" style="width:70%"></div></div><div class="inv-row__qty">28 u.</div><div class="inv-row__min">Mín: 10</div></div>
+      </div>
+    </div>
+    <!-- Bebidas -->
+    <div class="sc">
+      <div class="sc__head"><span class="sc__title"><i data-lucide="coffee"></i> Bebidas</span><span class="badge badge--activo badge--no-dot">OK</span></div>
+      <div class="sc__body">
+        <div class="inv-row"><div class="inv-row__left"><div class="inv-row__icon"><i data-lucide="coffee"></i></div><div><div class="inv-row__name">Café Colombiano</div><div class="inv-row__cat">Bebida caliente</div></div></div><div class="inv-row__bar-wrap"><div class="inv-row__bar inv-row__bar--ok" style="width:90%"></div></div><div class="inv-row__qty">900 g</div><div class="inv-row__min">Mín: 200g</div></div>
+        <div class="inv-row"><div class="inv-row__left"><div class="inv-row__icon"><i data-lucide="droplets"></i></div><div><div class="inv-row__name">Agua botellada</div><div class="inv-row__cat">Hidratación</div></div></div><div class="inv-row__bar-wrap"><div class="inv-row__bar inv-row__bar--ok" style="width:65%"></div></div><div class="inv-row__qty">24 u.</div><div class="inv-row__min">Mín: 12</div></div>
+        <div class="inv-row"><div class="inv-row__left"><div class="inv-row__icon"><i data-lucide="wine"></i></div><div><div class="inv-row__name">Jugo natural</div><div class="inv-row__cat">Bebida</div></div></div><div class="inv-row__bar-wrap"><div class="inv-row__bar inv-row__bar--ok" style="width:55%"></div></div><div class="inv-row__qty">8 lt.</div><div class="inv-row__min">Mín: 4</div></div>
+      </div>
+    </div>
+    <!-- Aseo -->
+    <div class="sc">
+      <div class="sc__head"><span class="sc__title"><i data-lucide="sparkles"></i> Aseo</span><span class="badge badge--cancelado badge--no-dot">2 críticos</span></div>
+      <div class="sc__body">
+        <div class="inv-row"><div class="inv-row__left"><div class="inv-row__icon"><i data-lucide="shower-head"></i></div><div><div class="inv-row__name">Amenities baño</div><div class="inv-row__cat">Huéspedes</div></div></div><div class="inv-row__bar-wrap"><div class="inv-row__bar inv-row__bar--critical" style="width:15%"></div></div><div class="inv-row__qty" style="color:var(--color-error)">3 kits</div><div class="inv-row__min">Mín: 10</div></div>
+        <div class="inv-row"><div class="inv-row__left"><div class="inv-row__icon"><i data-lucide="soap"></i></div><div><div class="inv-row__name">Jabón líquido</div><div class="inv-row__cat">Limpieza</div></div></div><div class="inv-row__bar-wrap"><div class="inv-row__bar inv-row__bar--critical" style="width:10%"></div></div><div class="inv-row__qty" style="color:var(--color-error)">1 lt.</div><div class="inv-row__min">Mín: 5</div></div>
+        <div class="inv-row"><div class="inv-row__left"><div class="inv-row__icon"><i data-lucide="wind"></i></div><div><div class="inv-row__name">Ambientador</div><div class="inv-row__cat">Aseo</div></div></div><div class="inv-row__bar-wrap"><div class="inv-row__bar inv-row__bar--ok" style="width:60%"></div></div><div class="inv-row__qty">6 u.</div><div class="inv-row__min">Mín: 2</div></div>
+      </div>
+    </div>
+    <!-- Habitaciones -->
+    <div class="sc">
+      <div class="sc__head"><span class="sc__title"><i data-lucide="bed"></i> Habitaciones</span><span class="badge badge--activo badge--no-dot">OK</span></div>
+      <div class="sc__body">
+        <div class="inv-row"><div class="inv-row__left"><div class="inv-row__icon"><i data-lucide="wind"></i></div><div><div class="inv-row__name">Toallas baño</div><div class="inv-row__cat">Lencería</div></div></div><div class="inv-row__bar-wrap"><div class="inv-row__bar inv-row__bar--ok" style="width:75%"></div></div><div class="inv-row__qty">30 u.</div><div class="inv-row__min">Mín: 14</div></div>
+        <div class="inv-row"><div class="inv-row__left"><div class="inv-row__icon"><i data-lucide="layers"></i></div><div><div class="inv-row__name">Sábanas</div><div class="inv-row__cat">Lencería</div></div></div><div class="inv-row__bar-wrap"><div class="inv-row__bar inv-row__bar--ok" style="width:80%"></div></div><div class="inv-row__qty">20 jg.</div><div class="inv-row__min">Mín: 10</div></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /v-inventario -->
+
+<!-- ══ VISTA 9: MANTENIMIENTO ══ -->
+<div class="view" id="v-mantenimiento">
+  <div class="ph">
+    <div class="ph__left"><span class="ph__eyebrow">— Infraestructura —</span><h1 class="ph__title">Mantenimiento</h1></div>
+    <div class="ph__actions"><button class="btn btn--primary btn--sm" onclick="openModal('modal-mant')"><i data-lucide="plus"></i> Nueva tarea</button></div>
+  </div>
+  <div class="kanban">
+    <div class="kanban-col kanban-col--pendiente">
+      <div class="kanban-col__head"><span class="kanban-col__title"><i data-lucide="clock" style="width:14px;height:14px"></i> Pendiente</span><span class="kanban-col__count">3</span></div>
+      <div class="kanban-col__body">
+        <div class="kanban-card"><div class="kanban-card__cat"><i data-lucide="waves"></i> Piscina</div><div class="kanban-card__title">Revisión sistema de filtros</div><div class="kanban-card__meta"><div class="kanban-card__date"><i data-lucide="calendar"></i> Hoy</div><span class="badge badge--cancelado badge--no-dot" style="font-size:.56rem">Urgente</span></div></div>
+        <div class="kanban-card"><div class="kanban-card__cat"><i data-lucide="lightbulb"></i> Infraestructura</div><div class="kanban-card__title">Cambio bombilla terraza principal</div><div class="kanban-card__meta"><div class="kanban-card__date"><i data-lucide="calendar"></i> 18 jul</div><span class="badge badge--mant badge--no-dot" style="font-size:.56rem">Normal</span></div></div>
+        <div class="kanban-card"><div class="kanban-card__cat"><i data-lucide="trees"></i> Jardines</div><div class="kanban-card__title">Poda árboles zona de hamacas</div><div class="kanban-card__meta"><div class="kanban-card__date"><i data-lucide="calendar"></i> 20 jul</div><span class="badge badge--mant badge--no-dot" style="font-size:.56rem">Normal</span></div></div>
+      </div>
+    </div>
+    <div class="kanban-col kanban-col--proceso">
+      <div class="kanban-col__head"><span class="kanban-col__title"><i data-lucide="loader" style="width:14px;height:14px"></i> En proceso</span><span class="kanban-col__count">2</span></div>
+      <div class="kanban-col__body">
+        <div class="kanban-card"><div class="kanban-card__cat"><i data-lucide="home"></i> Habitaciones</div><div class="kanban-card__title">Pintura Hab. Cafetal — pared norte</div><div class="kanban-card__meta"><div class="kanban-card__date"><i data-lucide="calendar"></i> Inicio: 14 jul</div><span class="badge badge--activo badge--no-dot" style="font-size:.56rem">En curso</span></div></div>
+        <div class="kanban-card"><div class="kanban-card__cat"><i data-lucide="utensils"></i> Cocina</div><div class="kanban-card__title">Revisión grifo cocina principal</div><div class="kanban-card__meta"><div class="kanban-card__date"><i data-lucide="calendar"></i> Inicio: 15 jul</div><span class="badge badge--activo badge--no-dot" style="font-size:.56rem">En curso</span></div></div>
+      </div>
+    </div>
+    <div class="kanban-col kanban-col--ok">
+      <div class="kanban-col__head"><span class="kanban-col__title"><i data-lucide="check-circle" style="width:14px;height:14px"></i> Finalizado</span><span class="kanban-col__count">4</span></div>
+      <div class="kanban-col__body">
+        <div class="kanban-card"><div class="kanban-card__cat"><i data-lucide="wifi"></i> Infraestructura</div><div class="kanban-card__title">Ampliación cobertura WiFi</div><div class="kanban-card__meta"><div class="kanban-card__date"><i data-lucide="calendar"></i> 12 jul</div><span class="badge badge--activo badge--no-dot" style="font-size:.56rem;background:var(--color-exito-bg);color:var(--color-exito);border-color:var(--color-exito-border)">Listo</span></div></div>
+        <div class="kanban-card"><div class="kanban-card__cat"><i data-lucide="home"></i> Habitaciones</div><div class="kanban-card__title">Cambio cerradura Hab. Mirador</div><div class="kanban-card__meta"><div class="kanban-card__date"><i data-lucide="calendar"></i> 10 jul</div><span class="badge badge--activo badge--no-dot" style="font-size:.56rem;background:var(--color-exito-bg);color:var(--color-exito);border-color:var(--color-exito-border)">Listo</span></div></div>
+        <div class="kanban-card"><div class="kanban-card__cat"><i data-lucide="zap"></i> Infraestructura</div><div class="kanban-card__title">Mantenimiento tablero eléctrico</div><div class="kanban-card__meta"><div class="kanban-card__date"><i data-lucide="calendar"></i> 8 jul</div><span class="badge badge--activo badge--no-dot" style="font-size:.56rem;background:var(--color-exito-bg);color:var(--color-exito);border-color:var(--color-exito-border)">Listo</span></div></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /v-mantenimiento -->
+
+<!-- ══ VISTA 10: FINANZAS ══ -->
+<div class="view" id="v-finanzas">
+  <div class="ph">
+    <div class="ph__left"><span class="ph__eyebrow">— Financiero —</span><h1 class="ph__title">Finanzas · Hacienda</h1></div>
+    <div class="ph__actions">
+      <div style="display:flex;gap:.3rem">
+        <button class="filter-tab active">Mensual</button>
+        <button class="filter-tab">Trimestral</button>
+        <button class="filter-tab">Anual</button>
+      </div>
+    </div>
+  </div>
+  <div class="kpi-grid" style="margin-bottom:1.25rem">
+    <div class="kpi-card" style="--kpi-color:#2D6A4F;--kpi-icon-bg:rgba(45,106,79,.1);--kpi-svg:#2D6A4F"><div class="kpi-icon"><i data-lucide="trending-up"></i></div><div class="kpi-body"><span class="kpi-label">Ingresos julio</span><div class="kpi-value">$12,4M</div><div class="kpi-trend kpi-trend--up"><i data-lucide="trending-up"></i> +8%</div></div></div>
+    <div class="kpi-card" style="--kpi-color:#C0392B;--kpi-icon-bg:rgba(192,57,43,.1);--kpi-svg:#C0392B"><div class="kpi-icon"><i data-lucide="trending-down"></i></div><div class="kpi-body"><span class="kpi-label">Gastos julio</span><div class="kpi-value">$4,1M</div><div class="kpi-trend kpi-trend--down"><i data-lucide="trending-down"></i> +5%</div></div></div>
+    <div class="kpi-card" style="--kpi-color:#B08D57;--kpi-icon-bg:rgba(176,141,87,.1);--kpi-svg:#8C6D3F"><div class="kpi-icon"><i data-lucide="wallet"></i></div><div class="kpi-body"><span class="kpi-label">Utilidad neta</span><div class="kpi-value">$8,3M</div><div class="kpi-trend kpi-trend--up"><i data-lucide="trending-up"></i> +9%</div></div></div>
+    <div class="kpi-card" style="--kpi-color:#556B2F;--kpi-icon-bg:rgba(85,107,47,.1);--kpi-svg:#556B2F"><div class="kpi-icon"><i data-lucide="percent"></i></div><div class="kpi-body"><span class="kpi-label">Margen</span><div class="kpi-value">67%</div><div class="kpi-trend kpi-trend--up"><i data-lucide="trending-up"></i> +1pp</div></div></div>
+  </div>
+
+  <div class="grid-main-side--wide">
+    <div class="sc">
+      <div class="sc__head"><span class="sc__title"><i data-lucide="bar-chart-2"></i> Ingresos por mes</span></div>
+      <div class="sc__body">
+        <div class="fin-chart-wrap">
+          <svg id="fin-chart" class="fin-chart-svg" viewBox="0 0 700 200" preserveAspectRatio="none"></svg>
+          <div class="chart-tooltip-fin" id="fin-tooltip"></div>
+        </div>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="sc__head"><span class="sc__title"><i data-lucide="pie-chart"></i> Por fuente</span></div>
+      <div class="sc__body">
+        <div class="fin-source-list">
+          <div class="fin-source-item"><div class="fin-source-dot" style="background:var(--color-verde-bosque)"></div><span class="fin-source-name">Alojamiento</span><div class="fin-source-bar-wrap"><div class="fin-source-bar" style="width:72%;background:var(--color-verde-bosque)"></div></div><span class="fin-source-pct">72%</span></div>
+          <div class="fin-source-item"><div class="fin-source-dot" style="background:var(--color-dorado)"></div><span class="fin-source-name">Actividades</span><div class="fin-source-bar-wrap"><div class="fin-source-bar" style="width:15%;background:var(--color-dorado)"></div></div><span class="fin-source-pct">15%</span></div>
+          <div class="fin-source-item"><div class="fin-source-dot" style="background:var(--color-verde-oliva)"></div><span class="fin-source-name">Transporte</span><div class="fin-source-bar-wrap"><div class="fin-source-bar" style="width:8%;background:var(--color-verde-oliva)"></div></div><span class="fin-source-pct">8%</span></div>
+          <div class="fin-source-item"><div class="fin-source-dot" style="background:rgba(122,112,96,.5)"></div><span class="fin-source-name">Otros servicios</span><div class="fin-source-bar-wrap"><div class="fin-source-bar" style="width:5%;background:rgba(122,112,96,.5)"></div></div><span class="fin-source-pct">5%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /v-finanzas -->
+
+<!-- ══ VISTA 11: GALERÍA ══ -->
+<div class="view" id="v-galeria">
+  <div class="ph">
+    <div class="ph__left"><span class="ph__eyebrow">— Media —</span><h1 class="ph__title">Galería de la Finca</h1></div>
+    <div class="ph__actions">
+      <select class="btn btn--outline btn--sm sel" style="padding:.38rem .8rem;padding-right:2rem;min-width:140px">
+        <option>Todas las categorías</option>
+        <option>Finca</option><option>Habitaciones</option>
+        <option>Paisajes</option><option>Actividades</option><option>Eventos</option>
+      </select>
+      <button class="btn btn--primary btn--sm"><i data-lucide="upload"></i> Subir imágenes</button>
+    </div>
+  </div>
+
+  <div class="gallery-upload-zone" style="margin-bottom:1.25rem">
+    <i data-lucide="image-plus"></i>
+    <p><strong>Arrastra imágenes aquí</strong> o haz clic para seleccionar</p>
+    <p style="font-size:.68rem;margin-top:.3rem">JPG, PNG, WEBP · Máx. 10MB por imagen</p>
+  </div>
+
+  <div class="section-label">Finca</div>
+  <div class="gallery-grid" style="margin-bottom:1.5rem">
+    <div class="gallery-item"><img src="assets/images/hacienda-hero.jpg" alt="Hacienda"><div class="gallery-item__overlay"><div class="gallery-item__actions"><button class="gallery-action-btn"><i data-lucide="star"></i></button><button class="gallery-action-btn"><i data-lucide="edit-3"></i></button><button class="gallery-action-btn"><i data-lucide="trash-2"></i></button></div></div><div class="gallery-item__star"><i data-lucide="star" style="width:11px;height:11px"></i></div></div>
+    <div class="gallery-item"><img src="assets/images/hero-bg.jpg" alt="Paisaje"><div class="gallery-item__overlay"><div class="gallery-item__actions"><button class="gallery-action-btn"><i data-lucide="star"></i></button><button class="gallery-action-btn"><i data-lucide="edit-3"></i></button><button class="gallery-action-btn"><i data-lucide="trash-2"></i></button></div></div></div>
+    <div class="gallery-item"><img src="assets/images/fondo modulo hacienda.png" alt="Finca"><div class="gallery-item__overlay"><div class="gallery-item__actions"><button class="gallery-action-btn"><i data-lucide="star"></i></button><button class="gallery-action-btn"><i data-lucide="edit-3"></i></button><button class="gallery-action-btn"><i data-lucide="trash-2"></i></button></div></div></div>
+    <div class="gallery-item"><img src="assets/images/Imagen con caballo.png" alt="Caballo"><div class="gallery-item__overlay"><div class="gallery-item__actions"><button class="gallery-action-btn"><i data-lucide="star"></i></button><button class="gallery-action-btn"><i data-lucide="edit-3"></i></button><button class="gallery-action-btn"><i data-lucide="trash-2"></i></button></div></div></div>
+  </div>
+
+  <div class="section-label">Actividades</div>
+  <div class="gallery-grid">
+    <div class="gallery-item"><img src="assets/images/exp-cabalgatas.png" alt="Cabalgatas"><div class="gallery-item__overlay"><div class="gallery-item__actions"><button class="gallery-action-btn"><i data-lucide="star"></i></button><button class="gallery-action-btn"><i data-lucide="edit-3"></i></button><button class="gallery-action-btn"><i data-lucide="trash-2"></i></button></div></div></div>
+    <div class="gallery-item"><img src="assets/images/exp-naturaleza.png" alt="Naturaleza"><div class="gallery-item__overlay"><div class="gallery-item__actions"><button class="gallery-action-btn"><i data-lucide="star"></i></button><button class="gallery-action-btn"><i data-lucide="edit-3"></i></button><button class="gallery-action-btn"><i data-lucide="trash-2"></i></button></div></div></div>
+    <div class="gallery-item"><img src="assets/images/avistamiento.jpg" alt="Aves"><div class="gallery-item__overlay"><div class="gallery-item__actions"><button class="gallery-action-btn"><i data-lucide="star"></i></button><button class="gallery-action-btn"><i data-lucide="edit-3"></i></button><button class="gallery-action-btn"><i data-lucide="trash-2"></i></button></div></div></div>
+    <div class="gallery-item"><img src="assets/images/imagen de noche editada.png" alt="Estrellas"><div class="gallery-item__overlay"><div class="gallery-item__actions"><button class="gallery-action-btn"><i data-lucide="star"></i></button><button class="gallery-action-btn"><i data-lucide="edit-3"></i></button><button class="gallery-action-btn"><i data-lucide="trash-2"></i></button></div></div></div>
+  </div>
+</div><!-- /v-galeria -->
+
+<!-- ══ VISTA 12: CONFIGURACIÓN ══ -->
+<div class="view" id="v-config">
+  <div class="ph">
+    <div class="ph__left"><span class="ph__eyebrow">— Ajustes —</span><h1 class="ph__title">Configuración de la Finca</h1></div>
+    <div class="ph__actions"><button class="btn btn--primary btn--sm"><i data-lucide="save"></i> Guardar cambios</button></div>
+  </div>
+  <div class="grid-2">
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <div class="sc">
+        <div class="sc__head"><span class="sc__title"><i data-lucide="info"></i> Información General</span></div>
+        <div class="sc__body" style="display:flex;flex-direction:column;gap:.85rem">
+          <div class="field"><label class="lbl">Nombre de la finca</label><input class="inp" type="text" value="Hacienda Potosí"></div>
+          <div class="field"><label class="lbl">Descripción</label><textarea class="inp" rows="3" style="resize:vertical">Finca turística ubicada en Villa Rodas, Quimbaya, Quindío. Experiencias rurales premium rodeadas de naturaleza cafetera.</textarea></div>
+          <div class="grid-2">
+            <div class="field"><label class="lbl">Capacidad total</label><input class="inp" type="number" value="14"></div>
+            <div class="field"><label class="lbl">Habitaciones</label><input class="inp" type="number" value="5"></div>
+          </div>
+          <div class="grid-2">
+            <div class="field"><label class="lbl">Check-in</label><input class="inp" type="time" value="15:00"></div>
+            <div class="field"><label class="lbl">Check-out</label><input class="inp" type="time" value="12:00"></div>
+          </div>
+        </div>
+      </div>
+      <div class="sc">
+        <div class="sc__head"><span class="sc__title"><i data-lucide="map-pin"></i> Ubicación y Contacto</span></div>
+        <div class="sc__body" style="display:flex;flex-direction:column;gap:.85rem">
+          <div class="field"><label class="lbl">Dirección</label><input class="inp" type="text" value="Villa Rodas, Quimbaya, Quindío, Colombia"></div>
+          <div class="grid-2">
+            <div class="field"><label class="lbl">Teléfono</label><input class="inp" type="tel" value="+57 300 123 4567"></div>
+            <div class="field"><label class="lbl">WhatsApp</label><input class="inp" type="tel" value="+57 300 123 4567"></div>
+          </div>
+          <div class="field"><label class="lbl">Correo de reservas</label><input class="inp" type="email" value="reservas@haciendapotosi.com"></div>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <div class="sc">
+        <div class="sc__head"><span class="sc__title"><i data-lucide="dollar-sign"></i> Precios Base</span></div>
+        <div class="sc__body" style="display:flex;flex-direction:column;gap:.85rem">
+          <div class="field"><label class="lbl">Finca completa / noche</label><input class="inp" type="text" value="$850.000"></div>
+          <div class="field"><label class="lbl">Precio fin de semana</label><input class="inp" type="text" value="$950.000"></div>
+          <div class="field"><label class="lbl">Anticipo requerido (%)</label><input class="inp" type="number" value="30"></div>
+          <div class="field"><label class="lbl">Noches mínimas</label><input class="inp" type="number" value="2"></div>
+        </div>
+      </div>
+      <div class="sc">
+        <div class="sc__head"><span class="sc__title"><i data-lucide="file-text"></i> Políticas</span></div>
+        <div class="sc__body" style="display:flex;flex-direction:column;gap:.85rem">
+          <div class="field"><label class="lbl">Política de cancelación</label><textarea class="inp" rows="3" style="resize:vertical">Cancelación gratuita hasta 7 días antes. Después de ese plazo se retiene el 50% del anticipo.</textarea></div>
+          <div class="field"><label class="lbl">Políticas de la casa</label><textarea class="inp" rows="3" style="resize:vertical">No se permiten mascotas. Silencio nocturno desde las 11PM. Prohibido el ingreso de visitantes externos sin autorización.</textarea></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /v-config -->
+
+</main><!-- /main -->
+</div><!-- /app -->
+
+<!-- ══ MODAL NUEVA RESERVA ══ -->
+<div class="modal-backdrop" id="modal-reserva">
+  <div class="modal">
+    <div class="modal__head">
+      <div><div class="ph__eyebrow">— NUEVA RESERVA —</div><h3 class="modal__title">Crear Reserva</h3><p class="modal__sub">Completa los datos de la nueva reserva en Hacienda Potosí.</p></div>
+      <button class="modal__close" onclick="closeModal('modal-reserva')"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal__body">
+      <div class="grid-2" style="gap:.85rem;margin-bottom:.85rem">
+        <div class="field"><label class="lbl">Huésped principal *</label><input class="inp" type="text" placeholder="Nombre completo"></div>
+        <div class="field"><label class="lbl">WhatsApp *</label><input class="inp" type="tel" placeholder="+57 300 000 0000"></div>
+        <div class="field"><label class="lbl">Llegada *</label><input class="inp" type="date"></div>
+        <div class="field"><label class="lbl">Salida *</label><input class="inp" type="date"></div>
+        <div class="field"><label class="lbl">N° de personas *</label><input class="inp" type="number" placeholder="Máx. 14" min="1" max="14"></div>
+        <div class="field"><label class="lbl">Estado inicial</label><select class="inp sel"><option>Pendiente</option><option>Confirmado</option></select></div>
+      </div>
+      <div class="field" style="margin-bottom:.85rem"><label class="lbl">Actividades a contratar</label>
+        <div style="display:flex;flex-wrap:wrap;gap:.4rem;margin-top:.35rem">
+          <label style="display:flex;align-items:center;gap:.35rem;font-size:.75rem;cursor:pointer"><input type="checkbox"> Cabalgatas</label>
+          <label style="display:flex;align-items:center;gap:.35rem;font-size:.75rem;cursor:pointer"><input type="checkbox"> Senderismo</label>
+          <label style="display:flex;align-items:center;gap:.35rem;font-size:.75rem;cursor:pointer"><input type="checkbox"> Avistamiento de aves</label>
+          <label style="display:flex;align-items:center;gap:.35rem;font-size:.75rem;cursor:pointer"><input type="checkbox"> Observatorio estrellas</label>
+          <label style="display:flex;align-items:center;gap:.35rem;font-size:.75rem;cursor:pointer"><input type="checkbox"> Transporte Willys</label>
+        </div>
+      </div>
+      <div class="field"><label class="lbl">Observaciones</label><textarea class="inp" rows="2" placeholder="Solicitudes especiales, alergias, celebraciones..."></textarea></div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--ghost" onclick="closeModal('modal-reserva')">Cancelar</button>
+      <button class="btn btn--primary" onclick="closeModal('modal-reserva');showToast('Reserva creada exitosamente','ok')"><i data-lucide="check"></i> Crear Reserva</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL BLOQUEO ══ -->
+<div class="modal-backdrop" id="modal-bloqueo">
+  <div class="modal modal--sm">
+    <div class="modal__head"><div><h3 class="modal__title">Bloquear fechas</h3><p class="modal__sub">Las fechas bloqueadas no estarán disponibles para reservas.</p></div><button class="modal__close" onclick="closeModal('modal-bloqueo')"><i data-lucide="x"></i></button></div>
+    <div class="modal__body" style="display:flex;flex-direction:column;gap:.85rem">
+      <div class="grid-2">
+        <div class="field"><label class="lbl">Desde</label><input class="inp" type="date"></div>
+        <div class="field"><label class="lbl">Hasta</label><input class="inp" type="date"></div>
+      </div>
+      <div class="field"><label class="lbl">Motivo</label><select class="inp sel"><option>Mantenimiento</option><option>Uso privado</option><option>Temporada baja</option><option>Otro</option></select></div>
+      <div class="field"><label class="lbl">Nota interna</label><textarea class="inp" rows="2"></textarea></div>
+    </div>
+    <div class="modal__foot"><button class="btn btn--ghost" onclick="closeModal('modal-bloqueo')">Cancelar</button><button class="btn btn--primary" onclick="closeModal('modal-bloqueo');showToast('Fechas bloqueadas','ok')"><i data-lucide="lock"></i> Bloquear</button></div>
+  </div>
+</div>
+
+<!-- ══ MODAL EMPLEADO ══ -->
+<div class="modal-backdrop" id="modal-empleado">
+  <div class="modal modal--sm">
+    <div class="modal__head"><div><h3 class="modal__title">Agregar empleado</h3></div><button class="modal__close" onclick="closeModal('modal-empleado')"><i data-lucide="x"></i></button></div>
+    <div class="modal__body" style="display:flex;flex-direction:column;gap:.85rem">
+      <div class="grid-2">
+        <div class="field"><label class="lbl">Nombre *</label><input class="inp" type="text" placeholder="Nombre completo"></div>
+        <div class="field"><label class="lbl">Cargo *</label><select class="inp sel"><option>Cocinero/a</option><option>Limpieza</option><option>Guía</option><option>Conductor</option><option>Mantenimiento</option></select></div>
+        <div class="field"><label class="lbl">Teléfono</label><input class="inp" type="tel"></div>
+        <div class="field"><label class="lbl">Turno</label><select class="inp sel"><option>Mañana (6AM–2PM)</option><option>Tarde (2PM–10PM)</option><option>Variable</option></select></div>
+      </div>
+    </div>
+    <div class="modal__foot"><button class="btn btn--ghost" onclick="closeModal('modal-empleado')">Cancelar</button><button class="btn btn--primary" onclick="closeModal('modal-empleado');showToast('Empleado registrado','ok')"><i data-lucide="check"></i> Guardar</button></div>
+  </div>
+</div>
+
+<!-- ══ MODAL MANTENIMIENTO ══ -->
+<div class="modal-backdrop" id="modal-mant">
+  <div class="modal modal--sm">
+    <div class="modal__head"><div><h3 class="modal__title">Nueva tarea de mantenimiento</h3></div><button class="modal__close" onclick="closeModal('modal-mant')"><i data-lucide="x"></i></button></div>
+    <div class="modal__body" style="display:flex;flex-direction:column;gap:.85rem">
+      <div class="field"><label class="lbl">Título *</label><input class="inp" type="text" placeholder="Descripción breve"></div>
+      <div class="grid-2">
+        <div class="field"><label class="lbl">Categoría</label><select class="inp sel"><option>Habitaciones</option><option>Piscina</option><option>Jardines</option><option>Cocina</option><option>Zonas comunes</option><option>Infraestructura</option></select></div>
+        <div class="field"><label class="lbl">Prioridad</label><select class="inp sel"><option>Normal</option><option>Urgente</option><option>Baja</option></select></div>
+        <div class="field"><label class="lbl">Fecha límite</label><input class="inp" type="date"></div>
+        <div class="field"><label class="lbl">Asignado a</label><select class="inp sel"><option>Sin asignar</option><option>Personal finca</option><option>Externo</option></select></div>
+      </div>
+      <div class="field"><label class="lbl">Descripción</label><textarea class="inp" rows="2" placeholder="Detalles del trabajo a realizar..."></textarea></div>
+    </div>
+    <div class="modal__foot"><button class="btn btn--ghost" onclick="closeModal('modal-mant')">Cancelar</button><button class="btn btn--primary" onclick="closeModal('modal-mant');showToast('Tarea creada','ok')"><i data-lucide="check"></i> Crear tarea</button></div>
+  </div>
+</div>
+
+<!-- ══ TOAST ══ -->
+<div class="toast" id="toast">
+  <i data-lucide="check-circle" style="width:16px;height:16px"></i>
+  <span id="toast-msg">Operación exitosa</span>
+</div>
+
+<script>
+// ── Init Lucide ──
+lucide.createIcons();
+
+// ── Navegación entre vistas ──
+const navItems = document.querySelectorAll('.nav-item[data-view]');
+const views    = document.querySelectorAll('.view');
+const titles   = {
+  'v-dashboard':'Dashboard Hacienda','v-reservas':'Reservas',
+  'v-calendario':'Calendario','v-huespedes':'Huéspedes',
+  'v-actividades':'Actividades','v-transporte':'Transporte Willys',
+  'v-personal':'Personal','v-inventario':'Inventario',
+  'v-mantenimiento':'Mantenimiento','v-finanzas':'Finanzas',
+  'v-galeria':'Galería','v-config':'Configuración'
+};
+
+navItems.forEach(item => {
+  item.addEventListener('click', function(e) {
+    e.preventDefault();
+    const viewId = this.dataset.view;
+    navItems.forEach(n => n.classList.remove('active'));
+    this.classList.add('active');
+    views.forEach(v => v.classList.remove('active'));
+    const target = document.getElementById(viewId);
+    if (target) {
+      target.classList.add('active');
+      document.getElementById('topbar-title').textContent = titles[viewId] || viewId;
+      document.getElementById('main-content').scrollTop = 0;
+    }
+    // Cerrar sidebar en móvil
+    if (window.innerWidth <= 900) {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('overlay-sidebar').classList.remove('active');
+    }
+    lucide.createIcons();
+  });
+});
+
+// ── Hamburger ──
+document.getElementById('hamburger-btn').addEventListener('click', function() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('overlay-sidebar').classList.toggle('active');
+});
+document.getElementById('overlay-sidebar').addEventListener('click', function() {
+  document.getElementById('sidebar').classList.remove('open');
+  this.classList.remove('active');
+});
+
+// ── Modales ──
+function openModal(id) {
+  const m = document.getElementById(id);
+  if (!m) return;
+  m.classList.add('open');
+  lucide.createIcons();
+}
+function closeModal(id) {
+  document.getElementById(id)?.classList.remove('open');
+}
+document.querySelectorAll('.modal-backdrop').forEach(m => {
+  m.addEventListener('click', function(e) { if (e.target === this) this.classList.remove('open'); });
+});
+
+// ── Panel detalle reserva ──
+function openResDetail(code) {
+  document.getElementById('res-detail-title').textContent = 'Reserva #' + code;
+  document.getElementById('res-detail-panel').classList.add('open');
+  document.getElementById('overlay-panel').classList.add('active');
+  lucide.createIcons();
+}
+function closeResDetail() {
+  document.getElementById('res-detail-panel').classList.remove('open');
+  document.getElementById('overlay-panel').classList.remove('active');
+}
+document.getElementById('overlay-panel').addEventListener('click', closeResDetail);
+
+// ── Toast ──
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  const m = document.getElementById('toast-msg');
+  t.className = 'toast toast--' + (type || 'ok');
+  m.textContent = msg;
+  t.classList.add('show');
+  lucide.createIcons();
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// ── Filter tabs reservas ──
+document.querySelectorAll('.filter-tab').forEach(btn => {
+  btn.addEventListener('click', function() {
+    this.closest('.filter-bar').querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// ── Cal views (texto) ──
+document.querySelectorAll('.cal-view-btn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    this.closest('.cal-views').querySelectorAll('.cal-view-btn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// ── Calendario operativo ──
+(function() {
+  const MONTHS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  let y = 2025, m = 6;
+  const events = {
+    '2025-7-5':  [{t:'checkin',l:'Check-in García'}],
+    '2025-7-8':  [{t:'checkout',l:'Check-out Pérez'}],
+    '2025-7-10': [{t:'mant',l:'Mantenimiento'}],
+    '2025-7-12': [{t:'actividad',l:'Cabalgata'},{t:'transporte',l:'Transporte'}],
+    '2025-7-15': [{t:'checkin',l:'Check-in García'},{t:'actividad',l:'Senderismo'}],
+    '2025-7-17': [{t:'checkin',l:'Check-in Rodríguez'}],
+    '2025-7-18': [{t:'checkout',l:'Check-out García'},{t:'actividad',l:'Observatorio'}],
+    '2025-7-20': [{t:'checkin',l:'Check-in López'},{t:'transporte',l:'Transporte'}],
+    '2025-7-23': [{t:'checkout',l:'Check-out López'}],
+    '2025-7-25': [{t:'actividad',l:'Cabalgata'}],
+    '2025-7-28': [{t:'mant',l:'Poda jardines'}],
+  };
+
+  function render() {
+    const lbl = document.getElementById('cal-month-title');
+    const grid = document.getElementById('cal-grid');
+    if (!lbl || !grid) return;
+    lbl.textContent = MONTHS[m] + ' ' + y;
+    grid.innerHTML = '';
+    const first = new Date(y, m, 1).getDay();
+    const dim   = new Date(y, m + 1, 0).getDate();
+    const today = new Date();
+    // Días previos
+    const prevDim = new Date(y, m, 0).getDate();
+    for (let i = 0; i < first; i++) {
+      const d = document.createElement('div');
+      d.className = 'cal-day other-month';
+      d.innerHTML = '<span class="cal-day__num">' + (prevDim - first + i + 1) + '</span>';
+      grid.appendChild(d);
+    }
+    for (let dd = 1; dd <= dim; dd++) {
+      const d = document.createElement('div');
+      d.className = 'cal-day';
+      const isToday = dd === today.getDate() && m === today.getMonth() && y === today.getFullYear();
+      if (isToday) d.classList.add('today');
+      d.innerHTML = '<span class="cal-day__num">' + dd + '</span>';
+      const key = y + '-' + (m + 1) + '-' + dd;
+      if (events[key]) {
+        events[key].forEach(ev => {
+          const e = document.createElement('div');
+          e.className = 'cal-event cal-event--' + ev.t;
+          e.textContent = ev.l;
+          d.appendChild(e);
+        });
+      }
+      grid.appendChild(d);
+    }
+    lucide.createIcons();
+  }
+
+  document.getElementById('cal-prev')?.addEventListener('click', () => {
+    m--; if (m < 0) { m = 11; y--; } render();
+  });
+  document.getElementById('cal-next')?.addEventListener('click', () => {
+    m++; if (m > 11) { m = 0; y++; } render();
+  });
+  render();
+})();
+
+// ── Gráfico finanzas ──
+(function() {
+  const svg = document.getElementById('fin-chart');
+  if (!svg) return;
+  const W = 700, H = 200;
+  const PAD = { t: 20, r: 20, b: 38, l: 50 };
+  const cW = W - PAD.l - PAD.r;
+  const cH = H - PAD.t - PAD.b;
+
+  const ingresos  = [7.2, 8.1, 6.5, 9.2, 10.5, 11.8, 10.1, 12.5, 13.2, 14.8, 15.1, 12.4];
+  const gastos    = [2.8, 3.1, 2.5, 3.5, 3.8, 4.0, 3.7, 4.2, 4.5, 4.8, 4.9, 4.1];
+  const months    = ['Ago','Sep','Oct','Nov','Dic','Ene','Feb','Mar','Abr','May','Jun','Jul'];
+  const maxVal    = 18;
+  const scX = i => PAD.l + (i / (ingresos.length - 1)) * cW;
+  const scY = v => PAD.t + cH - (v / maxVal) * cH;
+  const pts = d => d.map((v,i) => scX(i)+','+scY(v)).join(' ');
+  const area = (d,base) => {
+    const p = d.map((v,i) => scX(i)+','+scY(v)).join(' ');
+    return scX(0)+','+scY(base)+' '+p+' '+scX(d.length-1)+','+scY(base);
+  };
+
+  let html = `<defs>
+    <linearGradient id="fg1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2F4F3E" stop-opacity=".28"/>
+      <stop offset="100%" stop-color="#2F4F3E" stop-opacity=".01"/>
+    </linearGradient>
+    <linearGradient id="fg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C0392B" stop-opacity=".2"/>
+      <stop offset="100%" stop-color="#C0392B" stop-opacity=".01"/>
+    </linearGradient></defs>`;
+
+  // Grillas
+  [0,4,8,12,16].forEach(v => {
+    const yy = scY(v);
+    html += `<line x1="${PAD.l}" y1="${yy}" x2="${W-PAD.r}" y2="${yy}" stroke="rgba(160,144,112,.12)" stroke-width="1"/>`;
+    html += `<text x="${PAD.l-5}" y="${yy+3}" font-size="9" fill="var(--color-texto-muted)" font-family="Inter" text-anchor="end">${v}M</text>`;
+  });
+
+  // Áreas
+  html += `<polygon points="${area(ingresos,0)}" fill="url(#fg1)"/>`;
+  html += `<polygon points="${area(gastos,0)}" fill="url(#fg2)"/>`;
+
+  // Líneas
+  html += `<polyline points="${pts(ingresos)}" fill="none" stroke="var(--color-verde-bosque)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  html += `<polyline points="${pts(gastos)}" fill="none" stroke="var(--color-error)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 2"/>`;
+
+  // Labels X
+  months.forEach((mo,i) => {
+    html += `<text x="${scX(i)}" y="${H-6}" font-size="9" fill="var(--color-texto-muted)" font-family="Inter" text-anchor="middle">${mo}</text>`;
+  });
+
+  svg.innerHTML = html;
+
+  // Puntos hover
+  ingresos.forEach((v,i) => {
+    const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx', scX(i)); c.setAttribute('cy', scY(v)); c.setAttribute('r', '4');
+    c.setAttribute('fill','#2F4F3E'); c.setAttribute('stroke','#fff'); c.setAttribute('stroke-width','2');
+    c.style.cursor = 'pointer';
+    c.addEventListener('mouseenter', e => {
+      const tt = document.getElementById('fin-tooltip');
+      const wr = document.getElementById('fin-chart').closest('.fin-chart-wrap').getBoundingClientRect();
+      tt.innerHTML = `<strong>${months[i]}</strong><br>Ingresos: $${v}M<br>Gastos: $${gastos[i]}M`;
+      tt.style.left = (e.clientX - wr.left + 12) + 'px';
+      tt.style.top  = (e.clientY - wr.top - 10) + 'px';
+      tt.classList.add('visible');
+    });
+    c.addEventListener('mouseleave', () => document.getElementById('fin-tooltip').classList.remove('visible'));
+    svg.appendChild(c);
+  });
+})();
+
+// ── Init final ──
+lucide.createIcons();
+</script>
+</body>
+</html>

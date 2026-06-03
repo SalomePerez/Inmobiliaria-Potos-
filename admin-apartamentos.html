@@ -1,0 +1,1343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Módulo Apartamentos — Hacienda Potosí</title>
+<link rel="stylesheet" href="css/design-tokens.css">
+<link rel="stylesheet" href="css/admin-apartamentos.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sov"></div>
+<div class="panel-overlay" id="pov"></div>
+
+<div class="app">
+
+<!-- ════════ SIDEBAR ════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar__logo">
+    <img src="assets/images/logo.png" alt="Logo" class="sidebar__logo-img">
+    <div><div class="sidebar__logo-name">Apartamentos</div><div class="sidebar__logo-sub">Módulo Vacacional</div></div>
+  </div>
+
+  <a href="dashboard.html" class="sidebar__back">
+    <i data-lucide="arrow-left"></i> Volver al Dashboard
+  </a>
+
+  <nav class="sidebar__nav">
+    <span class="sidebar__section-label">Operación</span>
+    <a class="nav-item active" data-view="v-dashboard" href="#">
+      <i data-lucide="layout-dashboard"></i> Dashboard
+    </a>
+    <a class="nav-item" data-view="v-reservas" href="#">
+      <i data-lucide="calendar-check"></i> Reservas
+      <span class="nbadge">3</span>
+    </a>
+    <a class="nav-item" data-view="v-calendario" href="#">
+      <i data-lucide="calendar-days"></i> Calendario
+    </a>
+    <a class="nav-item" data-view="v-apartamentos" href="#">
+      <i data-lucide="building-2"></i> Apartamentos
+    </a>
+    <a class="nav-item" data-view="v-huespedes" href="#">
+      <i data-lucide="users"></i> Huéspedes
+    </a>
+
+    <span class="sidebar__section-label">Operativo</span>
+    <a class="nav-item" data-view="v-limpieza" href="#">
+      <i data-lucide="sparkles"></i> Limpieza
+      <span class="nbadge" style="background:var(--color-error)">2</span>
+    </a>
+    <a class="nav-item" data-view="v-personal" href="#">
+      <i data-lucide="user-check"></i> Personal
+    </a>
+    <a class="nav-item" data-view="v-mantenimiento" href="#">
+      <i data-lucide="wrench"></i> Mantenimiento
+    </a>
+
+    <span class="sidebar__section-label">Administración</span>
+    <a class="nav-item" data-view="v-finanzas" href="#">
+      <i data-lucide="wallet"></i> Finanzas
+    </a>
+    <a class="nav-item" data-view="v-galeria" href="#">
+      <i data-lucide="image"></i> Galería
+    </a>
+    <a class="nav-item" data-view="v-configuracion" href="#">
+      <i data-lucide="settings"></i> Configuración
+    </a>
+  </nav>
+
+  <div class="sidebar__footer">
+    <div class="sidebar__user">
+      <div class="sidebar__avatar">AS</div>
+      <div>
+        <div class="sidebar__user-name">Administrador</div>
+        <div class="sidebar__user-role">Super Admin</div>
+      </div>
+      <i data-lucide="log-out" style="width:13px;height:13px;color:rgba(255,255,255,.3);margin-left:auto;cursor:pointer"></i>
+    </div>
+  </div>
+</aside>
+
+<!-- ════════ TOPBAR ════════ -->
+<header class="topbar">
+  <div class="topbar__left">
+    <button class="topbar__ham" id="ham-btn"><i data-lucide="menu" style="width:17px;height:17px"></i></button>
+    <div class="topbar__breadcrumb">
+      <a href="dashboard.html">Dashboard</a>
+      <span class="topbar__sep">/</span>
+      <span class="topbar__title" id="topbar-title">Dashboard Apartamentos</span>
+    </div>
+    <div class="topbar__search">
+      <i data-lucide="search"></i>
+      <input type="text" placeholder="Buscar reservas, huéspedes...">
+    </div>
+  </div>
+  <div class="topbar__right">
+    <button class="topbar__iconbtn"><i data-lucide="bell"></i><span class="topbar__notif"></span></button>
+    <div class="topbar__div"></div>
+    <div class="topbar__profile">
+      <div class="topbar__av">AS</div>
+      <i data-lucide="chevron-down" style="width:12px;height:12px;color:var(--color-texto-muted)"></i>
+    </div>
+  </div>
+</header>
+
+<!-- ════════ MAIN ════════ -->
+<main class="main" id="main">
+
+<!-- ══ VISTA 1: DASHBOARD ══ -->
+<div class="view active" id="v-dashboard">
+  <div class="ph">
+    <div>
+      <span class="ph__eyebrow">— Apartamentos Vacacionales · Hacienda Potosí —</span>
+      <h1 class="ph__title">Estado Operativo</h1>
+    </div>
+    <div class="ph__actions">
+      <button class="btn btn--outline btn--sm"><i data-lucide="download"></i> Reporte</button>
+      <button class="btn btn--primary btn--sm" onclick="openModal('modal-reserva')"><i data-lucide="plus"></i> Nueva Reserva</button>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi-card" style="--kpi-c:#2F4F3E">
+      <div class="kpi-icon"><i data-lucide="building-2" style="width:19px;height:19px"></i></div>
+      <div>
+        <span class="kpi-label">Total apartamentos</span>
+        <div class="kpi-value">6</div>
+        <div class="kpi-trend kpi-trend--neutral"><i data-lucide="minus"></i> Sin variación</div>
+      </div>
+    </div>
+    <div class="kpi-card" style="--kpi-c:#2D6A4F;--kpi-bg:rgba(45,106,79,.1);--kpi-svg:#2D6A4F">
+      <div class="kpi-icon"><i data-lucide="check-circle" style="width:19px;height:19px"></i></div>
+      <div>
+        <span class="kpi-label">Ocupados ahora</span>
+        <div class="kpi-value">4</div>
+        <div class="kpi-trend kpi-trend--up"><i data-lucide="trending-up"></i> 67% ocupación</div>
+      </div>
+    </div>
+    <div class="kpi-card" style="--kpi-c:#B08D57;--kpi-bg:rgba(176,141,87,.1);--kpi-svg:#8C6D3F">
+      <div class="kpi-icon"><i data-lucide="wallet" style="width:19px;height:19px"></i></div>
+      <div>
+        <span class="kpi-label">Ingresos julio</span>
+        <div class="kpi-value">$6,2M</div>
+        <div class="kpi-trend kpi-trend--up"><i data-lucide="trending-up"></i> +12%</div>
+      </div>
+    </div>
+    <div class="kpi-card" style="--kpi-c:#C0392B;--kpi-bg:rgba(192,57,43,.1);--kpi-svg:#C0392B">
+      <div class="kpi-icon"><i data-lucide="sparkles" style="width:19px;height:19px"></i></div>
+      <div>
+        <span class="kpi-label">Limpieza pendiente</span>
+        <div class="kpi-value">2</div>
+        <div class="kpi-trend kpi-trend--down"><i data-lucide="alert-triangle"></i> Urgente</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Estado de apartamentos -->
+  <div class="section-label">Estado actual de cada apartamento</div>
+  <div class="apt-overview" style="margin-bottom:1.25rem">
+
+    <!-- Apt 101 -->
+    <div class="apt-unit-card">
+      <div class="apt-unit-card__img">
+        <img src="assets/images/apartamento-hero.jpg" alt="Apt 101">
+        <div class="apt-unit-card__img-overlay"></div>
+        <div class="apt-unit-card__status"><span class="badge badge--ocupado badge--no-dot">Ocupado</span></div>
+      </div>
+      <div class="apt-unit-card__body">
+        <div class="apt-unit-card__num">Apt. 101 · Piso 1</div>
+        <div class="apt-unit-card__name">Suite Panorámica</div>
+        <div class="apt-unit-card__meta">
+          <div class="apt-unit-meta-row"><i data-lucide="users"></i><span><strong>2 personas</strong> · García</span></div>
+          <div class="apt-unit-meta-row"><i data-lucide="log-out"></i><span>Checkout: <strong>18 jul</strong></span></div>
+          <div class="apt-unit-meta-row"><i data-lucide="dollar-sign"></i><span><strong>$320.000</strong>/noche</span></div>
+        </div>
+      </div>
+      <div class="apt-unit-card__foot">
+        <span class="badge badge--confirmado badge--no-dot">Pago OK</span>
+        <button class="btn btn--ghost btn--sm" onclick="openResPanel('APT-101')"><i data-lucide="eye"></i> Ver</button>
+      </div>
+    </div>
+
+    <!-- Apt 201 -->
+    <div class="apt-unit-card">
+      <div class="apt-unit-card__img">
+        <img src="assets/images/fondo apartamentos.png" alt="Apt 201">
+        <div class="apt-unit-card__img-overlay"></div>
+        <div class="apt-unit-card__status"><span class="badge badge--ocupado badge--no-dot">Ocupado</span></div>
+      </div>
+      <div class="apt-unit-card__body">
+        <div class="apt-unit-card__num">Apt. 201 · Piso 2</div>
+        <div class="apt-unit-card__name">Suite Jardín</div>
+        <div class="apt-unit-card__meta">
+          <div class="apt-unit-meta-row"><i data-lucide="users"></i><span><strong>3 personas</strong> · Rodríguez</span></div>
+          <div class="apt-unit-meta-row"><i data-lucide="log-out"></i><span>Checkout: <strong>20 jul</strong></span></div>
+          <div class="apt-unit-meta-row"><i data-lucide="dollar-sign"></i><span><strong>$280.000</strong>/noche</span></div>
+        </div>
+      </div>
+      <div class="apt-unit-card__foot">
+        <span class="badge badge--pendiente badge--no-dot">Anticipo pend.</span>
+        <button class="btn btn--ghost btn--sm" onclick="openResPanel('APT-201')"><i data-lucide="eye"></i> Ver</button>
+      </div>
+    </div>
+
+    <!-- Apt 202 -->
+    <div class="apt-unit-card">
+      <div class="apt-unit-card__img">
+        <img src="assets/images/hero-bg.jpg" alt="Apt 202">
+        <div class="apt-unit-card__img-overlay"></div>
+        <div class="apt-unit-card__status"><span class="badge badge--limpieza badge--no-dot">Limpieza</span></div>
+      </div>
+      <div class="apt-unit-card__body">
+        <div class="apt-unit-card__num">Apt. 202 · Piso 2</div>
+        <div class="apt-unit-card__name">Suite Cafetal</div>
+        <div class="apt-unit-card__meta">
+          <div class="apt-unit-meta-row"><i data-lucide="log-in"></i><span>Próx. check-in: <strong>17 jul 2PM</strong></span></div>
+          <div class="apt-unit-meta-row"><i data-lucide="sparkles"></i><span>En limpieza desde <strong>10:30</strong></span></div>
+          <div class="apt-unit-meta-row"><i data-lucide="dollar-sign"></i><span><strong>$300.000</strong>/noche</span></div>
+        </div>
+      </div>
+      <div class="apt-unit-card__foot">
+        <span class="badge badge--limpieza badge--no-dot">En proceso</span>
+        <button class="btn btn--ghost btn--sm"><i data-lucide="eye"></i> Ver</button>
+      </div>
+    </div>
+
+    <!-- Apt 301 -->
+    <div class="apt-unit-card">
+      <div class="apt-unit-card__img">
+        <img src="assets/images/hacienda-hero.jpg" alt="Apt 301">
+        <div class="apt-unit-card__img-overlay"></div>
+        <div class="apt-unit-card__status"><span class="badge badge--ocupado badge--no-dot">Ocupado</span></div>
+      </div>
+      <div class="apt-unit-card__body">
+        <div class="apt-unit-card__num">Apt. 301 · Piso 3</div>
+        <div class="apt-unit-card__name">Suite Mirador</div>
+        <div class="apt-unit-card__meta">
+          <div class="apt-unit-meta-row"><i data-lucide="users"></i><span><strong>2 personas</strong> · López</span></div>
+          <div class="apt-unit-meta-row"><i data-lucide="log-out"></i><span>Checkout: <strong>19 jul</strong></span></div>
+          <div class="apt-unit-meta-row"><i data-lucide="dollar-sign"></i><span><strong>$380.000</strong>/noche</span></div>
+        </div>
+      </div>
+      <div class="apt-unit-card__foot">
+        <span class="badge badge--confirmado badge--no-dot">Pago OK</span>
+        <button class="btn btn--ghost btn--sm"><i data-lucide="eye"></i> Ver</button>
+      </div>
+    </div>
+
+    <!-- Apt 302 -->
+    <div class="apt-unit-card">
+      <div class="apt-unit-card__img">
+        <img src="assets/images/exp-naturaleza.png" alt="Apt 302">
+        <div class="apt-unit-card__img-overlay"></div>
+        <div class="apt-unit-card__status"><span class="badge badge--limpieza badge--no-dot">Limpieza</span></div>
+      </div>
+      <div class="apt-unit-card__body">
+        <div class="apt-unit-card__num">Apt. 302 · Piso 3</div>
+        <div class="apt-unit-card__name">Suite Naturaleza</div>
+        <div class="apt-unit-card__meta">
+          <div class="apt-unit-meta-row"><i data-lucide="alert-circle"></i><span style="color:var(--color-error)"><strong>Sin asignar</strong> · Urgente</span></div>
+          <div class="apt-unit-meta-row"><i data-lucide="log-in"></i><span>Check-in: <strong>Hoy 3PM</strong></span></div>
+          <div class="apt-unit-meta-row"><i data-lucide="dollar-sign"></i><span><strong>$260.000</strong>/noche</span></div>
+        </div>
+      </div>
+      <div class="apt-unit-card__foot">
+        <span class="badge badge--cancelado badge--no-dot">Urgente</span>
+        <button class="btn btn--ghost btn--sm"><i data-lucide="eye"></i> Ver</button>
+      </div>
+    </div>
+
+    <!-- Apt 303 -->
+    <div class="apt-unit-card">
+      <div class="apt-unit-card__img">
+        <img src="assets/images/imagen de noche editada.png" alt="Apt 303">
+        <div class="apt-unit-card__img-overlay"></div>
+        <div class="apt-unit-card__status"><span class="badge badge--disponible badge--no-dot">Disponible</span></div>
+      </div>
+      <div class="apt-unit-card__body">
+        <div class="apt-unit-card__num">Apt. 303 · Piso 3</div>
+        <div class="apt-unit-card__name">Suite Nocturna</div>
+        <div class="apt-unit-card__meta">
+          <div class="apt-unit-meta-row"><i data-lucide="check-circle"></i><span style="color:var(--color-exito)">Disponible para reserva</span></div>
+          <div class="apt-unit-meta-row"><i data-lucide="calendar"></i><span>Próxima: <strong>22 jul</strong></span></div>
+          <div class="apt-unit-meta-row"><i data-lucide="dollar-sign"></i><span><strong>$340.000</strong>/noche</span></div>
+        </div>
+      </div>
+      <div class="apt-unit-card__foot">
+        <span class="badge badge--disponible badge--no-dot">Libre</span>
+        <button class="btn btn--primary btn--sm" onclick="openModal('modal-reserva')"><i data-lucide="plus"></i> Reservar</button>
+      </div>
+    </div>
+
+  </div><!-- /apt-overview -->
+
+  <!-- Fila inferior: Próximos eventos + Alertas -->
+  <div class="grid-main-side--wide">
+    <div class="sc">
+      <div class="sc__head">
+        <span class="sc__title"><i data-lucide="clock"></i> Próximas operaciones</span>
+        <span style="font-size:.65rem;color:var(--color-texto-muted)" id="dash-date"></span>
+      </div>
+      <div class="sc__body" style="padding-top:.85rem">
+        <div style="display:flex;flex-direction:column;gap:0">
+
+          <div style="display:flex;align-items:center;gap:.75rem;padding:.72rem 0;border-bottom:1px solid rgba(160,144,112,.09)">
+            <div style="width:36px;height:36px;border-radius:50%;background:rgba(45,106,79,.1);border:2px solid rgba(45,106,79,.22);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="log-in" style="width:14px;height:14px;color:var(--color-exito)"></i></div>
+            <div style="flex:1"><div style="font-size:.8rem;font-weight:600;color:var(--color-texto)">Check-in · Apt. 302</div><div style="font-size:.68rem;color:var(--color-texto-muted)">Familia Martínez · 4 personas · Hoy 3:00 PM</div></div>
+            <span class="badge badge--confirmado badge--no-dot">Confirmado</span>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:.75rem;padding:.72rem 0;border-bottom:1px solid rgba(160,144,112,.09)">
+            <div style="width:36px;height:36px;border-radius:50%;background:rgba(192,57,43,.1);border:2px solid rgba(192,57,43,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="log-out" style="width:14px;height:14px;color:var(--color-error)"></i></div>
+            <div style="flex:1"><div style="font-size:.8rem;font-weight:600;color:var(--color-texto)">Check-out · Apt. 101</div><div style="font-size:.68rem;color:var(--color-texto-muted)">García · Mañana 12:00 PM</div></div>
+            <span class="badge badge--pendiente badge--no-dot">Pend. pago</span>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:.75rem;padding:.72rem 0;border-bottom:1px solid rgba(160,144,112,.09)">
+            <div style="width:36px;height:36px;border-radius:50%;background:rgba(176,141,87,.1);border:2px solid rgba(176,141,87,.25);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="calendar-plus" style="width:14px;height:14px;color:var(--color-dorado-dark)"></i></div>
+            <div style="flex:1"><div style="font-size:.8rem;font-weight:600;color:var(--color-texto)">Nueva reserva · Apt. 303</div><div style="font-size:.68rem;color:var(--color-texto-muted)">Torres · 22 jul – 24 jul · 2 personas</div></div>
+            <span class="badge badge--pendiente badge--no-dot">Pendiente</span>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:.75rem;padding:.72rem 0;border-bottom:1px solid rgba(160,144,112,.09)">
+            <div style="width:36px;height:36px;border-radius:50%;background:rgba(176,125,32,.1);border:2px solid rgba(176,125,32,.22);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="sparkles" style="width:14px;height:14px;color:var(--color-advertencia)"></i></div>
+            <div style="flex:1"><div style="font-size:.8rem;font-weight:600;color:var(--color-texto)">Limpieza urgente · Apt. 302</div><div style="font-size:.68rem;color:var(--color-texto-muted)">Sin camarera asignada · Check-in a las 3PM</div></div>
+            <span class="badge badge--cancelado badge--no-dot">Urgente</span>
+          </div>
+
+          <div style="display:flex;align-items:center;gap:.75rem;padding:.72rem 0">
+            <div style="width:36px;height:36px;border-radius:50%;background:rgba(47,79,62,.1);border:2px solid rgba(47,79,62,.2);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="banknote" style="width:14px;height:14px;color:var(--color-verde-bosque)"></i></div>
+            <div style="flex:1"><div style="font-size:.8rem;font-weight:600;color:var(--color-texto)">Pago recibido · Apt. 301</div><div style="font-size:.68rem;color:var(--color-texto-muted)">López · $760.000 · Nequi · 09:15 AM</div></div>
+            <span class="badge badge--confirmado badge--no-dot">Pagado</span>
+          </div>
+
+        </div>
+      </div>
+      <div class="sc__foot">
+        <span style="font-size:.7rem;color:var(--color-texto-muted)">Últimas 24 horas</span>
+        <button class="btn-link">Ver todo <i data-lucide="arrow-right"></i></button>
+      </div>
+    </div>
+
+    <!-- Alertas -->
+    <div class="sc">
+      <div class="sc__head">
+        <span class="sc__title"><i data-lucide="alert-circle"></i> Alertas</span>
+        <span style="font-size:.6rem;font-weight:700;background:var(--color-error-bg);color:var(--color-error);padding:.14rem .48rem;border-radius:var(--radius-full);border:1px solid var(--color-error-border)">2 urgentes</span>
+      </div>
+      <div class="sc__body" style="display:flex;flex-direction:column;gap:.48rem;padding-top:.8rem">
+
+        <div style="display:flex;align-items:flex-start;gap:.6rem;padding:.65rem .85rem;background:var(--color-error-bg);border-radius:var(--radius-xs);border:1px solid var(--color-error-border);cursor:pointer">
+          <div style="width:24px;height:24px;border-radius:6px;background:rgba(192,57,43,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="sparkles" style="width:12px;height:12px;color:var(--color-error)"></i></div>
+          <div style="flex:1"><p style="font-size:.74rem;font-weight:600;color:var(--color-error)">Apt. 302 sin camarera</p><p style="font-size:.64rem;color:var(--color-texto-muted)">Check-in hoy 3PM · Sin asignar</p></div>
+          <span style="font-size:.58rem;color:var(--color-texto-muted)">Urgente</span>
+        </div>
+
+        <div style="display:flex;align-items:flex-start;gap:.6rem;padding:.65rem .85rem;background:var(--color-error-bg);border-radius:var(--radius-xs);border:1px solid var(--color-error-border);cursor:pointer">
+          <div style="width:24px;height:24px;border-radius:6px;background:rgba(192,57,43,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="banknote" style="width:12px;height:12px;color:var(--color-error)"></i></div>
+          <div style="flex:1"><p style="font-size:.74rem;font-weight:600;color:var(--color-error)">Anticipo vence hoy</p><p style="font-size:.64rem;color:var(--color-texto-muted)">#APT-094 · Rodríguez · Apt. 201</p></div>
+          <span style="font-size:.58rem;color:var(--color-texto-muted)">Hoy</span>
+        </div>
+
+        <div style="display:flex;align-items:flex-start;gap:.6rem;padding:.65rem .85rem;background:var(--color-advertencia-bg);border-radius:var(--radius-xs);border:1px solid var(--color-advertencia-border);cursor:pointer">
+          <div style="width:24px;height:24px;border-radius:6px;background:rgba(176,125,32,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="package" style="width:12px;height:12px;color:var(--color-advertencia)"></i></div>
+          <div style="flex:1"><p style="font-size:.74rem;font-weight:600;color:#7D5A1E">Stock amenities bajo</p><p style="font-size:.64rem;color:var(--color-texto-muted)">Solo 4 kits restantes · Mín: 12</p></div>
+          <span style="font-size:.58rem;color:var(--color-texto-muted)">Hoy</span>
+        </div>
+
+        <div style="display:flex;align-items:flex-start;gap:.6rem;padding:.65rem .85rem;background:var(--color-advertencia-bg);border-radius:var(--radius-xs);border:1px solid var(--color-advertencia-border);cursor:pointer">
+          <div style="width:24px;height:24px;border-radius:6px;background:rgba(176,125,32,.12);display:flex;align-items:center;justify-content:center;flex-shrink:0"><i data-lucide="wrench" style="width:12px;height:12px;color:var(--color-advertencia)"></i></div>
+          <div style="flex:1"><p style="font-size:.74rem;font-weight:600;color:#7D5A1E">Mantenimiento pendiente</p><p style="font-size:.64rem;color:var(--color-texto-muted)">Apt. 201 · Grifo cocina · 2 días</p></div>
+          <span style="font-size:.58rem;color:var(--color-texto-muted)">2 días</span>
+        </div>
+
+      </div>
+      <div class="sc__foot">
+        <a href="#" class="btn-link" onclick="switchView('v-limpieza')">Ver limpieza <i data-lucide="arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+</div><!-- /v-dashboard -->
+
+<!-- ══ VISTA 2: RESERVAS ══ -->
+<div class="view" id="v-reservas">
+  <div class="ph">
+    <div><span class="ph__eyebrow">— Gestión —</span><h1 class="ph__title">Reservas · Apartamentos</h1></div>
+    <div class="ph__actions">
+      <button class="btn btn--outline btn--sm"><i data-lucide="download"></i> Exportar</button>
+      <button class="btn btn--primary btn--sm" onclick="openModal('modal-reserva')"><i data-lucide="plus"></i> Nueva Reserva</button>
+    </div>
+  </div>
+
+  <div class="filter-bar">
+    <button class="ftab active" data-ft="todas">Todas <span class="n">(18)</span></button>
+    <button class="ftab" data-ft="confirmadas">Confirmadas <span class="n">(9)</span></button>
+    <button class="ftab" data-ft="pendientes">Pendientes <span class="n">(5)</span></button>
+    <button class="ftab" data-ft="canceladas">Canceladas <span class="n">(2)</span></button>
+    <button class="ftab" data-ft="finalizadas">Finalizadas <span class="n">(2)</span></button>
+    <div style="margin-left:auto">
+      <div class="topbar__search" style="max-width:220px"><i data-lucide="search"></i><input type="text" placeholder="Buscar..."></div>
+    </div>
+  </div>
+
+  <div class="sc">
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead><tr>
+          <th>Código</th><th>Cliente</th><th>Apartamento</th>
+          <th>Ingreso</th><th>Salida</th><th>Pers.</th>
+          <th>Estado</th><th>Valor</th><th style="text-align:center">Acciones</th>
+        </tr></thead>
+        <tbody>
+          <tr onclick="openResPanel('APT-089')" style="cursor:pointer">
+            <td><span class="cell-mono">#APT-089</span></td>
+            <td><div style="display:flex;align-items:center;gap:.5rem"><div class="av">MG</div><div><div class="cell-name">María García</div><div class="cell-sub">+57 310 234 5678</div></div></div></td>
+            <td><div style="display:flex;align-items:center;gap:.4rem"><i data-lucide="building-2" style="width:13px;height:13px;color:var(--color-dorado-dark)"></i><span style="font-size:.78rem;font-weight:500">Suite 101 · Panorámica</span></div></td>
+            <td><div class="cell-name" style="font-size:.78rem">15 jul</div><div class="cell-sub">3:00 PM</div></td>
+            <td><div class="cell-name" style="font-size:.78rem">18 jul</div><div class="cell-sub">12:00 PM</div></td>
+            <td style="text-align:center;font-weight:600">2</td>
+            <td><span class="badge badge--confirmado">Confirmado</span></td>
+            <td><span class="cell-monto">$960.000</span></td>
+            <td><div class="act-g" style="justify-content:center"><button class="act-btn"><i data-lucide="eye"></i></button><button class="act-btn"><i data-lucide="edit-3"></i></button><button class="act-btn"><i data-lucide="more-vertical"></i></button></div></td>
+          </tr>
+          <tr onclick="openResPanel('APT-090')" style="cursor:pointer">
+            <td><span class="cell-mono">#APT-090</span></td>
+            <td><div style="display:flex;align-items:center;gap:.5rem"><div class="av avatar--gold">CR</div><div><div class="cell-name">Carlos Rodríguez</div><div class="cell-sub">+57 315 876 5432</div></div></div></td>
+            <td><div style="display:flex;align-items:center;gap:.4rem"><i data-lucide="building-2" style="width:13px;height:13px;color:var(--color-dorado-dark)"></i><span style="font-size:.78rem;font-weight:500">Suite 201 · Jardín</span></div></td>
+            <td><div class="cell-name" style="font-size:.78rem">17 jul</div><div class="cell-sub">2:00 PM</div></td>
+            <td><div class="cell-name" style="font-size:.78rem">20 jul</div><div class="cell-sub">11:00 AM</div></td>
+            <td style="text-align:center;font-weight:600">3</td>
+            <td><span class="badge badge--pendiente">Pendiente</span></td>
+            <td><span class="cell-monto">$840.000</span></td>
+            <td><div class="act-g" style="justify-content:center"><button class="act-btn"><i data-lucide="eye"></i></button><button class="act-btn"><i data-lucide="edit-3"></i></button><button class="act-btn"><i data-lucide="more-vertical"></i></button></div></td>
+          </tr>
+          <tr onclick="openResPanel('APT-091')" style="cursor:pointer">
+            <td><span class="cell-mono">#APT-091</span></td>
+            <td><div style="display:flex;align-items:center;gap:.5rem"><div class="av">AL</div><div><div class="cell-name">Ana López</div><div class="cell-sub">+57 320 543 2109</div></div></div></td>
+            <td><div style="display:flex;align-items:center;gap:.4rem"><i data-lucide="building-2" style="width:13px;height:13px;color:var(--color-dorado-dark)"></i><span style="font-size:.78rem;font-weight:500">Suite 301 · Mirador</span></div></td>
+            <td><div class="cell-name" style="font-size:.78rem">16 jul</div></td>
+            <td><div class="cell-name" style="font-size:.78rem">19 jul</div></td>
+            <td style="text-align:center;font-weight:600">2</td>
+            <td><span class="badge badge--confirmado">Confirmado</span></td>
+            <td><span class="cell-monto">$1.140.000</span></td>
+            <td><div class="act-g" style="justify-content:center"><button class="act-btn"><i data-lucide="eye"></i></button><button class="act-btn"><i data-lucide="edit-3"></i></button><button class="act-btn"><i data-lucide="more-vertical"></i></button></div></td>
+          </tr>
+          <tr>
+            <td><span class="cell-mono">#APT-088</span></td>
+            <td><div style="display:flex;align-items:center;gap:.5rem"><div class="av">JP</div><div><div class="cell-name">Juan Pérez</div><div class="cell-sub">+57 318 765 4321</div></div></div></td>
+            <td><div style="display:flex;align-items:center;gap:.4rem"><i data-lucide="building-2" style="width:13px;height:13px;color:var(--color-dorado-dark)"></i><span style="font-size:.78rem;font-weight:500">Suite 303 · Nocturna</span></div></td>
+            <td><div class="cell-name" style="font-size:.78rem">10 jul</div></td>
+            <td><div class="cell-name" style="font-size:.78rem">12 jul</div></td>
+            <td style="text-align:center;font-weight:600">2</td>
+            <td><span class="badge badge--finalizado">Finalizado</span></td>
+            <td><span class="cell-monto" style="color:var(--color-texto-muted)">$680.000</span></td>
+            <td><div class="act-g" style="justify-content:center"><button class="act-btn"><i data-lucide="eye"></i></button></div></td>
+          </tr>
+          <tr>
+            <td><span class="cell-mono">#APT-092</span></td>
+            <td><div style="display:flex;align-items:center;gap:.5rem"><div class="av">SM</div><div><div class="cell-name">Sara Martínez</div><div class="cell-sub">+57 312 098 7654</div></div></div></td>
+            <td><div style="display:flex;align-items:center;gap:.4rem"><i data-lucide="building-2" style="width:13px;height:13px;color:var(--color-dorado-dark)"></i><span style="font-size:.78rem;font-weight:500">Suite 302 · Naturaleza</span></div></td>
+            <td><div class="cell-name" style="font-size:.78rem">15 jul</div><div class="cell-sub">3:00 PM</div></td>
+            <td><div class="cell-name" style="font-size:.78rem">17 jul</div><div class="cell-sub">11:00 AM</div></td>
+            <td style="text-align:center;font-weight:600">4</td>
+            <td><span class="badge badge--confirmado">Confirmado</span></td>
+            <td><span class="cell-monto">$520.000</span></td>
+            <td><div class="act-g" style="justify-content:center"><button class="act-btn"><i data-lucide="eye"></i></button><button class="act-btn"><i data-lucide="edit-3"></i></button><button class="act-btn"><i data-lucide="more-vertical"></i></button></div></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="sc__foot">
+      <span style="font-size:.7rem;color:var(--color-texto-muted)">Mostrando 5 de 18 reservas</span>
+      <button class="btn-link">Ver todas <i data-lucide="arrow-right"></i></button>
+    </div>
+  </div>
+</div><!-- /v-reservas -->
+
+<!-- Panel lateral reserva -->
+<div class="res-panel" id="res-panel">
+  <div class="res-panel__head">
+    <span class="res-panel__title" id="res-panel-title">Reserva #APT-089</span>
+    <button class="res-panel__close" onclick="closeResPanel()"><i data-lucide="x"></i></button>
+  </div>
+  <div class="res-panel__body">
+    <div class="res-panel__section">
+      <p class="res-panel__section-title">Huésped</p>
+      <div class="res-panel__row"><span class="res-panel__key">Nombre</span><span class="res-panel__val">María García</span></div>
+      <div class="res-panel__row"><span class="res-panel__key">Teléfono</span><span class="res-panel__val">+57 310 234 5678</span></div>
+      <div class="res-panel__row"><span class="res-panel__key">Correo</span><span class="res-panel__val">m.garcia@email.com</span></div>
+      <div class="res-panel__row"><span class="res-panel__key">Ciudad</span><span class="res-panel__val">Bogotá</span></div>
+    </div>
+    <div class="res-panel__section">
+      <p class="res-panel__section-title">Estadía</p>
+      <div class="res-panel__row"><span class="res-panel__key">Apartamento</span><span class="res-panel__val">Suite 101 · Panorámica</span></div>
+      <div class="res-panel__row"><span class="res-panel__key">Ingreso</span><span class="res-panel__val">15 jul · 3:00 PM</span></div>
+      <div class="res-panel__row"><span class="res-panel__key">Salida</span><span class="res-panel__val">18 jul · 12:00 PM</span></div>
+      <div class="res-panel__row"><span class="res-panel__key">Noches</span><span class="res-panel__val">3</span></div>
+      <div class="res-panel__row"><span class="res-panel__key">Personas</span><span class="res-panel__val">2</span></div>
+    </div>
+    <div class="res-panel__section">
+      <p class="res-panel__section-title">Financiero</p>
+      <div class="res-panel__row"><span class="res-panel__key">Valor total</span><span class="res-panel__val" style="font-family:var(--font-titulo);color:var(--color-verde-bosque-dark)">$960.000</span></div>
+      <div class="res-panel__row"><span class="res-panel__key">Anticipo (30%)</span><span class="res-panel__val"><span class="badge badge--confirmado badge--no-dot">$288.000 · Pagado</span></span></div>
+      <div class="res-panel__row"><span class="res-panel__key">Saldo</span><span class="res-panel__val" style="color:var(--color-advertencia);font-weight:700">$672.000</span></div>
+    </div>
+    <div class="res-panel__section">
+      <p class="res-panel__section-title">Observaciones</p>
+      <p style="font-size:.76rem;color:var(--color-texto-muted);line-height:1.55">Viaje romántico · Solicitan fruta y flores en la habitación.</p>
+    </div>
+  </div>
+  <div class="res-panel__foot">
+    <button class="btn btn--ghost btn--sm" onclick="closeResPanel()">Cerrar</button>
+    <button class="btn btn--outline btn--sm"><i data-lucide="edit-3"></i> Editar</button>
+    <button class="btn btn--primary btn--sm"><i data-lucide="send"></i> Confirmación</button>
+  </div>
+</div>
+
+<!-- ══ VISTA 3: CALENDARIO ══ -->
+<div class="view" id="v-calendario">
+  <div class="ph">
+    <div><span class="ph__eyebrow">— Programación —</span><h1 class="ph__title">Calendario de Apartamentos</h1></div>
+    <div class="ph__actions">
+      <div class="cal-view-btns"><button class="cvbtn active">Mensual</button><button class="cvbtn">Semanal</button><button class="cvbtn">Diario</button></div>
+      <button class="btn btn--primary btn--sm" onclick="openModal('modal-bloqueo')"><i data-lucide="lock"></i> Bloquear</button>
+    </div>
+  </div>
+
+  <div class="cal-toolbar">
+    <span style="font-size:.68rem;font-weight:600;color:var(--color-texto-muted)">Filtrar por:</span>
+    <div class="cal-apt-filter">
+      <button class="caf active">Todos</button>
+      <button class="caf">Suite 101</button>
+      <button class="caf">Suite 201</button>
+      <button class="caf">Suite 202</button>
+      <button class="caf">Suite 301</button>
+      <button class="caf">Suite 302</button>
+      <button class="caf">Suite 303</button>
+    </div>
+  </div>
+
+  <div class="cal-main">
+    <div class="cal-header">
+      <button class="cal-nav-btn" id="apt-cal-prev"><i data-lucide="chevron-left"></i></button>
+      <span class="cal-month-lbl" id="apt-cal-month">Julio 2025</span>
+      <button class="cal-nav-btn" id="apt-cal-next"><i data-lucide="chevron-right"></i></button>
+    </div>
+    <div class="cal-weekdays">
+      <div class="cal-weekday">Dom</div><div class="cal-weekday">Lun</div>
+      <div class="cal-weekday">Mar</div><div class="cal-weekday">Mié</div>
+      <div class="cal-weekday">Jue</div><div class="cal-weekday">Vie</div>
+      <div class="cal-weekday">Sáb</div>
+    </div>
+    <div class="cal-grid" id="apt-cal-grid"></div>
+    <div class="cal-legend">
+      <div class="cal-legend-item"><div class="cal-legend-dot" style="background:rgba(45,106,79,.5)"></div>Check-in</div>
+      <div class="cal-legend-item"><div class="cal-legend-dot" style="background:rgba(192,57,43,.5)"></div>Check-out</div>
+      <div class="cal-legend-item"><div class="cal-legend-dot" style="background:rgba(176,125,32,.5)"></div>Limpieza</div>
+      <div class="cal-legend-item"><div class="cal-legend-dot" style="background:rgba(85,85,85,.35)"></div>Mantenimiento</div>
+      <div class="cal-legend-item"><div class="cal-legend-dot" style="background:rgba(47,79,62,.25)"></div>Bloqueado</div>
+    </div>
+  </div>
+</div><!-- /v-calendario -->
+
+<!-- ══ VISTA 4: APARTAMENTOS ══ -->
+<div class="view" id="v-apartamentos">
+  <div class="ph">
+    <div><span class="ph__eyebrow">— Propiedades —</span><h1 class="ph__title">Gestión de Apartamentos</h1></div>
+    <div class="ph__actions">
+      <button class="btn btn--primary btn--sm" onclick="openModal('modal-apt-nuevo')"><i data-lucide="plus"></i> Agregar apartamento</button>
+    </div>
+  </div>
+
+  <div class="apt-mgmt-grid">
+
+    <div class="apt-mgmt-card">
+      <div class="apt-mgmt-card__img">
+        <img src="assets/images/apartamento-hero.jpg" alt="Suite 101">
+        <div class="apt-mgmt-card__img-overlay"></div>
+        <div class="apt-mgmt-card__img-badges">
+          <span class="badge badge--ocupado badge--no-dot">Ocupado</span>
+          <span class="badge badge--no-dot" style="background:rgba(176,141,87,.85);color:#fff;border:none">★ Destacado</span>
+        </div>
+        <div class="apt-mgmt-card__img-title">Suite 101 · Panorámica</div>
+      </div>
+      <div class="apt-mgmt-card__body">
+        <p class="apt-mgmt-card__desc">Suite con vistas panorámicas al paisaje cafetero. Ideal para parejas. Balcón privado y decoración contemporánea.</p>
+        <div class="apt-mgmt-card__amenities">
+          <span class="apt-amenity"><i data-lucide="wifi"></i> WiFi</span>
+          <span class="apt-amenity"><i data-lucide="wind"></i> A/C</span>
+          <span class="apt-amenity"><i data-lucide="tv"></i> Smart TV</span>
+          <span class="apt-amenity"><i data-lucide="coffee"></i> Cafetera</span>
+          <span class="apt-amenity"><i data-lucide="users"></i> 2 pers.</span>
+        </div>
+        <div class="apt-mgmt-card__stats">
+          <div class="apt-mgmt-stat"><div class="apt-mgmt-stat__val">$320K</div><div class="apt-mgmt-stat__lbl">/ noche</div></div>
+          <div class="apt-mgmt-stat"><div class="apt-mgmt-stat__val">92%</div><div class="apt-mgmt-stat__lbl">Ocupación</div></div>
+          <div class="apt-mgmt-stat"><div class="apt-mgmt-stat__val">4,9★</div><div class="apt-mgmt-stat__lbl">Calificación</div></div>
+        </div>
+      </div>
+      <div class="apt-mgmt-card__foot">
+        <button class="btn btn--ghost btn--sm"><i data-lucide="edit-3"></i> Editar</button>
+        <button class="btn btn--ghost btn--sm"><i data-lucide="image"></i> Fotos</button>
+        <button class="btn btn--outline btn--sm" onclick="openModal('modal-reserva')"><i data-lucide="calendar-plus"></i> Reservar</button>
+      </div>
+    </div>
+
+    <div class="apt-mgmt-card">
+      <div class="apt-mgmt-card__img">
+        <img src="assets/images/fondo apartamentos.png" alt="Suite 201">
+        <div class="apt-mgmt-card__img-overlay"></div>
+        <div class="apt-mgmt-card__img-badges"><span class="badge badge--ocupado badge--no-dot">Ocupado</span></div>
+        <div class="apt-mgmt-card__img-title">Suite 201 · Jardín</div>
+      </div>
+      <div class="apt-mgmt-card__body">
+        <p class="apt-mgmt-card__desc">Amplia suite con acceso directo al jardín botánico de la propiedad. Perfecta para grupos pequeños.</p>
+        <div class="apt-mgmt-card__amenities">
+          <span class="apt-amenity"><i data-lucide="wifi"></i> WiFi</span>
+          <span class="apt-amenity"><i data-lucide="tv"></i> Smart TV</span>
+          <span class="apt-amenity"><i data-lucide="utensils"></i> Cocina</span>
+          <span class="apt-amenity"><i data-lucide="users"></i> 4 pers.</span>
+        </div>
+        <div class="apt-mgmt-card__stats">
+          <div class="apt-mgmt-stat"><div class="apt-mgmt-stat__val">$280K</div><div class="apt-mgmt-stat__lbl">/ noche</div></div>
+          <div class="apt-mgmt-stat"><div class="apt-mgmt-stat__val">85%</div><div class="apt-mgmt-stat__lbl">Ocupación</div></div>
+          <div class="apt-mgmt-stat"><div class="apt-mgmt-stat__val">4,8★</div><div class="apt-mgmt-stat__lbl">Calificación</div></div>
+        </div>
+      </div>
+      <div class="apt-mgmt-card__foot">
+        <button class="btn btn--ghost btn--sm"><i data-lucide="edit-3"></i> Editar</button>
+        <button class="btn btn--ghost btn--sm"><i data-lucide="image"></i> Fotos</button>
+        <button class="btn btn--outline btn--sm" onclick="openModal('modal-reserva')"><i data-lucide="calendar-plus"></i> Reservar</button>
+      </div>
+    </div>
+
+    <div class="apt-mgmt-card">
+      <div class="apt-mgmt-card__img">
+        <img src="assets/images/hacienda-hero.jpg" alt="Suite 301">
+        <div class="apt-mgmt-card__img-overlay"></div>
+        <div class="apt-mgmt-card__img-badges"><span class="badge badge--ocupado badge--no-dot">Ocupado</span></div>
+        <div class="apt-mgmt-card__img-title">Suite 301 · Mirador</div>
+      </div>
+      <div class="apt-mgmt-card__body">
+        <p class="apt-mgmt-card__desc">Piso 3, vistas privilegiadas al Nevado del Ruiz y el Valle del Cauca. La suite más solicitada.</p>
+        <div class="apt-mgmt-card__amenities">
+          <span class="apt-amenity"><i data-lucide="wifi"></i> WiFi</span>
+          <span class="apt-amenity"><i data-lucide="wind"></i> A/C</span>
+          <span class="apt-amenity"><i data-lucide="tv"></i> Smart TV</span>
+          <span class="apt-amenity"><i data-lucide="mountain"></i> Vista Nevado</span>
+          <span class="apt-amenity"><i data-lucide="users"></i> 2 pers.</span>
+        </div>
+        <div class="apt-mgmt-card__stats">
+          <div class="apt-mgmt-stat"><div class="apt-mgmt-stat__val">$380K</div><div class="apt-mgmt-stat__lbl">/ noche</div></div>
+          <div class="apt-mgmt-stat"><div class="apt-mgmt-stat__val">96%</div><div class="apt-mgmt-stat__lbl">Ocupación</div></div>
+          <div class="apt-mgmt-stat"><div class="apt-mgmt-stat__val">5,0★</div><div class="apt-mgmt-stat__lbl">Calificación</div></div>
+        </div>
+      </div>
+      <div class="apt-mgmt-card__foot">
+        <button class="btn btn--ghost btn--sm"><i data-lucide="edit-3"></i> Editar</button>
+        <button class="btn btn--ghost btn--sm"><i data-lucide="image"></i> Fotos</button>
+        <button class="btn btn--outline btn--sm" onclick="openModal('modal-reserva')"><i data-lucide="calendar-plus"></i> Reservar</button>
+      </div>
+    </div>
+
+    <div class="apt-mgmt-card">
+      <div class="apt-mgmt-card__img">
+        <img src="assets/images/imagen de noche editada.png" alt="Suite 303">
+        <div class="apt-mgmt-card__img-overlay"></div>
+        <div class="apt-mgmt-card__img-badges"><span class="badge badge--disponible badge--no-dot">Disponible</span></div>
+        <div class="apt-mgmt-card__img-title">Suite 303 · Nocturna</div>
+      </div>
+      <div class="apt-mgmt-card__body">
+        <p class="apt-mgmt-card__desc">Diseñada para la experiencia nocturna. Techo deslizable para observación de estrellas desde la cama.</p>
+        <div class="apt-mgmt-card__amenities">
+          <span class="apt-amenity"><i data-lucide="wifi"></i> WiFi</span>
+          <span class="apt-amenity"><i data-lucide="moon"></i> Techo sky</span>
+          <span class="apt-amenity"><i data-lucide="tv"></i> Smart TV</span>
+          <span class="apt-amenity"><i data-lucide="users"></i> 2 pers.</span>
+        </div>
+        <div class="apt-mgmt-card__stats">
+          <div class="apt-mgmt-stat"><div class="apt-mgmt-stat__val">$340K</div><div class="apt-mgmt-stat__lbl">/ noche</div></div>
+          <div class="apt-mgmt-stat"><div class="apt-mgmt-stat__val">78%</div><div class="apt-mgmt-stat__lbl">Ocupación</div></div>
+          <div class="apt-mgmt-stat"><div class="apt-mgmt-stat__val">4,7★</div><div class="apt-mgmt-stat__lbl">Calificación</div></div>
+        </div>
+      </div>
+      <div class="apt-mgmt-card__foot">
+        <button class="btn btn--ghost btn--sm"><i data-lucide="edit-3"></i> Editar</button>
+        <button class="btn btn--ghost btn--sm"><i data-lucide="image"></i> Fotos</button>
+        <button class="btn btn--primary btn--sm" onclick="openModal('modal-reserva')"><i data-lucide="calendar-plus"></i> Reservar</button>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /v-apartamentos -->
+
+<!-- ══ VISTA 5: HUÉSPEDES ══ -->
+<div class="view" id="v-huespedes">
+  <div class="ph">
+    <div><span class="ph__eyebrow">— Directorio —</span><h1 class="ph__title">Huéspedes</h1></div>
+    <div class="ph__actions">
+      <div class="topbar__search" style="max-width:230px"><i data-lucide="search"></i><input type="text" placeholder="Buscar huésped..."></div>
+      <button class="btn btn--primary btn--sm" onclick="openModal('modal-huesped')"><i data-lucide="user-plus"></i> Nuevo</button>
+    </div>
+  </div>
+  <div class="hues-grid">
+    <div class="hues-card"><div class="hues-card__top"><div class="avatar avatar--lg">MG</div><div><div class="hues-card__name">María García</div><div class="hues-card__city">Bogotá · Colombia</div><span class="badge badge--ocupado badge--no-dot" style="margin-top:.28rem">Activa ahora</span></div></div><div class="hues-card__meta"><div><div class="hues-card__meta-val">5</div><div>Visitas</div></div><div><div class="hues-card__meta-val">15 jul</div><div>Actual</div></div><div><div class="hues-card__meta-val">4,9★</div><div>Rating</div></div></div></div>
+    <div class="hues-card"><div class="hues-card__top"><div class="avatar avatar--lg avatar--gold">CR</div><div><div class="hues-card__name">Carlos Rodríguez</div><div class="hues-card__city">Medellín · Colombia</div><span class="badge badge--pendiente badge--no-dot" style="margin-top:.28rem">Próximo 17 jul</span></div></div><div class="hues-card__meta"><div><div class="hues-card__meta-val">3</div><div>Visitas</div></div><div><div class="hues-card__meta-val">17 jul</div><div>Próxima</div></div><div><div class="hues-card__meta-val">5,0★</div><div>Rating</div></div></div></div>
+    <div class="hues-card"><div class="hues-card__top"><div class="avatar avatar--lg">AL</div><div><div class="hues-card__name">Ana López</div><div class="hues-card__city">Cali · Colombia</div></div></div><div class="hues-card__meta"><div><div class="hues-card__meta-val">2</div><div>Visitas</div></div><div><div class="hues-card__meta-val">16 jul</div><div>Actual</div></div><div><div class="hues-card__meta-val">4,8★</div><div>Rating</div></div></div></div>
+    <div class="hues-card"><div class="hues-card__top"><div class="avatar avatar--lg">JP</div><div><div class="hues-card__name">Juan Pérez</div><div class="hues-card__city">Manizales · Colombia</div></div></div><div class="hues-card__meta"><div><div class="hues-card__meta-val">4</div><div>Visitas</div></div><div><div class="hues-card__meta-val">12 jul</div><div>Última</div></div><div><div class="hues-card__meta-val">4,7★</div><div>Rating</div></div></div></div>
+    <div class="hues-card"><div class="hues-card__top"><div class="avatar avatar--lg">SM</div><div><div class="hues-card__name">Sara Martínez</div><div class="hues-card__city">Pereira · Colombia</div><span class="badge badge--confirmado badge--no-dot" style="margin-top:.28rem">Activa</span></div></div><div class="hues-card__meta"><div><div class="hues-card__meta-val">2</div><div>Visitas</div></div><div><div class="hues-card__meta-val">15 jul</div><div>Actual</div></div><div><div class="hues-card__meta-val">4,9★</div><div>Rating</div></div></div></div>
+    <div class="hues-card"><div class="hues-card__top"><div class="avatar avatar--lg">RT</div><div><div class="hues-card__name">Roberto Torres</div><div class="hues-card__city">Bucaramanga · Col.</div></div></div><div class="hues-card__meta"><div><div class="hues-card__meta-val">1</div><div>Visitas</div></div><div><div class="hues-card__meta-val">22 jul</div><div>Próxima</div></div><div><div class="hues-card__meta-val">—</div><div>Rating</div></div></div></div>
+  </div>
+</div><!-- /v-huespedes -->
+
+<!-- ══ VISTA 6: LIMPIEZA ══ -->
+<div class="view" id="v-limpieza">
+  <div class="ph">
+    <div><span class="ph__eyebrow">— Operativo —</span><h1 class="ph__title">Control de Limpieza</h1></div>
+    <div class="ph__actions">
+      <button class="btn btn--primary btn--sm" onclick="openModal('modal-limpieza')"><i data-lucide="plus"></i> Asignar tarea</button>
+    </div>
+  </div>
+  <div class="limpieza-grid">
+
+    <div class="limp-card limp-card--urgente">
+      <div class="limp-card__head"><span style="font-family:var(--font-titulo);font-size:1rem;font-weight:600;color:var(--color-verde-bosque-dark)">Suite 302</span><span class="badge badge--cancelado badge--no-dot">Urgente</span></div>
+      <div class="limp-card__body">
+        <div class="limp-row"><i data-lucide="clock"></i><span>Check-out: <strong>Hace 2h</strong></span></div>
+        <div class="limp-row"><i data-lucide="log-in"></i><span>Check-in: <strong>Hoy 3PM</strong></span></div>
+        <div class="limp-row"><i data-lucide="user-x"></i><span style="color:var(--color-error)">Sin camarera asignada</span></div>
+      </div>
+      <div class="limp-card__progress"><div class="limp-card__progress-bar" style="width:0%"></div></div>
+      <div class="limp-card__foot">
+        <button class="btn btn--danger btn--sm btn--full" onclick="openModal('modal-limpieza')"><i data-lucide="user-plus"></i> Asignar ahora</button>
+      </div>
+    </div>
+
+    <div class="limp-card limp-card--urgente">
+      <div class="limp-card__head"><span style="font-family:var(--font-titulo);font-size:1rem;font-weight:600;color:var(--color-verde-bosque-dark)">Suite 202</span><span class="badge badge--cancelado badge--no-dot">Urgente</span></div>
+      <div class="limp-card__body">
+        <div class="limp-row"><i data-lucide="clock"></i><span>Check-out: <strong>9AM</strong></span></div>
+        <div class="limp-row"><i data-lucide="log-in"></i><span>Check-in: <strong>Mañana 2PM</strong></span></div>
+        <div class="limp-row"><i data-lucide="user"></i><span>Asignada: <strong>María A.</strong></span></div>
+      </div>
+      <div class="limp-card__progress"><div class="limp-card__progress-bar" style="width:40%"></div></div>
+      <div class="limp-card__foot">
+        <button class="btn btn--ghost btn--sm"><i data-lucide="eye"></i> Seguimiento</button>
+        <button class="btn btn--outline btn--sm" onclick="showToast('Estado actualizado','ok')"><i data-lucide="check"></i> Completar</button>
+      </div>
+    </div>
+
+    <div class="limp-card limp-card--hoy">
+      <div class="limp-card__head"><span style="font-family:var(--font-titulo);font-size:1rem;font-weight:600;color:var(--color-verde-bosque-dark)">Suite 101</span><span class="badge badge--pendiente badge--no-dot">Hoy</span></div>
+      <div class="limp-card__body">
+        <div class="limp-row"><i data-lucide="clock"></i><span>Checkout: <strong>Mañana 12PM</strong></span></div>
+        <div class="limp-row"><i data-lucide="calendar"></i><span>Limpieza prog.: <strong>Mañana 9AM</strong></span></div>
+        <div class="limp-row"><i data-lucide="user"></i><span>Asignada: <strong>Sandra C.</strong></span></div>
+      </div>
+      <div class="limp-card__progress"><div class="limp-card__progress-bar" style="width:0%"></div></div>
+      <div class="limp-card__foot">
+        <button class="btn btn--ghost btn--sm btn--full" onclick="openModal('modal-limpieza')"><i data-lucide="edit-3"></i> Editar programación</button>
+      </div>
+    </div>
+
+    <div class="limp-card limp-card--ok">
+      <div class="limp-card__head"><span style="font-family:var(--font-titulo);font-size:1rem;font-weight:600;color:var(--color-verde-bosque-dark)">Suite 201</span><span class="badge badge--disponible badge--no-dot">En curso</span></div>
+      <div class="limp-card__body">
+        <div class="limp-row"><i data-lucide="clock"></i><span>Iniciada: <strong>10:30 AM</strong></span></div>
+        <div class="limp-row"><i data-lucide="log-in"></i><span>Check-in: <strong>17 jul 2PM</strong></span></div>
+        <div class="limp-row"><i data-lucide="user"></i><span>Camarera: <strong>María A.</strong></span></div>
+      </div>
+      <div class="limp-card__progress"><div class="limp-card__progress-bar" style="width:70%"></div></div>
+      <div class="limp-card__foot">
+        <button class="btn btn--ghost btn--sm"><i data-lucide="eye"></i> Ver checklist</button>
+        <button class="btn btn--outline btn--sm" onclick="showToast('Limpieza completada','ok')"><i data-lucide="check"></i> Finalizar</button>
+      </div>
+    </div>
+
+    <div class="limp-card limp-card--ok">
+      <div class="limp-card__head"><span style="font-family:var(--font-titulo);font-size:1rem;font-weight:600;color:var(--color-verde-bosque-dark)">Suite 301</span><span class="badge badge--confirmado badge--no-dot">Lista</span></div>
+      <div class="limp-card__body">
+        <div class="limp-row"><i data-lucide="check-circle"></i><span style="color:var(--color-exito)">Limpieza completada</span></div>
+        <div class="limp-row"><i data-lucide="clock"></i><span>Finalizada: <strong>08:45 AM</strong></span></div>
+        <div class="limp-row"><i data-lucide="user"></i><span>Por: <strong>Sandra C.</strong></span></div>
+      </div>
+      <div class="limp-card__progress"><div class="limp-card__progress-bar" style="width:100%"></div></div>
+      <div class="limp-card__foot">
+        <button class="btn btn--ghost btn--sm btn--full"><i data-lucide="clipboard-check"></i> Ver reporte</button>
+      </div>
+    </div>
+
+    <div class="limp-card limp-card--ok">
+      <div class="limp-card__head"><span style="font-family:var(--font-titulo);font-size:1rem;font-weight:600;color:var(--color-verde-bosque-dark)">Suite 303</span><span class="badge badge--disponible badge--no-dot">Disponible</span></div>
+      <div class="limp-card__body">
+        <div class="limp-row"><i data-lucide="check-circle"></i><span style="color:var(--color-exito)">Suite lista y disponible</span></div>
+        <div class="limp-row"><i data-lucide="calendar"></i><span>Próxima reserva: <strong>22 jul</strong></span></div>
+        <div class="limp-row"><i data-lucide="user"></i><span>Última limpieza: <strong>María A.</strong></span></div>
+      </div>
+      <div class="limp-card__progress"><div class="limp-card__progress-bar" style="width:100%"></div></div>
+      <div class="limp-card__foot">
+        <button class="btn btn--ghost btn--sm btn--full"><i data-lucide="clipboard-check"></i> Ver reporte</button>
+      </div>
+    </div>
+
+  </div>
+</div><!-- /v-limpieza -->
+
+<!-- ══ VISTA 7: PERSONAL ══ -->
+<div class="view" id="v-personal">
+  <div class="ph">
+    <div><span class="ph__eyebrow">— Equipo —</span><h1 class="ph__title">Personal</h1></div>
+    <div class="ph__actions"><button class="btn btn--primary btn--sm" onclick="openModal('modal-empleado')"><i data-lucide="user-plus"></i> Agregar</button></div>
+  </div>
+
+  <div style="display:flex;flex-direction:column;gap:1.2rem">
+    <div><div class="section-label"><i data-lucide="sparkles" style="width:12px;height:12px;color:var(--color-dorado-dark)"></i> Limpieza y Housekeeping</div>
+    <div class="staff-grid">
+      <div class="staff-card"><div class="staff-card__top"><div class="avatar avatar--md">MA</div><div><div class="staff-card__name">María Arias</div><div class="staff-card__role">Jefe de limpieza</div></div><span class="badge badge--ocupado badge--no-dot">Activo</span></div><div class="staff-card__tags"><span class="staff-tag">Limpieza</span><span class="staff-tag">Supervisión</span></div><div class="staff-card__foot"><span class="staff-card__turno">7AM – 3PM</span><span class="staff-card__tel">+57 318 234</span></div></div>
+      <div class="staff-card"><div class="staff-card__top"><div class="avatar avatar--md">SC</div><div><div class="staff-card__name">Sandra Castro</div><div class="staff-card__role">Camarera</div></div><span class="badge badge--mant badge--no-dot">Descanso</span></div><div class="staff-card__tags"><span class="staff-tag">Habitaciones</span></div><div class="staff-card__foot"><span class="staff-card__turno">8AM – 4PM</span><span class="staff-card__tel">+57 320 567</span></div></div>
+      <div class="staff-card"><div class="staff-card__top"><div class="avatar avatar--md">LG</div><div><div class="staff-card__name">Laura Gómez</div><div class="staff-card__role">Camarera</div></div><span class="badge badge--ocupado badge--no-dot">Activo</span></div><div class="staff-card__tags"><span class="staff-tag">Habitaciones</span><span class="staff-tag">Áreas comunes</span></div><div class="staff-card__foot"><span class="staff-card__turno">7AM – 3PM</span><span class="staff-card__tel">+57 312 891</span></div></div>
+    </div></div>
+
+    <div><div class="section-label"><i data-lucide="key" style="width:12px;height:12px;color:var(--color-dorado-dark)"></i> Recepción y Atención</div>
+    <div class="staff-grid">
+      <div class="staff-card"><div class="staff-card__top"><div class="avatar avatar--md avatar--gold">DV</div><div><div class="staff-card__name">Diana Vargas</div><div class="staff-card__role">Coordinadora</div></div><span class="badge badge--ocupado badge--no-dot">Activo</span></div><div class="staff-card__tags"><span class="staff-tag">Recepción</span><span class="staff-tag">Reservas</span></div><div class="staff-card__foot"><span class="staff-card__turno">8AM – 6PM</span><span class="staff-card__tel">+57 314 678</span></div></div>
+      <div class="staff-card"><div class="staff-card__top"><div class="avatar avatar--md">FM</div><div><div class="staff-card__name">Felipe Mora</div><div class="staff-card__role">Auxiliar servicio</div></div><span class="badge badge--ocupado badge--no-dot">Activo</span></div><div class="staff-card__tags"><span class="staff-tag">Servicios</span><span class="staff-tag">Desayuno</span></div><div class="staff-card__foot"><span class="staff-card__turno">6AM – 2PM</span><span class="staff-card__tel">+57 316 012</span></div></div>
+    </div></div>
+
+    <div><div class="section-label"><i data-lucide="wrench" style="width:12px;height:12px;color:var(--color-dorado-dark)"></i> Mantenimiento</div>
+    <div class="staff-grid">
+      <div class="staff-card"><div class="staff-card__top"><div class="avatar avatar--md">JH</div><div><div class="staff-card__name">Jorge Herrera</div><div class="staff-card__role">Técnico general</div></div><span class="badge badge--ocupado badge--no-dot">Activo</span></div><div class="staff-card__tags"><span class="staff-tag">Eléctrico</span><span class="staff-tag">Plomería</span></div><div class="staff-card__foot"><span class="staff-card__turno">8AM – 5PM</span><span class="staff-card__tel">+57 315 345</span></div></div>
+    </div></div>
+  </div>
+</div><!-- /v-personal -->
+
+<!-- ══ VISTA 8: MANTENIMIENTO ══ -->
+<div class="view" id="v-mantenimiento">
+  <div class="ph">
+    <div><span class="ph__eyebrow">— Infraestructura —</span><h1 class="ph__title">Mantenimiento</h1></div>
+    <div class="ph__actions"><button class="btn btn--primary btn--sm" onclick="openModal('modal-mant')"><i data-lucide="plus"></i> Nueva tarea</button></div>
+  </div>
+  <div class="kanban">
+    <div class="kanban-col kanban-col--pendiente">
+      <div class="kanban-col__head"><span class="kanban-col__title"><i data-lucide="clock" style="width:13px;height:13px"></i> Pendiente</span><span class="kanban-col__count">3</span></div>
+      <div class="kanban-col__body">
+        <div class="kanban-card"><div class="kanban-card__cat"><i data-lucide="droplets"></i> Plomería</div><div class="kanban-card__title">Grifo cocina Apt. 201 gotea</div><div class="kanban-card__meta"><div style="display:flex;align-items:center;gap:.25rem;font-size:.63rem"><i data-lucide="calendar" style="width:11px;height:11px"></i>Hoy</div><span class="badge badge--cancelado badge--no-dot" style="font-size:.55rem">Urgente</span></div></div>
+        <div class="kanban-card"><div class="kanban-card__cat"><i data-lucide="wind"></i> Climatización</div><div class="kanban-card__title">A/C Suite 303 hace ruido</div><div class="kanban-card__meta"><div style="display:flex;align-items:center;gap:.25rem;font-size:.63rem"><i data-lucide="calendar" style="width:11px;height:11px"></i>18 jul</div><span class="badge badge--mant badge--no-dot" style="font-size:.55rem">Normal</span></div></div>
+        <div class="kanban-card"><div class="kanban-card__cat"><i data-lucide="lightbulb"></i> Eléctrico</div><div class="kanban-card__title">Toma de corriente baño Suite 101</div><div class="kanban-card__meta"><div style="display:flex;align-items:center;gap:.25rem;font-size:.63rem"><i data-lucide="calendar" style="width:11px;height:11px"></i>20 jul</div><span class="badge badge--mant badge--no-dot" style="font-size:.55rem">Normal</span></div></div>
+      </div>
+    </div>
+    <div class="kanban-col kanban-col--proceso">
+      <div class="kanban-col__head"><span class="kanban-col__title"><i data-lucide="loader" style="width:13px;height:13px"></i> En proceso</span><span class="kanban-col__count">2</span></div>
+      <div class="kanban-col__body">
+        <div class="kanban-card"><div class="kanban-card__cat"><i data-lucide="tv"></i> Smart TV</div><div class="kanban-card__title">Calibración Smart TV Suite 202</div><div class="kanban-card__meta"><div style="display:flex;align-items:center;gap:.25rem;font-size:.63rem"><i data-lucide="calendar" style="width:11px;height:11px"></i>Inicio: 15 jul</div><span class="badge badge--ocupado badge--no-dot" style="font-size:.55rem">En curso</span></div></div>
+        <div class="kanban-card"><div class="kanban-card__cat"><i data-lucide="wifi"></i> Red</div><div class="kanban-card__title">Ampliar cobertura WiFi piso 3</div><div class="kanban-card__meta"><div style="display:flex;align-items:center;gap:.25rem;font-size:.63rem"><i data-lucide="calendar" style="width:11px;height:11px"></i>Inicio: 14 jul</div><span class="badge badge--ocupado badge--no-dot" style="font-size:.55rem">En curso</span></div></div>
+      </div>
+    </div>
+    <div class="kanban-col kanban-col--ok">
+      <div class="kanban-col__head"><span class="kanban-col__title"><i data-lucide="check-circle" style="width:13px;height:13px"></i> Finalizado</span><span class="kanban-col__count">5</span></div>
+      <div class="kanban-col__body">
+        <div class="kanban-card"><div class="kanban-card__cat"><i data-lucide="lock"></i> Seguridad</div><div class="kanban-card__title">Cambio cerradura electrónica Suite 301</div><div class="kanban-card__meta"><div style="display:flex;align-items:center;gap:.25rem;font-size:.63rem"><i data-lucide="calendar" style="width:11px;height:11px"></i>12 jul</div><span class="badge badge--disponible badge--no-dot" style="font-size:.55rem">Listo</span></div></div>
+        <div class="kanban-card"><div class="kanban-card__cat"><i data-lucide="droplets"></i> Plomería</div><div class="kanban-card__title">Presión ducha Suite 101 restaurada</div><div class="kanban-card__meta"><div style="display:flex;align-items:center;gap:.25rem;font-size:.63rem"><i data-lucide="calendar" style="width:11px;height:11px"></i>10 jul</div><span class="badge badge--disponible badge--no-dot" style="font-size:.55rem">Listo</span></div></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /v-mantenimiento -->
+
+<!-- ══ VISTA 9: FINANZAS ══ -->
+<div class="view" id="v-finanzas">
+  <div class="ph">
+    <div><span class="ph__eyebrow">— Financiero —</span><h1 class="ph__title">Finanzas · Apartamentos</h1></div>
+    <div class="ph__actions">
+      <div style="display:flex;gap:.3rem">
+        <button class="ftab active">Mensual</button>
+        <button class="ftab">Trimestral</button>
+        <button class="ftab">Anual</button>
+      </div>
+    </div>
+  </div>
+  <div class="kpi-grid" style="margin-bottom:1.1rem">
+    <div class="kpi-card" style="--kpi-c:#2D6A4F;--kpi-bg:rgba(45,106,79,.1);--kpi-svg:#2D6A4F"><div class="kpi-icon"><i data-lucide="trending-up" style="width:19px;height:19px"></i></div><div><span class="kpi-label">Ingresos julio</span><div class="kpi-value">$6,2M</div><div class="kpi-trend kpi-trend--up"><i data-lucide="trending-up"></i> +12%</div></div></div>
+    <div class="kpi-card" style="--kpi-c:#C0392B;--kpi-bg:rgba(192,57,43,.1);--kpi-svg:#C0392B"><div class="kpi-icon"><i data-lucide="trending-down" style="width:19px;height:19px"></i></div><div><span class="kpi-label">Gastos julio</span><div class="kpi-value">$1,8M</div><div class="kpi-trend kpi-trend--neutral"><i data-lucide="minus"></i> Sin var.</div></div></div>
+    <div class="kpi-card" style="--kpi-c:#B08D57;--kpi-bg:rgba(176,141,87,.1);--kpi-svg:#8C6D3F"><div class="kpi-icon"><i data-lucide="wallet" style="width:19px;height:19px"></i></div><div><span class="kpi-label">Utilidad neta</span><div class="kpi-value">$4,4M</div><div class="kpi-trend kpi-trend--up"><i data-lucide="trending-up"></i> +15%</div></div></div>
+    <div class="kpi-card" style="--kpi-c:#556B2F;--kpi-bg:rgba(85,107,47,.1);--kpi-svg:#556B2F"><div class="kpi-icon"><i data-lucide="percent" style="width:19px;height:19px"></i></div><div><span class="kpi-label">Margen</span><div class="kpi-value">71%</div><div class="kpi-trend kpi-trend--up"><i data-lucide="trending-up"></i> +2pp</div></div></div>
+  </div>
+
+  <div class="grid-main-side--wide">
+    <div class="sc">
+      <div class="sc__head">
+        <span class="sc__title"><i data-lucide="bar-chart-2"></i> Ingresos por mes</span>
+        <div style="display:flex;gap:.35rem">
+          <div style="display:flex;align-items:center;gap:.35rem;font-size:.7rem;color:var(--color-texto-muted)"><div style="width:10px;height:3px;background:var(--color-verde-bosque);border-radius:2px"></div>Ingresos</div>
+          <div style="display:flex;align-items:center;gap:.35rem;font-size:.7rem;color:var(--color-texto-muted)"><div style="width:10px;height:3px;background:var(--color-error);border-radius:2px"></div>Gastos</div>
+        </div>
+      </div>
+      <div class="sc__body">
+        <div class="fin-chart-wrap">
+          <svg id="apt-fin-chart" class="fin-chart-svg" viewBox="0 0 700 190" preserveAspectRatio="none"></svg>
+          <div class="fin-tt" id="apt-fin-tt"></div>
+        </div>
+      </div>
+    </div>
+    <div class="sc">
+      <div class="sc__head"><span class="sc__title"><i data-lucide="pie-chart"></i> Por apartamento</span></div>
+      <div class="sc__body">
+        <div class="fin-source-list">
+          <div class="fin-source-item"><div class="fin-dot" style="background:#2F4F3E"></div><span class="fin-source-name">Suite 301 · Mirador</span><div class="fin-bar-wrap"><div class="fin-bar" style="width:26%;background:#2F4F3E"></div></div><span class="fin-pct">26%</span></div>
+          <div class="fin-source-item"><div class="fin-dot" style="background:#3D6651"></div><span class="fin-source-name">Suite 101 · Panorámica</span><div class="fin-bar-wrap"><div class="fin-bar" style="width:22%;background:#3D6651"></div></div><span class="fin-pct">22%</span></div>
+          <div class="fin-source-item"><div class="fin-dot" style="background:#B08D57"></div><span class="fin-source-name">Suite 303 · Nocturna</span><div class="fin-bar-wrap"><div class="fin-bar" style="width:18%;background:#B08D57"></div></div><span class="fin-pct">18%</span></div>
+          <div class="fin-source-item"><div class="fin-dot" style="background:#8C6D3F"></div><span class="fin-source-name">Suite 201 · Jardín</span><div class="fin-bar-wrap"><div class="fin-bar" style="width:16%;background:#8C6D3F"></div></div><span class="fin-pct">16%</span></div>
+          <div class="fin-source-item"><div class="fin-dot" style="background:#556B2F"></div><span class="fin-source-name">Suite 202 · Cafetal</span><div class="fin-bar-wrap"><div class="fin-bar" style="width:12%;background:#556B2F"></div></div><span class="fin-pct">12%</span></div>
+          <div class="fin-source-item"><div class="fin-dot" style="background:rgba(122,112,96,.5)"></div><span class="fin-source-name">Suite 302 · Naturaleza</span><div class="fin-bar-wrap"><div class="fin-bar" style="width:6%;background:rgba(122,112,96,.5)"></div></div><span class="fin-pct">6%</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div><!-- /v-finanzas -->
+
+<!-- ══ VISTA 10: GALERÍA ══ -->
+<div class="view" id="v-galeria">
+  <div class="ph">
+    <div><span class="ph__eyebrow">— Media —</span><h1 class="ph__title">Galería de Apartamentos</h1></div>
+    <div class="ph__actions">
+      <select class="btn btn--outline btn--sm sel" style="padding:.35rem .75rem;padding-right:2rem;min-width:150px">
+        <option>Todas las categorías</option>
+        <option>Suite 101</option><option>Suite 201</option><option>Suite 202</option>
+        <option>Suite 301</option><option>Suite 302</option><option>Suite 303</option>
+      </select>
+      <button class="btn btn--primary btn--sm"><i data-lucide="upload"></i> Subir fotos</button>
+    </div>
+  </div>
+  <div class="gal-upload" style="margin-bottom:1.1rem">
+    <i data-lucide="image-plus"></i>
+    <p><strong>Arrastra imágenes aquí</strong> o haz clic para seleccionar</p>
+    <p style="font-size:.66rem;margin-top:.25rem">JPG, PNG, WEBP · Máx. 10MB</p>
+  </div>
+  <div class="section-label">Apartamentos · Exteriores e interiores</div>
+  <div class="gal-grid">
+    <div class="gal-item"><img src="assets/images/apartamento-hero.jpg" alt=""><div class="gal-item__overlay"><div class="gal-item__actions"><button class="gal-act-btn"><i data-lucide="star"></i></button><button class="gal-act-btn"><i data-lucide="edit-3"></i></button><button class="gal-act-btn"><i data-lucide="trash-2"></i></button></div></div></div>
+    <div class="gal-item"><img src="assets/images/fondo apartamentos.png" alt=""><div class="gal-item__overlay"><div class="gal-item__actions"><button class="gal-act-btn"><i data-lucide="star"></i></button><button class="gal-act-btn"><i data-lucide="edit-3"></i></button><button class="gal-act-btn"><i data-lucide="trash-2"></i></button></div></div></div>
+    <div class="gal-item"><img src="assets/images/hacienda-hero.jpg" alt=""><div class="gal-item__overlay"><div class="gal-item__actions"><button class="gal-act-btn"><i data-lucide="star"></i></button><button class="gal-act-btn"><i data-lucide="edit-3"></i></button><button class="gal-act-btn"><i data-lucide="trash-2"></i></button></div></div></div>
+    <div class="gal-item"><img src="assets/images/imagen de noche editada.png" alt=""><div class="gal-item__overlay"><div class="gal-item__actions"><button class="gal-act-btn"><i data-lucide="star"></i></button><button class="gal-act-btn"><i data-lucide="edit-3"></i></button><button class="gal-act-btn"><i data-lucide="trash-2"></i></button></div></div></div>
+    <div class="gal-item"><img src="assets/images/exp-naturaleza.png" alt=""><div class="gal-item__overlay"><div class="gal-item__actions"><button class="gal-act-btn"><i data-lucide="star"></i></button><button class="gal-act-btn"><i data-lucide="edit-3"></i></button><button class="gal-act-btn"><i data-lucide="trash-2"></i></button></div></div></div>
+    <div class="gal-item"><img src="assets/images/hero-bg.jpg" alt=""><div class="gal-item__overlay"><div class="gal-item__actions"><button class="gal-act-btn"><i data-lucide="star"></i></button><button class="gal-act-btn"><i data-lucide="edit-3"></i></button><button class="gal-act-btn"><i data-lucide="trash-2"></i></button></div></div></div>
+  </div>
+</div><!-- /v-galeria -->
+
+<!-- ══ VISTA 11: CONFIGURACIÓN ══ -->
+<div class="view" id="v-configuracion">
+  <div class="ph">
+    <div><span class="ph__eyebrow">— Ajustes —</span><h1 class="ph__title">Configuración de Apartamentos</h1></div>
+    <div class="ph__actions"><button class="btn btn--primary btn--sm"><i data-lucide="save"></i> Guardar</button></div>
+  </div>
+
+  <div class="section-label">Apartamentos registrados</div>
+  <div class="config-apts" style="margin-bottom:1.5rem">
+    <div class="config-apt-row"><div class="config-apt-row__left"><div class="config-apt-row__img"><img src="assets/images/apartamento-hero.jpg" alt=""></div><div><div class="config-apt-row__name">Suite 101 · Panorámica</div><div class="config-apt-row__sub">2 pers. · $320.000/noche · Piso 1</div></div></div><div class="config-apt-row__actions"><button class="btn btn--ghost btn--sm"><i data-lucide="edit-3"></i></button><button class="btn btn--ghost btn--sm"><i data-lucide="image"></i></button><button class="btn btn--danger btn--sm"><i data-lucide="trash-2"></i></button></div></div>
+    <div class="config-apt-row"><div class="config-apt-row__left"><div class="config-apt-row__img"><img src="assets/images/fondo apartamentos.png" alt=""></div><div><div class="config-apt-row__name">Suite 201 · Jardín</div><div class="config-apt-row__sub">4 pers. · $280.000/noche · Piso 2</div></div></div><div class="config-apt-row__actions"><button class="btn btn--ghost btn--sm"><i data-lucide="edit-3"></i></button><button class="btn btn--ghost btn--sm"><i data-lucide="image"></i></button><button class="btn btn--danger btn--sm"><i data-lucide="trash-2"></i></button></div></div>
+    <div class="config-apt-row"><div class="config-apt-row__left"><div class="config-apt-row__img"><img src="assets/images/hero-bg.jpg" alt=""></div><div><div class="config-apt-row__name">Suite 301 · Mirador</div><div class="config-apt-row__sub">2 pers. · $380.000/noche · Piso 3</div></div></div><div class="config-apt-row__actions"><button class="btn btn--ghost btn--sm"><i data-lucide="edit-3"></i></button><button class="btn btn--ghost btn--sm"><i data-lucide="image"></i></button><button class="btn btn--danger btn--sm"><i data-lucide="trash-2"></i></button></div></div>
+  </div>
+
+  <div class="section-label">Políticas y configuración general</div>
+  <div class="grid-2">
+    <div class="sc"><div class="sc__head"><span class="sc__title"><i data-lucide="dollar-sign"></i> Precios y condiciones</span></div>
+    <div class="sc__body" style="display:flex;flex-direction:column;gap:.8rem">
+      <div class="field"><label class="lbl">Anticipo requerido (%)</label><input class="inp" type="number" value="30"></div>
+      <div class="field"><label class="lbl">Noches mínimas</label><input class="inp" type="number" value="1"></div>
+      <div class="field"><label class="lbl">Check-in</label><input class="inp" type="time" value="14:00"></div>
+      <div class="field"><label class="lbl">Check-out</label><input class="inp" type="time" value="11:00"></div>
+    </div></div>
+
+    <div class="sc"><div class="sc__head"><span class="sc__title"><i data-lucide="file-text"></i> Políticas</span></div>
+    <div class="sc__body" style="display:flex;flex-direction:column;gap:.8rem">
+      <div class="field"><label class="lbl">Política de cancelación</label><textarea class="inp" rows="3">Cancelación gratuita hasta 48 horas antes. Después se retiene el anticipo completo.</textarea></div>
+      <div class="field"><label class="lbl">Reglas de la propiedad</label><textarea class="inp" rows="3">No se permiten fiestas ni ruidos después de las 10PM. No se permiten mascotas.</textarea></div>
+    </div></div>
+  </div>
+</div><!-- /v-configuracion -->
+
+</main><!-- /main -->
+</div><!-- /app -->
+
+<!-- ══ MODAL NUEVA RESERVA ══ -->
+<div class="modal-backdrop" id="modal-reserva">
+  <div class="modal">
+    <div class="modal__head">
+      <div><p style="font-size:.6rem;font-weight:700;letter-spacing:.15em;color:var(--color-dorado-dark);margin-bottom:.25rem">— NUEVA RESERVA —</p><h3 class="modal__title">Reservar Apartamento</h3><p class="modal__sub">Completa los datos de la reserva.</p></div>
+      <button class="modal__close" onclick="closeModal('modal-reserva')"><i data-lucide="x"></i></button>
+    </div>
+    <div class="modal__body">
+      <div class="grid-2" style="gap:.8rem;margin-bottom:.8rem">
+        <div class="field"><label class="lbl">Huésped *</label><input class="inp" type="text" placeholder="Nombre completo"></div>
+        <div class="field"><label class="lbl">WhatsApp *</label><input class="inp" type="tel" placeholder="+57 300 000 0000"></div>
+        <div class="field"><label class="lbl">Apartamento *</label><select class="inp sel"><option>Seleccionar...</option><option>Suite 101 · Panorámica</option><option>Suite 201 · Jardín</option><option>Suite 202 · Cafetal</option><option>Suite 301 · Mirador</option><option>Suite 302 · Naturaleza</option><option>Suite 303 · Nocturna</option></select></div>
+        <div class="field"><label class="lbl">N° personas</label><input class="inp" type="number" placeholder="2" min="1" max="6"></div>
+        <div class="field"><label class="lbl">Check-in *</label><input class="inp" type="date"></div>
+        <div class="field"><label class="lbl">Check-out *</label><input class="inp" type="date"></div>
+      </div>
+      <div class="field"><label class="lbl">Observaciones</label><textarea class="inp" rows="2" placeholder="Solicitudes especiales..."></textarea></div>
+    </div>
+    <div class="modal__foot">
+      <button class="btn btn--ghost" onclick="closeModal('modal-reserva')">Cancelar</button>
+      <button class="btn btn--primary" onclick="closeModal('modal-reserva');showToast('Reserva creada exitosamente','ok')"><i data-lucide="check"></i> Crear Reserva</button>
+    </div>
+  </div>
+</div>
+
+<!-- ══ MODAL BLOQUEO ══ -->
+<div class="modal-backdrop" id="modal-bloqueo">
+  <div class="modal modal--sm">
+    <div class="modal__head"><div><h3 class="modal__title">Bloquear fechas</h3></div><button class="modal__close" onclick="closeModal('modal-bloqueo')"><i data-lucide="x"></i></button></div>
+    <div class="modal__body" style="display:flex;flex-direction:column;gap:.8rem">
+      <div class="field"><label class="lbl">Apartamento</label><select class="inp sel"><option>Todos</option><option>Suite 101</option><option>Suite 201</option><option>Suite 202</option><option>Suite 301</option><option>Suite 302</option><option>Suite 303</option></select></div>
+      <div class="grid-2"><div class="field"><label class="lbl">Desde</label><input class="inp" type="date"></div><div class="field"><label class="lbl">Hasta</label><input class="inp" type="date"></div></div>
+      <div class="field"><label class="lbl">Motivo</label><select class="inp sel"><option>Mantenimiento</option><option>Uso privado</option><option>Fumigación</option><option>Otro</option></select></div>
+    </div>
+    <div class="modal__foot"><button class="btn btn--ghost" onclick="closeModal('modal-bloqueo')">Cancelar</button><button class="btn btn--primary" onclick="closeModal('modal-bloqueo');showToast('Fechas bloqueadas','ok')"><i data-lucide="lock"></i> Bloquear</button></div>
+  </div>
+</div>
+
+<!-- ══ MODAL LIMPIEZA ══ -->
+<div class="modal-backdrop" id="modal-limpieza">
+  <div class="modal modal--sm">
+    <div class="modal__head"><div><h3 class="modal__title">Asignar limpieza</h3></div><button class="modal__close" onclick="closeModal('modal-limpieza')"><i data-lucide="x"></i></button></div>
+    <div class="modal__body" style="display:flex;flex-direction:column;gap:.8rem">
+      <div class="field"><label class="lbl">Apartamento</label><select class="inp sel"><option>Suite 302 · Naturaleza</option><option>Suite 202 · Cafetal</option><option>Suite 101</option></select></div>
+      <div class="field"><label class="lbl">Camarera</label><select class="inp sel"><option>Seleccionar...</option><option>María Arias</option><option>Sandra Castro</option><option>Laura Gómez</option></select></div>
+      <div class="grid-2"><div class="field"><label class="lbl">Fecha</label><input class="inp" type="date"></div><div class="field"><label class="lbl">Hora inicio</label><input class="inp" type="time" value="10:00"></div></div>
+      <div class="field"><label class="lbl">Prioridad</label><select class="inp sel"><option>Normal</option><option>Urgente</option></select></div>
+    </div>
+    <div class="modal__foot"><button class="btn btn--ghost" onclick="closeModal('modal-limpieza')">Cancelar</button><button class="btn btn--primary" onclick="closeModal('modal-limpieza');showToast('Limpieza asignada','ok')"><i data-lucide="check"></i> Asignar</button></div>
+  </div>
+</div>
+
+<!-- ══ MODAL EMPLEADO ══ -->
+<div class="modal-backdrop" id="modal-empleado">
+  <div class="modal modal--sm">
+    <div class="modal__head"><div><h3 class="modal__title">Agregar empleado</h3></div><button class="modal__close" onclick="closeModal('modal-empleado')"><i data-lucide="x"></i></button></div>
+    <div class="modal__body" style="display:flex;flex-direction:column;gap:.8rem">
+      <div class="grid-2">
+        <div class="field"><label class="lbl">Nombre *</label><input class="inp" type="text"></div>
+        <div class="field"><label class="lbl">Cargo *</label><select class="inp sel"><option>Camarera</option><option>Recepción</option><option>Mantenimiento</option><option>Auxiliar</option></select></div>
+        <div class="field"><label class="lbl">Teléfono</label><input class="inp" type="tel"></div>
+        <div class="field"><label class="lbl">Turno</label><select class="inp sel"><option>Mañana</option><option>Tarde</option><option>Variable</option></select></div>
+      </div>
+    </div>
+    <div class="modal__foot"><button class="btn btn--ghost" onclick="closeModal('modal-empleado')">Cancelar</button><button class="btn btn--primary" onclick="closeModal('modal-empleado');showToast('Empleado registrado','ok')"><i data-lucide="check"></i> Guardar</button></div>
+  </div>
+</div>
+
+<!-- ══ MODAL MANTENIMIENTO ══ -->
+<div class="modal-backdrop" id="modal-mant">
+  <div class="modal modal--sm">
+    <div class="modal__head"><div><h3 class="modal__title">Nueva tarea</h3></div><button class="modal__close" onclick="closeModal('modal-mant')"><i data-lucide="x"></i></button></div>
+    <div class="modal__body" style="display:flex;flex-direction:column;gap:.8rem">
+      <div class="field"><label class="lbl">Descripción *</label><input class="inp" type="text" placeholder="Ej: Cambiar bombillo baño suite 101"></div>
+      <div class="grid-2">
+        <div class="field"><label class="lbl">Apartamento</label><select class="inp sel"><option>Suite 101</option><option>Suite 201</option><option>Suite 202</option><option>Suite 301</option><option>Suite 302</option><option>Suite 303</option><option>Área común</option></select></div>
+        <div class="field"><label class="lbl">Prioridad</label><select class="inp sel"><option>Normal</option><option>Urgente</option><option>Baja</option></select></div>
+        <div class="field"><label class="lbl">Asignado a</label><select class="inp sel"><option>Jorge Herrera</option><option>Externo</option></select></div>
+        <div class="field"><label class="lbl">Fecha límite</label><input class="inp" type="date"></div>
+      </div>
+    </div>
+    <div class="modal__foot"><button class="btn btn--ghost" onclick="closeModal('modal-mant')">Cancelar</button><button class="btn btn--primary" onclick="closeModal('modal-mant');showToast('Tarea creada','ok')"><i data-lucide="check"></i> Crear</button></div>
+  </div>
+</div>
+
+<!-- ══ MODAL HUESPED ══ -->
+<div class="modal-backdrop" id="modal-huesped">
+  <div class="modal modal--sm">
+    <div class="modal__head"><div><h3 class="modal__title">Nuevo huésped</h3></div><button class="modal__close" onclick="closeModal('modal-huesped')"><i data-lucide="x"></i></button></div>
+    <div class="modal__body" style="display:flex;flex-direction:column;gap:.8rem">
+      <div class="grid-2">
+        <div class="field"><label class="lbl">Nombre *</label><input class="inp" type="text"></div>
+        <div class="field"><label class="lbl">Teléfono *</label><input class="inp" type="tel"></div>
+        <div class="field"><label class="lbl">Correo</label><input class="inp" type="email"></div>
+        <div class="field"><label class="lbl">Ciudad</label><input class="inp" type="text"></div>
+      </div>
+    </div>
+    <div class="modal__foot"><button class="btn btn--ghost" onclick="closeModal('modal-huesped')">Cancelar</button><button class="btn btn--primary" onclick="closeModal('modal-huesped');showToast('Huésped registrado','ok')"><i data-lucide="check"></i> Guardar</button></div>
+  </div>
+</div>
+
+<!-- ══ MODAL NUEVO APT ══ -->
+<div class="modal-backdrop" id="modal-apt-nuevo">
+  <div class="modal">
+    <div class="modal__head"><div><h3 class="modal__title">Agregar Apartamento</h3><p class="modal__sub">Configura el nuevo apartamento vacacional.</p></div><button class="modal__close" onclick="closeModal('modal-apt-nuevo')"><i data-lucide="x"></i></button></div>
+    <div class="modal__body">
+      <div class="grid-2" style="gap:.8rem;margin-bottom:.8rem">
+        <div class="field"><label class="lbl">Número / Código *</label><input class="inp" type="text" placeholder="Ej: Suite 401"></div>
+        <div class="field"><label class="lbl">Nombre *</label><input class="inp" type="text" placeholder="Ej: Suite Panorámica"></div>
+        <div class="field"><label class="lbl">Capacidad (personas)</label><input class="inp" type="number" value="2" min="1" max="8"></div>
+        <div class="field"><label class="lbl">Precio por noche</label><input class="inp" type="text" placeholder="$000.000"></div>
+        <div class="field"><label class="lbl">Piso</label><input class="inp" type="number" value="1" min="1"></div>
+        <div class="field"><label class="lbl">Estado inicial</label><select class="inp sel"><option>Disponible</option><option>En preparación</option><option>Mantenimiento</option></select></div>
+      </div>
+      <div class="field"><label class="lbl">Descripción</label><textarea class="inp" rows="2" placeholder="Describe el apartamento..."></textarea></div>
+    </div>
+    <div class="modal__foot"><button class="btn btn--ghost" onclick="closeModal('modal-apt-nuevo')">Cancelar</button><button class="btn btn--primary" onclick="closeModal('modal-apt-nuevo');showToast('Apartamento creado','ok')"><i data-lucide="check"></i> Crear apartamento</button></div>
+  </div>
+</div>
+
+<!-- ══ TOAST ══ -->
+<div class="toast" id="toast"><i data-lucide="check-circle" style="width:15px;height:15px"></i><span id="toast-msg">Operación exitosa</span></div>
+
+<script>
+lucide.createIcons();
+
+// ── Fecha ──
+const now = new Date();
+const meses = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const dias  = ['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+const dateEl = document.getElementById('dash-date');
+if (dateEl) dateEl.textContent = dias[now.getDay()] + ', ' + now.getDate() + ' de ' + meses[now.getMonth()];
+
+// ── Navegación ──
+const TITLES = {
+  'v-dashboard':'Dashboard Apartamentos','v-reservas':'Reservas',
+  'v-calendario':'Calendario','v-apartamentos':'Gestión de Apartamentos',
+  'v-huespedes':'Huéspedes','v-limpieza':'Control de Limpieza',
+  'v-personal':'Personal','v-mantenimiento':'Mantenimiento',
+  'v-finanzas':'Finanzas','v-galeria':'Galería','v-configuracion':'Configuración'
+};
+function switchView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  const target = document.getElementById(id);
+  if (target) { target.classList.add('active'); document.getElementById('main').scrollTop = 0; }
+  const navEl = document.querySelector('[data-view="' + id + '"]');
+  if (navEl) navEl.classList.add('active');
+  document.getElementById('topbar-title').textContent = TITLES[id] || id;
+  if (window.innerWidth <= 900) {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('sov').classList.remove('active');
+  }
+  lucide.createIcons();
+}
+
+document.querySelectorAll('.nav-item[data-view]').forEach(item => {
+  item.addEventListener('click', function(e) {
+    e.preventDefault();
+    switchView(this.dataset.view);
+  });
+});
+
+// Botón activar limpieza desde alertas
+document.querySelectorAll('[onclick*="v-limpieza"]').forEach(btn => {
+  btn.setAttribute('onclick', "switchView('v-limpieza')");
+});
+
+// ── Hamburger ──
+document.getElementById('ham-btn').addEventListener('click', function() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('sov').classList.toggle('active');
+  lucide.createIcons();
+});
+document.getElementById('sov').addEventListener('click', function() {
+  document.getElementById('sidebar').classList.remove('open');
+  this.classList.remove('active');
+});
+
+// ── Modales ──
+function openModal(id) {
+  const m = document.getElementById(id);
+  if (!m) return;
+  m.classList.add('open');
+  lucide.createIcons();
+}
+function closeModal(id) { document.getElementById(id)?.classList.remove('open'); }
+document.querySelectorAll('.modal-backdrop').forEach(m => {
+  m.addEventListener('click', function(e) { if (e.target === this) this.classList.remove('open'); });
+});
+
+// ── Panel lateral reserva ──
+function openResPanel(code) {
+  document.getElementById('res-panel-title').textContent = 'Reserva #' + code;
+  document.getElementById('res-panel').classList.add('open');
+  document.getElementById('pov').classList.add('active');
+  lucide.createIcons();
+}
+function closeResPanel() {
+  document.getElementById('res-panel').classList.remove('open');
+  document.getElementById('pov').classList.remove('active');
+}
+document.getElementById('pov').addEventListener('click', closeResPanel);
+
+// ── Toast ──
+function showToast(msg, type) {
+  const t = document.getElementById('toast');
+  t.className = 'toast toast--' + (type || 'ok');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  lucide.createIcons();
+  setTimeout(() => t.classList.remove('show'), 3200);
+}
+
+// ── Filter tabs ──
+document.querySelectorAll('.ftab').forEach(btn => {
+  btn.addEventListener('click', function() {
+    this.closest('.filter-bar').querySelectorAll('.ftab').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// ── Cal view buttons ──
+document.querySelectorAll('.cvbtn').forEach(btn => {
+  btn.addEventListener('click', function() {
+    this.closest('.cal-view-btns').querySelectorAll('.cvbtn').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+document.querySelectorAll('.caf').forEach(btn => {
+  btn.addEventListener('click', function() {
+    this.closest('.cal-apt-filter').querySelectorAll('.caf').forEach(b => b.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+
+// ── Calendario ──
+(function() {
+  const MONTHS = ['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
+  let y = 2025, m = 6;
+  const events = {
+    '2025-7-5':  [{t:'checkin',l:'CI 101'},{t:'checkin',l:'CI 303'}],
+    '2025-7-7':  [{t:'checkout',l:'CO 201'}],
+    '2025-7-8':  [{t:'limpieza',l:'Limp. 201'}],
+    '2025-7-10': [{t:'checkin',l:'CI 201'}],
+    '2025-7-12': [{t:'checkout',l:'CO 301'}],
+    '2025-7-15': [{t:'checkin',l:'CI 302'},{t:'checkout',l:'CO 101'}],
+    '2025-7-16': [{t:'limpieza',l:'Limp. 101'}],
+    '2025-7-17': [{t:'checkin',l:'CI 201'},{t:'checkin',l:'CI 202'}],
+    '2025-7-18': [{t:'checkout',l:'CO 303'}],
+    '2025-7-19': [{t:'checkout',l:'CO 301'}],
+    '2025-7-20': [{t:'checkin',l:'CI 303'},{t:'mant',l:'Mant. 202'}],
+    '2025-7-22': [{t:'checkin',l:'CI 303'}],
+    '2025-7-25': [{t:'checkout',l:'CO 202'}],
+  };
+
+  function render() {
+    const lbl  = document.getElementById('apt-cal-month');
+    const grid = document.getElementById('apt-cal-grid');
+    if (!lbl || !grid) return;
+    lbl.textContent = MONTHS[m] + ' ' + y;
+    grid.innerHTML = '';
+    const first  = new Date(y, m, 1).getDay();
+    const dim    = new Date(y, m + 1, 0).getDate();
+    const today  = new Date();
+    const prevDim = new Date(y, m, 0).getDate();
+    for (let i = 0; i < first; i++) {
+      const d = document.createElement('div');
+      d.className = 'cal-day other-month';
+      d.innerHTML = '<span class="cal-day__num">' + (prevDim - first + i + 1) + '</span>';
+      grid.appendChild(d);
+    }
+    for (let dd = 1; dd <= dim; dd++) {
+      const d = document.createElement('div');
+      d.className = 'cal-day';
+      const isToday = dd === today.getDate() && m === today.getMonth() && y === today.getFullYear();
+      if (isToday) d.classList.add('today');
+      d.innerHTML = '<span class="cal-day__num">' + dd + '</span>';
+      const key = y + '-' + (m + 1) + '-' + dd;
+      if (events[key]) {
+        events[key].forEach(ev => {
+          const e = document.createElement('div');
+          e.className = 'cal-ev cal-ev--' + ev.t;
+          e.textContent = ev.l;
+          d.appendChild(e);
+        });
+      }
+      grid.appendChild(d);
+    }
+    lucide.createIcons();
+  }
+
+  document.getElementById('apt-cal-prev')?.addEventListener('click', () => { m--; if (m<0){m=11;y--;} render(); });
+  document.getElementById('apt-cal-next')?.addEventListener('click', () => { m++; if (m>11){m=0;y++;} render(); });
+  render();
+})();
+
+// ── Gráfico finanzas ──
+(function() {
+  const svg = document.getElementById('apt-fin-chart');
+  if (!svg) return;
+  const W=700,H=190;
+  const P={t:18,r:18,b:35,l:45};
+  const cW=W-P.l-P.r, cH=H-P.t-P.b;
+  const ing  = [3.1,3.8,2.9,4.2,4.8,5.1,4.4,5.5,5.9,6.0,5.8,6.2];
+  const gas  = [1.1,1.2,1.0,1.3,1.5,1.5,1.4,1.6,1.7,1.8,1.7,1.8];
+  const MOS  = ['Ago','Sep','Oct','Nov','Dic','Ene','Feb','Mar','Abr','May','Jun','Jul'];
+  const maxV = 8;
+  const sX = i => P.l+(i/(ing.length-1))*cW;
+  const sY = v => P.t+cH-(v/maxV)*cH;
+  const pts = d => d.map((v,i) => sX(i)+','+sY(v)).join(' ');
+  const area = (d,b) => { const p=d.map((v,i)=>sX(i)+','+sY(v)).join(' '); return sX(0)+','+sY(b)+' '+p+' '+sX(d.length-1)+','+sY(b); };
+
+  let h = `<defs>
+    <linearGradient id="ag1" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#2F4F3E" stop-opacity=".3"/>
+      <stop offset="100%" stop-color="#2F4F3E" stop-opacity=".01"/>
+    </linearGradient>
+    <linearGradient id="ag2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#C0392B" stop-opacity=".18"/>
+      <stop offset="100%" stop-color="#C0392B" stop-opacity=".01"/>
+    </linearGradient></defs>`;
+
+  [0,2,4,6,8].forEach(v => {
+    const yy = sY(v);
+    h += `<line x1="${P.l}" y1="${yy}" x2="${W-P.r}" y2="${yy}" stroke="rgba(160,144,112,.1)" stroke-width="1"/>`;
+    h += `<text x="${P.l-4}" y="${yy+3}" font-size="9" fill="var(--color-texto-muted)" font-family="Inter" text-anchor="end">${v}M</text>`;
+  });
+  h += `<polygon points="${area(ing,0)}" fill="url(#ag1)"/>`;
+  h += `<polygon points="${area(gas,0)}" fill="url(#ag2)"/>`;
+  h += `<polyline points="${pts(ing)}" fill="none" stroke="var(--color-verde-bosque)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>`;
+  h += `<polyline points="${pts(gas)}" fill="none" stroke="var(--color-error)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="4 2"/>`;
+  MOS.forEach((mo,i) => {
+    h += `<text x="${sX(i)}" y="${H-5}" font-size="9" fill="var(--color-texto-muted)" font-family="Inter" text-anchor="middle">${mo}</text>`;
+  });
+  svg.innerHTML = h;
+
+  const tt = document.getElementById('apt-fin-tt');
+  const wr = svg.closest('.fin-chart-wrap');
+  ing.forEach((v,i) => {
+    const c = document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',sX(i)); c.setAttribute('cy',sY(v)); c.setAttribute('r','4');
+    c.setAttribute('fill','#2F4F3E'); c.setAttribute('stroke','#fff'); c.setAttribute('stroke-width','2');
+    c.style.cursor='pointer';
+    c.addEventListener('mouseenter', e => {
+      const r = wr.getBoundingClientRect();
+      tt.innerHTML = `<strong>${MOS[i]}</strong><br>Ing: $${v}M &nbsp; Gas: $${gas[i]}M`;
+      tt.style.left=(e.clientX-r.left+10)+'px'; tt.style.top=(e.clientY-r.top-10)+'px';
+      tt.classList.add('visible');
+    });
+    c.addEventListener('mouseleave',()=>tt.classList.remove('visible'));
+    svg.appendChild(c);
+  });
+})();
+
+lucide.createIcons();
+</script>
+</body>
+</html>

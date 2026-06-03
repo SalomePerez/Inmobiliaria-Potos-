@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacienda Potosí | Naturaleza, Historia y Hospitalidad</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="page-bg">
+        <div class="page-bg__glow"></div>
+        <div class="page-bg__leaf page-bg__leaf--left"></div>
+        <div class="page-bg__leaf page-bg__leaf--right"></div>
+    </div>
+
+    <!-- ===== MODAL RESERVAR ===== -->
+    <div class="modal-reservar" id="modal-reservar" role="dialog" aria-modal="true" aria-label="Reservar en Hacienda Potosí">
+        <div class="modal-reservar__backdrop"></div>
+        <div class="modal-reservar__box">
+            <button class="modal-reservar__close" aria-label="Cerrar">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+            </button>
+            <div class="modal-reservar__header">
+                <span class="modal-reservar__label">— RESERVA TU ESTADÍA —</span>
+                <h2 class="modal-reservar__title">Hacienda Potosí</h2>
+                <p class="modal-reservar__subtitle">Completa los datos y nos pondremos en contacto contigo en menos de 24 horas.</p>
+            </div>
+            <form class="modal-reservar__form" id="form-reservar">
+                <div class="modal-reservar__row">
+                    <div class="modal-reservar__field">
+                        <label>PROPIEDAD</label>
+                        <select id="reserva-propiedad" required>
+                            <option value="">Seleccionar...</option>
+                            <option value="hacienda">Hacienda Completa</option>
+                            <option value="apartamento">Apartamento / Suite</option>
+                        </select>
+                    </div>
+                    <div class="modal-reservar__field">
+                        <label>HUÉSPEDES</label>
+                        <select id="reserva-huespedes" required>
+                            <option value="">Seleccionar...</option>
+                            <option value="1-4">1 – 4 personas</option>
+                            <option value="5-8">5 – 8 personas</option>
+                            <option value="9-14">9 – 14 personas</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="modal-reservar__row">
+                    <div class="modal-reservar__field">
+                        <label>LLEGADA</label>
+                        <input type="date" id="reserva-llegada" required>
+                    </div>
+                    <div class="modal-reservar__field">
+                        <label>SALIDA</label>
+                        <input type="date" id="reserva-salida" required>
+                    </div>
+                </div>
+                <div class="modal-reservar__row">
+                    <div class="modal-reservar__field">
+                        <label>NOMBRE COMPLETO</label>
+                        <input type="text" id="reserva-nombre" placeholder="Tu nombre" required>
+                    </div>
+                    <div class="modal-reservar__field">
+                        <label>TELÉFONO / WHATSAPP</label>
+                        <input type="tel" id="reserva-tel" placeholder="+57 300 000 0000" required>
+                    </div>
+                </div>
+                <div class="modal-reservar__field modal-reservar__field--full">
+                    <label>MENSAJE OPCIONAL</label>
+                    <textarea id="reserva-mensaje" rows="3" placeholder="Cuéntanos algo sobre tu visita..."></textarea>
+                </div>
+                <button type="submit" class="modal-reservar__btn">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                    <span>ENVIAR SOLICITUD DE RESERVA</span>
+                </button>
+                <p class="modal-reservar__note">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    Reserva protegida · Sin cobros hasta confirmar
+                </p>
+            </form>
+            <div class="modal-reservar__success" id="reserva-success" style="display:none">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                <h3>¡Solicitud enviada!</h3>
+                <p>Nos pondremos en contacto contigo en menos de 24 horas para confirmar tu reserva.</p>
+                <button class="modal-reservar__btn modal-reservar__btn--outline" id="reserva-cerrar-ok">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== HEADER ===== -->
+    <header class="header">
+        <nav class="nav">
+            <a href="#inicio" class="nav__logo">
+                <img src="assets/images/logo.png" alt="Hacienda Potosí" class="nav__logo-img">
+            </a>
+            <ul class="nav__links">
+                <li><a href="#inicio" class="nav__link nav__link--active">INICIO</a></li>
+                <li><a href="hacienda.html" class="nav__link">HACIENDA</a></li>
+                <li><a href="apartamentos.html" class="nav__link">APARTAMENTOS</a></li>
+                <li><a href="#experiencias" class="nav__link">EXPERIENCIAS</a></li>
+                <li><a href="#galeria" class="nav__link">GALERÍA</a></li>
+                <li><a href="#historia" class="nav__link">NOSOTROS</a></li>
+                <li><a href="#contacto" class="nav__link">CONTACTO</a></li>
+            </ul>
+            <a href="reservas.html" class="nav__btn">
+                <span>RESERVAR AHORA</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+            </a>
+            <button class="nav__hamburger" aria-label="Abrir menú">
+                <span></span><span></span><span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ===== HERO ===== -->
+    <section id="inicio" class="hero">
+        <div class="hero__grid">
+            <div class="hero__card">
+                <div class="hero__card-frame">
+                    <span class="frame-corner frame-corner--tl"></span>
+                    <span class="frame-corner frame-corner--tr"></span>
+                    <span class="frame-corner frame-corner--bl"></span>
+                    <span class="frame-corner frame-corner--br"></span>
+                </div>
+                <img src="assets/images/hacienda-hero.jpg" alt="Hacienda Privada" class="hero__card-bg">
+                <div class="hero__card-overlay"></div>
+                <div class="hero__card-content">
+                    <span class="hero__card-label">Vive la experiencia de una</span>
+                    <h2 class="hero__card-title">HACIENDA<br>PRIVADA</h2>
+                    <p class="hero__card-desc">Celebra, descansa y conéctate en un entorno exclusivo rodeado de naturaleza y tradición.</p>
+                    <a href="hacienda.html" class="hero__card-btn">
+                        <span>EXPLORAR HACIENDA</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                    <div class="hero__card-features">
+                        <div class="hero__feature">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            <span>Privacidad<br>total</span>
+                        </div>
+                        <div class="hero__feature">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                            <span>Eventos<br>exclusivos</span>
+                        </div>
+                        <div class="hero__feature">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                            <span>Hasta<br>14 personas</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="hero__card">
+                <div class="hero__card-frame">
+                    <span class="frame-corner frame-corner--tl"></span>
+                    <span class="frame-corner frame-corner--tr"></span>
+                    <span class="frame-corner frame-corner--bl"></span>
+                    <span class="frame-corner frame-corner--br"></span>
+                </div>
+                <img src="assets/images/apartamento-hero.jpg" alt="Apartamentos & Suites" class="hero__card-bg">
+                <div class="hero__card-overlay"></div>
+                <div class="hero__card-content">
+                    <span class="hero__card-label">Descansa con estilo</span>
+                    <h2 class="hero__card-title">APARTAMENTOS<br>& SUITES</h2>
+                    <p class="hero__card-desc">Suites diseñadas para el confort, la tranquilidad y una conexión única con la naturaleza.</p>
+                    <a href="apartamentos.html" class="hero__card-btn">
+                        <span>EXPLORAR APARTAMENTOS</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                    <div class="hero__card-features">
+                        <div class="hero__feature">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                            <span>Vistas<br>panorámicas</span>
+                        </div>
+                        <div class="hero__feature">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                            <span>Estancias<br>románticas</span>
+                        </div>
+                        <div class="hero__feature">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                            <span>Servicio<br>boutique</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== NUESTRA ESENCIA (intro) ===== -->
+    <section class="esencia">
+        <div class="esencia__content">
+            <span class="esencia__label">— NUESTRA ESENCIA —</span>
+            <h2 class="esencia__title">Naturaleza, historia y hospitalidad<br><em>en perfecta armonía</em></h2>
+            <p class="esencia__text">Hacienda Potosí es un refugio en el corazón del paisaje cafetero, donde cada detalle está pensado para ofrecerte experiencias auténticas y memorables.</p>
+            <button class="esencia__btn js-toggle-historia" aria-expanded="false">
+                <span class="js-toggle-historia-txt">CONOCE NUESTRA HISTORIA</span>
+                <svg class="js-toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===== NUESTRA HISTORIA ===== -->
+    <section id="historia" class="historia">
+        <div class="historia__inner">
+            <div class="historia__img-col">
+                <div class="historia__img-frame">
+                    <img src="assets/images/hacienda-hero.jpg" alt="Historia de Hacienda Potosí">
+                    <div class="historia__img-badge">
+                        <span class="historia__img-badge-year">Est.</span>
+                        <strong>Quindío</strong>
+                        <span>Colombia</span>
+                    </div>
+                </div>
+                <div class="historia__img-secondary">
+                    <img src="assets/images/Imagen con caballo.png" alt="Tradición cafetera">
+                </div>
+            </div>
+            <div class="historia__text-col">
+                <span class="historia__label">— NUESTRA HISTORIA —</span>
+                <h2 class="historia__title">Un legado de tierra,<br><em>café y hospitalidad</em></h2>
+                <div class="historia__divider">
+                    <span></span><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 7.4H22l-6.2 4.5 2.4 7.4L12 17l-6.2 4.3 2.4-7.4L2 9.4h7.6z"/></svg><span></span>
+                </div>
+                <p class="historia__text">Hacienda Potosí nació del amor por la tierra y la tradición cafetera del Quindío. Enclavada en Villa Rodas, Quimbaya, esta finca es un espacio donde el tiempo se detiene y la naturaleza habla.</p>
+                <p class="historia__text">Cada rincón de la hacienda guarda la esencia del campo colombiano: sus corredores, sus árboles centenarios, sus nacimientos de agua y sus vistas al Nevado del Ruiz son el escenario perfecto para desconectarse del mundo y reconectarse con lo esencial.</p>
+                <p class="historia__text">Hoy, Hacienda Potosí abre sus puertas para que familias y grupos vivan experiencias únicas, auténticas y llenas de vida, manteniendo vivo el espíritu de la hacienda tradicional colombiana.</p>
+                <div class="historia__stats">
+                    <div class="historia__stat">
+                        <strong>14</strong>
+                        <span>Huéspedes máx.</span>
+                    </div>
+                    <div class="historia__stat-divider"></div>
+                    <div class="historia__stat">
+                        <strong>5</strong>
+                        <span>Habitaciones</span>
+                    </div>
+                    <div class="historia__stat-divider"></div>
+                    <div class="historia__stat">
+                        <strong>100%</strong>
+                        <span>Uso exclusivo</span>
+                    </div>
+                    <div class="historia__stat-divider"></div>
+                    <div class="historia__stat">
+                        <strong>∞</strong>
+                        <span>Naturaleza</span>
+                    </div>
+                </div>
+                <div class="historia__actions">
+                    <a href="reservas.html" class="historia__btn-reservar">
+                        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                        <span>RESERVAR AHORA</span>
+                    </a>
+                    <a href="hacienda.html" class="historia__btn-ver">
+                        <span>Ver la hacienda</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== EXPERIENCIAS (preview 4) ===== -->
+    <section id="experiencias" class="experiencias">
+        <div class="experiencias__header">
+            <span class="experiencias__label">EXPERIENCIAS QUE ENRIQUECEN</span>
+            <h2 class="experiencias__title">Vive lo esencial <em>de nuestra tierra</em></h2>
+        </div>
+        <div class="experiencias__grid">
+            <div class="experiencia-card">
+                <div class="experiencia-card__img-wrapper">
+                    <img src="assets/images/exp-cabalgatas.png" alt="Cabalgatas">
+                </div>
+                <div class="experiencia-card__icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                </div>
+                <h3 class="experiencia-card__title">Cabalgatas</h3>
+                <p class="experiencia-card__desc">Recorridos a caballo por paisajes rurales y el entorno cafetero.</p>
+            </div>
+            <div class="experiencia-card">
+                <div class="experiencia-card__img-wrapper">
+                    <img src="assets/images/exp-naturaleza.png" alt="Senderismo">
+                </div>
+                <div class="experiencia-card__icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                </div>
+                <h3 class="experiencia-card__title">Senderismo</h3>
+                <p class="experiencia-card__desc">Caminatas por senderos naturales, nacimientos de agua y quebradas.</p>
+            </div>
+            <div class="experiencia-card">
+                <div class="experiencia-card__img-wrapper">
+                    <img src="assets/images/avistamiento.jpg" alt="Avistamiento de aves">
+                </div>
+                <div class="experiencia-card__icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                </div>
+                <h3 class="experiencia-card__title">Avistamiento de aves</h3>
+                <p class="experiencia-card__desc">Observación de flora y fauna en un entorno de biodiversidad única.</p>
+            </div>
+            <div class="experiencia-card">
+                <div class="experiencia-card__img-wrapper">
+                    <img src="assets/images/imagen de noche editada.png" alt="Estrellas">
+                </div>
+                <div class="experiencia-card__icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                </div>
+                <h3 class="experiencia-card__title">Observación de estrellas</h3>
+                <p class="experiencia-card__desc">Noches despejadas con cielo abierto y vista privilegiada al Nevado.</p>
+            </div>
+        </div>
+        <div class="experiencias__cta">
+            <button class="experiencias__btn js-toggle-exp" aria-expanded="false">
+                <span class="js-toggle-exp-txt">VER TODAS LAS EXPERIENCIAS</span>
+                <svg class="js-toggle-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===== TODAS LAS EXPERIENCIAS ===== -->
+    <section id="experiencias-todas" class="exp-todas exp-todas--collapsed">
+        <div class="exp-todas__header">
+            <span class="exp-todas__label">— VIVE LA HACIENDA —</span>
+            <h2 class="exp-todas__title">Todas nuestras <em>experiencias</em></h2>
+            <p class="exp-todas__subtitle">Cada rincón de Hacienda Potosí tiene algo especial que ofrecerte</p>
+        </div>
+        <div class="exp-todas__grid">
+            <div class="exp-card">
+                <div class="exp-card__img"><img src="assets/images/exp-cabalgatas.png" alt="Cabalgatas"><div class="exp-card__overlay"></div></div>
+                <div class="exp-card__body">
+                    <div class="exp-card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+                    <h3>Cabalgatas</h3>
+                    <p>Recorre los paisajes rurales del Quindío a caballo. Una experiencia auténtica por senderos y cafetales.</p>
+                </div>
+            </div>
+            <div class="exp-card">
+                <div class="exp-card__img"><img src="assets/images/exp-naturaleza.png" alt="Senderismo"><div class="exp-card__overlay"></div></div>
+                <div class="exp-card__body">
+                    <div class="exp-card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+                    <h3>Senderismo</h3>
+                    <p>Caminatas por senderos naturales, nacimientos de agua y quebradas. Naturaleza pura a cada paso.</p>
+                </div>
+            </div>
+            <div class="exp-card">
+                <div class="exp-card__img"><img src="assets/images/avistamiento.jpg" alt="Avistamiento de aves"><div class="exp-card__overlay"></div></div>
+                <div class="exp-card__body">
+                    <div class="exp-card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg></div>
+                    <h3>Avistamiento de Aves</h3>
+                    <p>Observa aves nativas en su hábitat natural. El entorno cafetero es hogar de especies únicas.</p>
+                </div>
+            </div>
+            <div class="exp-card">
+                <div class="exp-card__img"><img src="assets/images/imagen de noche editada.png" alt="Estrellas"><div class="exp-card__overlay"></div></div>
+                <div class="exp-card__body">
+                    <div class="exp-card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+                    <h3>Mirador de Estrellas</h3>
+                    <p>Noches despejadas con cielo abierto y vista privilegiada al Nevado. Una experiencia única e irrepetible.</p>
+                </div>
+            </div>
+            <div class="exp-card">
+                <div class="exp-card__img"><img src="assets/images/hero-bg.jpg" alt="Hamacas"><div class="exp-card__overlay"></div></div>
+                <div class="exp-card__body">
+                    <div class="exp-card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></div>
+                    <h3>Zona de Hamacas</h3>
+                    <p>Relájate en nuestra sala de hamacas con vistas al paisaje. El descanso perfecto rodeado de naturaleza.</p>
+                </div>
+            </div>
+            <div class="exp-card">
+                <div class="exp-card__img"><img src="assets/images/hacienda-hero.jpg" alt="Juegos"><div class="exp-card__overlay"></div></div>
+                <div class="exp-card__body">
+                    <div class="exp-card__icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+                    <h3>Ping Pong & Juegos</h3>
+                    <p>Mesa de ping pong y juegos de mesa para toda la familia. Diversión garantizada para grandes y chicos.</p>
+                </div>
+            </div>
+        </div>
+        <div class="exp-todas__cta">
+            <a href="reservas.html" class="exp-todas__btn">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <span>RESERVAR Y VIVIR ESTAS EXPERIENCIAS</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ===== GALERÍA ===== -->
+    <section id="galeria" class="galeria">
+        <div class="galeria__header">
+            <span class="galeria__label">GALERÍA</span>
+            <h2 class="galeria__title">Momentos que inspiran</h2>
+        </div>
+        <div class="galeria__carousel">
+            <button class="galeria__arrow galeria__arrow--left" aria-label="Anterior">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg>
+            </button>
+            <div class="galeria__track">
+                <div class="galeria__slide"><img src="assets/images/hacienda-hero.jpg" alt="Hacienda Potosí"></div>
+                <div class="galeria__slide"><img src="assets/images/apartamento-hero.jpg" alt="Apartamentos"></div>
+                <div class="galeria__slide"><img src="assets/images/exp-cabalgatas.png" alt="Cabalgatas"></div>
+                <div class="galeria__slide"><img src="assets/images/exp-naturaleza.png" alt="Naturaleza"></div>
+                <div class="galeria__slide"><img src="assets/images/avistamiento.jpg" alt="Aves"></div>
+                <div class="galeria__slide"><img src="assets/images/imagen de noche editada.png" alt="Noche"></div>
+                <div class="galeria__slide"><img src="assets/images/Imagen con caballo.png" alt="Caballo"></div>
+                <div class="galeria__slide"><img src="assets/images/hero-bg.jpg" alt="Paisaje cafetero"></div>
+            </div>
+            <button class="galeria__arrow galeria__arrow--right" aria-label="Siguiente">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer id="contacto" class="footer">
+        <div class="footer__content">
+            <div class="footer__brand">
+                <img src="assets/images/logo.png" alt="Hacienda Potosí" class="footer__logo">
+                <p class="footer__brand-text">Donde la historia y la naturaleza se unen para crear experiencias exclusivas e inolvidables en el corazón del paisaje cafetero.</p>
+                <div class="footer__social">
+                    <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                    <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                    <a href="#" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+                </div>
+            </div>
+            <div class="footer__column">
+                <h4 class="footer__column-title">NAVEGACIÓN</h4>
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="hacienda.html">Hacienda</a></li>
+                    <li><a href="apartamentos.html">Apartamentos</a></li>
+                    <li><a href="#experiencias">Experiencias</a></li>
+                    <li><a href="#galeria">Galería</a></li>
+                    <li><a href="#historia">Nosotros</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+            </div>
+            <div class="footer__column">
+                <h4 class="footer__column-title">EXPERIENCIAS</h4>
+                <ul>
+                    <li><a href="#experiencias-todas">Cabalgatas</a></li>
+                    <li><a href="#experiencias-todas">Senderismo</a></li>
+                    <li><a href="#experiencias-todas">Avistamiento de aves</a></li>
+                    <li><a href="#experiencias-todas">Zona de hamacas</a></li>
+                    <li><a href="#experiencias-todas">Observación de estrellas</a></li>
+                </ul>
+            </div>
+            <div class="footer__column">
+                <h4 class="footer__column-title">CONTACTO</h4>
+                <ul class="footer__contact-list">
+                    <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+57 300 123 4567</span></li>
+                    <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>reservas@haciendapotosi.com</span></li>
+                    <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Villa Rodas, Quimbaya, Quindío</span></li>
+                </ul>
+                <button class="footer__reservar-btn" onclick="window.location.href='reservas.html'">
+                    <span>RESERVAR AHORA</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                </button>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <p>© 2025 Hacienda Potosí. Todos los derechos reservados.</p>
+            <div class="footer__legal"><a href="#">Política de privacidad</a><span>|</span><a href="#">Términos y condiciones</a></div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+</html>

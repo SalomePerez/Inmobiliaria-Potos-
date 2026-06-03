@@ -1,0 +1,134 @@
+/* ============================================================
+   DESIGN TOKENS — HACIENDA POTOSÍ
+   Sistema de diseño base para la plataforma administrativa
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+
+  /* ─── COLORES PRIMARIOS ─── */
+  --color-verde-bosque:       #2F4F3E;
+  --color-verde-bosque-dark:  #1C3322;
+  --color-verde-bosque-light: #3D6651;
+  --color-verde-oliva:        #556B2F;
+  --color-verde-oliva-light:  #6A8540;
+  --color-dorado:             #B08D57;
+  --color-dorado-light:       #C8A97A;
+  --color-dorado-dark:        #8C6D3F;
+  --color-dorado-border:      rgba(176, 141, 87, 0.35);
+  --color-crema:              #F7F4EE;
+  --color-crema-dark:         #EDE8DC;
+  --color-crema-light:        #FDFBF8;
+  --color-blanco:             #FFFFFF;
+  --color-texto:              #1F1F1F;
+  --color-texto-suave:        #4A3728;
+  --color-texto-muted:        #7A7060;
+
+  /* ─── COLORES SEMÁNTICOS ─── */
+  --color-exito:              #2D6A4F;
+  --color-exito-bg:           #EDF7F0;
+  --color-exito-border:       rgba(45, 106, 79, 0.3);
+  --color-advertencia:        #B07D20;
+  --color-advertencia-bg:     #FDF6E3;
+  --color-advertencia-border: rgba(176, 125, 32, 0.3);
+  --color-error:              #C0392B;
+  --color-error-bg:           #FDE8E8;
+  --color-error-border:       rgba(192, 57, 43, 0.3);
+  --color-info:               #2F4F3E;
+  --color-info-bg:            rgba(47, 79, 62, 0.08);
+  --color-info-border:        rgba(47, 79, 62, 0.25);
+
+  /* ─── COLORES ESTADO / BADGES ─── */
+  --badge-confirmado-bg:      #EDF7F0;
+  --badge-confirmado-text:    #1C5F3A;
+  --badge-confirmado-border:  rgba(45, 106, 79, 0.4);
+  --badge-pendiente-bg:       #FDF6E3;
+  --badge-pendiente-text:     #7D5A1E;
+  --badge-pendiente-border:   rgba(176, 125, 32, 0.4);
+  --badge-cancelado-bg:       #FDE8E8;
+  --badge-cancelado-text:     #9B1C1C;
+  --badge-cancelado-border:   rgba(192, 57, 43, 0.4);
+  --badge-mantenimiento-bg:   #F0F0F0;
+  --badge-mantenimiento-text: #555555;
+  --badge-mantenimiento-border: rgba(85, 85, 85, 0.3);
+  --badge-disponible-bg:      rgba(47, 79, 62, 0.1);
+  --badge-disponible-text:    #2F4F3E;
+  --badge-disponible-border:  rgba(47, 79, 62, 0.35);
+
+  /* ─── TIPOGRAFÍA ─── */
+  --font-titulo:     'Playfair Display', Georgia, serif;
+  --font-subtitulo:  'Cormorant Garamond', Georgia, serif;
+  --font-cuerpo:     'Inter', Arial, sans-serif;
+  --font-boton:      'Inter', Arial, sans-serif;
+
+  /* Escala tipográfica */
+  --text-xs:    0.625rem;   /* 10px */
+  --text-sm:    0.75rem;    /* 12px */
+  --text-base:  0.875rem;   /* 14px */
+  --text-md:    1rem;       /* 16px */
+  --text-lg:    1.125rem;   /* 18px */
+  --text-xl:    1.25rem;    /* 20px */
+  --text-2xl:   1.5rem;     /* 24px */
+  --text-3xl:   1.875rem;   /* 30px */
+  --text-4xl:   2.25rem;    /* 36px */
+  --text-5xl:   3rem;       /* 48px */
+
+  /* Pesos */
+  --fw-light:     300;
+  --fw-regular:   400;
+  --fw-medium:    500;
+  --fw-semibold:  600;
+  --fw-bold:      700;
+  --fw-extrabold: 800;
+
+  /* ─── ESPACIADO ─── */
+  --space-1:  0.25rem;   /* 4px */
+  --space-2:  0.5rem;    /* 8px */
+  --space-3:  0.75rem;   /* 12px */
+  --space-4:  1rem;      /* 16px */
+  --space-5:  1.25rem;   /* 20px */
+  --space-6:  1.5rem;    /* 24px */
+  --space-8:  2rem;      /* 32px */
+  --space-10: 2.5rem;    /* 40px */
+  --space-12: 3rem;      /* 48px */
+  --space-16: 4rem;      /* 64px */
+  --space-20: 5rem;      /* 80px */
+
+  /* ─── BORDES Y RADIOS ─── */
+  --radius-xs:   6px;
+  --radius-sm:   10px;
+  --radius-md:   17px;   /* Radio principal del sistema */
+  --radius-lg:   20px;
+  --radius-xl:   24px;
+  --radius-full: 9999px;
+
+  /* ─── SOMBRAS ─── */
+  --shadow-xs:  0 1px 3px rgba(0, 0, 0, 0.06);
+  --shadow-sm:  0 2px 8px rgba(0, 0, 0, 0.06);
+  --shadow-md:  0 4px 20px rgba(0, 0, 0, 0.07);
+  --shadow-lg:  0 8px 40px rgba(0, 0, 0, 0.08);
+  --shadow-xl:  0 16px 60px rgba(0, 0, 0, 0.10);
+  --shadow-dorado: 0 4px 20px rgba(176, 141, 87, 0.20);
+  --shadow-verde:  0 4px 20px rgba(47, 79, 62, 0.15);
+
+  /* ─── TRANSICIONES ─── */
+  --transition-fast:   all 0.15s ease;
+  --transition-base:   all 0.25s ease;
+  --transition-slow:   all 0.40s ease;
+
+  /* ─── LAYOUT ─── */
+  --container-max:   1280px;
+  --sidebar-width:   260px;
+  --topbar-height:   64px;
+  --content-padding: 1.5rem;
+
+  /* ─── Z-INDEX ─── */
+  --z-base:     1;
+  --z-dropdown: 100;
+  --z-sticky:   200;
+  --z-overlay:  300;
+  --z-modal:    400;
+  --z-toast:    500;
+  --z-topbar:   600;
+}

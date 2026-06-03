@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservar | Hacienda Potosí</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/reservas.css">
+    <style>
+        html, body, body.reservas-page {
+            background-image: url('assets/images/fondo modulo hacienda.png') !important;
+            background-size: cover !important;
+            background-position: center top !important;
+            background-repeat: no-repeat !important;
+            background-attachment: fixed !important;
+            background-color: #1a2e1c !important;
+            min-height: 100vh;
+        }
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="reservas-page" style="background-image: url('assets/images/fondo modulo hacienda.png') !important; background-size: cover; background-position: center top; background-repeat: no-repeat; background-attachment: fixed; background-color: #1a2e1c; min-height: 100vh;">
+
+    <!-- Header -->
+    <header class="header res-header">
+        <nav class="nav">
+            <a href="index.html" class="nav__logo">
+                <img src="assets/images/logo verde.png" alt="Hacienda Potosí" class="nav__logo-img nav__logo-img--green">
+                <img src="assets/images/logo.png" alt="Hacienda Potosí" class="nav__logo-img nav__logo-img--white">
+            </a>
+            <ul class="nav__links">
+                <li><a href="index.html" class="nav__link">INICIO</a></li>
+                <li><a href="hacienda.html" class="nav__link">HACIENDA</a></li>
+                <li><a href="apartamentos.html" class="nav__link">APARTAMENTOS</a></li>
+                <li><a href="index.html#experiencias" class="nav__link">EXPERIENCIAS</a></li>
+                <li><a href="index.html#galeria" class="nav__link">GALERÍA</a></li>
+                <li><a href="index.html#historia" class="nav__link">NOSOTROS</a></li>
+                <li><a href="index.html#contacto" class="nav__link">CONTACTO</a></li>
+            </ul>
+            <a href="reservas.html" class="nav__btn">
+                <span>RESERVAR AHORA</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+            </a>
+            <button class="nav__hamburger" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+        </nav>
+    </header>
+
+    <!-- Progress Bar -->
+    <div class="res-progress" id="res-progress">
+        <div class="res-progress__inner">
+            <div class="res-progress__step res-progress__step--active" data-step="1">
+                <div class="res-progress__dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div>
+                <span>Alojamiento</span>
+            </div>
+            <div class="res-progress__line"></div>
+            <div class="res-progress__step" data-step="2">
+                <div class="res-progress__dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+                <span>Fechas</span>
+            </div>
+            <div class="res-progress__line"></div>
+            <div class="res-progress__step" data-step="3">
+                <div class="res-progress__dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg></div>
+                <span>Tus datos</span>
+            </div>
+            <div class="res-progress__line"></div>
+            <div class="res-progress__step" data-step="4">
+                <div class="res-progress__dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="1" x2="12" y2="23"/><path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></div>
+                <span>Pago</span>
+            </div>
+            <div class="res-progress__line"></div>
+            <div class="res-progress__step" data-step="5">
+                <div class="res-progress__dot"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+                <span>Confirmación</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Layout -->
+    <main class="res-main">
+        <div class="res-layout">
+
+            <!-- ===== LEFT: STEPS ===== -->
+            <div class="res-steps">
+
+                <!-- STEP 1: Alojamiento -->
+                <div class="res-step" id="step-1">
+                    <div class="res-step__header">
+                        <span class="res-step__num">01</span>
+                        <h2 class="res-step__title">Elige tu alojamiento</h2>
+                    </div>
+                    <div class="res-aloj-cards">
+                        <label class="res-aloj-card" data-aloj="hacienda">
+                            <input type="radio" name="alojamiento" value="hacienda">
+                            <div class="res-aloj-card__img">
+                                <img src="assets/images/hacienda-hero.jpg" alt="Hacienda Completa">
+                                <div class="res-aloj-card__overlay"></div>
+                                <span class="res-aloj-card__tag">FINCA COMPLETA</span>
+                            </div>
+                            <div class="res-aloj-card__body">
+                                <div class="res-aloj-card__check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+                                <h3>Hacienda Potosí</h3>
+                                <p>Villa Rodas, Quimbaya, Quindío</p>
+                                <div class="res-aloj-card__features">
+                                    <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Hasta 14 personas</span>
+                                    <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>5 habitaciones</span>
+                                    <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Uso exclusivo</span>
+                                </div>
+                                <div class="res-aloj-card__includes">
+                                    <strong>Incluye:</strong> Desayuno · Cocina equipada · Piscina · Hamacas · Zona de asados · WiFi
+                                </div>
+                                <div class="res-aloj-card__price"><span class="res-price-val" data-price="850000">$850.000</span><span class="res-price-unit">/ noche</span></div>
+                            </div>
+                        </label>
+                        <label class="res-aloj-card" data-aloj="apartamento">
+                            <input type="radio" name="alojamiento" value="apartamento">
+                            <div class="res-aloj-card__img">
+                                <img src="assets/images/apartamento-hero.jpg" alt="Apartamento Suite">
+                                <div class="res-aloj-card__overlay"></div>
+                                <span class="res-aloj-card__tag">SUITE PRIVADA</span>
+                            </div>
+                            <div class="res-aloj-card__body">
+                                <div class="res-aloj-card__check"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+                                <h3>Apartamentos & Suites</h3>
+                                <p>Villa Rodas, Quimbaya, Quindío</p>
+                                <div class="res-aloj-card__features">
+                                    <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Hasta 4 personas</span>
+                                    <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Vistas panorámicas</span>
+                                    <span><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>Fibra óptica</span>
+                                </div>
+                                <div class="res-aloj-card__includes">
+                                    <strong>Incluye:</strong> Terraza privada · WiFi · Amenidades · Servicio boutique
+                                </div>
+                                <div class="res-aloj-card__price"><span class="res-price-val" data-price="320000">$320.000</span><span class="res-price-unit">/ noche</span></div>
+                            </div>
+                        </label>
+                    </div>
+                    <div class="res-step__nav">
+                        <button class="res-btn-next" data-next="2" disabled>Continuar con las fechas <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Fechas y disponibilidad -->
+                <div class="res-step res-step--hidden" id="step-2">
+                    <div class="res-step__header">
+                        <span class="res-step__num">02</span>
+                        <h2 class="res-step__title">Selecciona tus fechas</h2>
+                    </div>
+                    <div class="res-calendar-wrap">
+                        <div class="res-calendar-legend">
+                            <span class="res-legend__item res-legend__item--avail"><i></i>Disponible</span>
+                            <span class="res-legend__item res-legend__item--occ"><i></i>Ocupado</span>
+                            <span class="res-legend__item res-legend__item--block"><i></i>No disponible</span>
+                            <span class="res-legend__item res-legend__item--sel"><i></i>Tu selección</span>
+                        </div>
+                        <div class="res-calendar" id="res-calendar">
+                            <div class="res-calendar__nav">
+                                <button class="res-cal-prev" aria-label="Mes anterior"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="15 18 9 12 15 6"/></svg></button>
+                                <span class="res-cal-month-label" id="cal-month-label"></span>
+                                <button class="res-cal-next" aria-label="Mes siguiente"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="9 18 15 12 9 6"/></svg></button>
+                            </div>
+                            <div class="res-calendar__grid">
+                                <div class="res-cal-day-name">Dom</div><div class="res-cal-day-name">Lun</div>
+                                <div class="res-cal-day-name">Mar</div><div class="res-cal-day-name">Mié</div>
+                                <div class="res-cal-day-name">Jue</div><div class="res-cal-day-name">Vie</div>
+                                <div class="res-cal-day-name">Sáb</div>
+                            </div>
+                            <div class="res-calendar__days" id="cal-days"></div>
+                        </div>
+                        <div class="res-dates-selected">
+                            <div class="res-date-field">
+                                <label>LLEGADA</label>
+                                <div class="res-date-display" id="display-llegada">— Selecciona en el calendario</div>
+                            </div>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+                            <div class="res-date-field">
+                                <label>SALIDA</label>
+                                <div class="res-date-display" id="display-salida">— Selecciona en el calendario</div>
+                            </div>
+                        </div>
+                        <div class="res-huespedes-row">
+                            <label class="res-field-label">NÚMERO DE HUÉSPEDES</label>
+                            <div class="res-counter">
+                                <button class="res-counter__btn" id="hues-minus" aria-label="Restar">−</button>
+                                <span class="res-counter__val" id="hues-val">2</span>
+                                <button class="res-counter__btn" id="hues-plus" aria-label="Sumar">+</button>
+                            </div>
+                            <span class="res-hues-max" id="hues-max-label"></span>
+                        </div>
+                        <p class="res-min-nights" id="res-min-nights">Mínimo 2 noches de estadía</p>
+                    </div>
+                    <div class="res-step__nav">
+                        <button class="res-btn-back" data-back="1">← Volver</button>
+                        <button class="res-btn-next" data-next="3" id="btn-next-2" disabled>Continuar con mis datos <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Datos del cliente -->
+                <div class="res-step res-step--hidden" id="step-3">
+                    <div class="res-step__header">
+                        <span class="res-step__num">03</span>
+                        <h2 class="res-step__title">Tus datos</h2>
+                    </div>
+                    <form class="res-form" id="res-form-datos" novalidate>
+                        <div class="res-form__row">
+                            <div class="res-form__field">
+                                <label>NOMBRE COMPLETO <span class="req">*</span></label>
+                                <input type="text" id="f-nombre" placeholder="Ej. María García" required>
+                                <span class="res-form__error" id="err-nombre"></span>
+                            </div>
+                            <div class="res-form__field">
+                                <label>DOCUMENTO (opcional)</label>
+                                <input type="text" id="f-doc" placeholder="CC / Pasaporte">
+                            </div>
+                        </div>
+                        <div class="res-form__row">
+                            <div class="res-form__field">
+                                <label>TELÉFONO / WHATSAPP <span class="req">*</span></label>
+                                <input type="tel" id="f-tel" placeholder="+57 300 000 0000" required>
+                                <span class="res-form__error" id="err-tel"></span>
+                            </div>
+                            <div class="res-form__field">
+                                <label>CORREO ELECTRÓNICO <span class="req">*</span></label>
+                                <input type="email" id="f-email" placeholder="tu@correo.com" required>
+                                <span class="res-form__error" id="err-email"></span>
+                            </div>
+                        </div>
+                        <div class="res-form__field res-form__field--full">
+                            <label>OBSERVACIONES / SOLICITUDES ESPECIALES</label>
+                            <textarea id="f-obs" rows="3" placeholder="Alergias, celebraciones, necesidades especiales..."></textarea>
+                        </div>
+                    </form>
+                    <div class="res-step__nav">
+                        <button class="res-btn-back" data-back="2">← Volver</button>
+                        <button class="res-btn-next" data-next="4" id="btn-next-3">Ver resumen y pago <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></button>
+                    </div>
+                </div>
+
+                <!-- STEP 4: Resumen + Pago -->
+                <div class="res-step res-step--hidden" id="step-4">
+                    <div class="res-step__header">
+                        <span class="res-step__num">04</span>
+                        <h2 class="res-step__title">Resumen y método de pago</h2>
+                    </div>
+                    <div class="res-summary-box" id="res-summary-box">
+                        <!-- filled by JS -->
+                    </div>
+                    <div class="res-payment">
+                        <h3 class="res-payment__title">Método de pago</h3>
+                        <div class="res-payment__methods">
+                            <label class="res-pay-method">
+                                <input type="radio" name="pago" value="nequi" checked>
+                                <div class="res-pay-method__card">
+                                    <div class="res-pay-method__icon res-pay-method__icon--nequi">N</div>
+                                    <div>
+                                        <strong>Nequi</strong>
+                                        <span>Transferencia inmediata</span>
+                                    </div>
+                                    <div class="res-pay-method__check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+                                </div>
+                            </label>
+                            <label class="res-pay-method">
+                                <input type="radio" name="pago" value="transferencia">
+                                <div class="res-pay-method__card">
+                                    <div class="res-pay-method__icon res-pay-method__icon--bank">🏦</div>
+                                    <div>
+                                        <strong>Transferencia bancaria</strong>
+                                        <span>Bancolombia · Davivienda</span>
+                                    </div>
+                                    <div class="res-pay-method__check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+                                </div>
+                            </label>
+                            <label class="res-pay-method">
+                                <input type="radio" name="pago" value="tarjeta">
+                                <div class="res-pay-method__card">
+                                    <div class="res-pay-method__icon res-pay-method__icon--card">💳</div>
+                                    <div>
+                                        <strong>Tarjeta débito / crédito</strong>
+                                        <span>Visa · Mastercard</span>
+                                    </div>
+                                    <div class="res-pay-method__check"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="res-payment__anticipo">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+                            <p>Se requiere un <strong>anticipo del 50%</strong> para confirmar la reserva. El saldo restante se paga al llegar.</p>
+                        </div>
+                    </div>
+                    <div class="res-step__nav">
+                        <button class="res-btn-back" data-back="3">← Volver</button>
+                        <button class="res-btn-confirm" id="btn-confirmar">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            Confirmar reserva
+                        </button>
+                    </div>
+                </div>
+
+                <!-- STEP 5: Confirmación -->
+                <div class="res-step res-step--hidden" id="step-5">
+                    <div class="res-confirm">
+                        <div class="res-confirm__icon">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </div>
+                        <span class="res-confirm__label">RESERVA CONFIRMADA</span>
+                        <h2 class="res-confirm__title">¡Tu estancia está confirmada!</h2>
+                        <p class="res-confirm__subtitle">Hemos recibido tu solicitud. Recibirás los detalles por correo y WhatsApp.</p>
+                        <div class="res-confirm__card" id="res-confirm-card">
+                            <!-- filled by JS -->
+                        </div>
+                        <div class="res-confirm__actions">
+                            <a id="btn-whatsapp" href="#" class="res-confirm__btn res-confirm__btn--wa" target="_blank">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+                                Enviar por WhatsApp
+                            </a>
+                            <a href="index.html" class="res-confirm__btn res-confirm__btn--home">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+                                Volver al inicio
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+            </div><!-- /res-steps -->
+
+            <!-- ===== RIGHT: STICKY SUMMARY ===== -->
+            <aside class="res-sidebar">
+                <div class="res-sidebar__card" id="sidebar-card">
+                    <div class="res-sidebar__img" id="sidebar-img">
+                        <img src="assets/images/hacienda-hero.jpg" alt="Alojamiento" id="sidebar-img-src">
+                        <div class="res-sidebar__img-overlay"></div>
+                        <div class="res-sidebar__img-label" id="sidebar-img-label">Selecciona un alojamiento</div>
+                    </div>
+                    <div class="res-sidebar__body">
+                        <div class="res-sidebar__section">
+                        <div class="res-sidebar__row">
+                            <span>Alojamiento</span>
+                            <strong id="sb-aloj">—</strong>
+                        </div>
+                        <div class="res-sidebar__row">
+                            <span>Llegada</span>
+                            <strong id="sb-llegada">—</strong>
+                        </div>
+                        <div class="res-sidebar__row">
+                            <span>Salida</span>
+                            <strong id="sb-salida">—</strong>
+                        </div>
+                        <div class="res-sidebar__row">
+                            <span>Noches</span>
+                            <strong id="sb-noches">—</strong>
+                        </div>
+                        <div class="res-sidebar__row">
+                            <span>Huéspedes</span>
+                            <strong id="sb-hues">—</strong>
+                        </div>
+                        </div>
+                        <div class="res-sidebar__section">
+                        <div class="res-sidebar__row">
+                            <span>Precio por noche</span>
+                            <strong id="sb-precio-noche">—</strong>
+                        </div>
+                        <div class="res-sidebar__row res-sidebar__row--total">
+                            <span>Total</span>
+                            <strong id="sb-total">—</strong>
+                        </div>
+                        <div class="res-sidebar__row res-sidebar__row--anticipo">
+                            <span>Anticipo (50%)</span>
+                            <strong id="sb-anticipo">—</strong>
+                        </div>
+                        </div>
+                        <div class="res-sidebar__section">
+                        <div class="res-sidebar__includes" id="sb-includes">
+                            <span class="res-sidebar__includes-title">INCLUYE</span>
+                            <ul id="sb-includes-list"></ul>
+                        </div>
+                        </div>
+                        <div class="res-sidebar__secure">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                            Reserva protegida · Sin cobros hasta confirmar
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+        </div><!-- /res-layout -->
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer" style="margin-top:0">
+        <div class="footer__bottom" style="padding:1.5rem 2rem;max-width:1200px;margin:0 auto">
+            <p>© 2025 Hacienda Potosí. Todos los derechos reservados.</p>
+            <div class="footer__legal"><a href="#">Política de privacidad</a><span>|</span><a href="#">Términos y condiciones</a></div>
+        </div>
+    </footer>
+
+    <script src="js/reservas.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

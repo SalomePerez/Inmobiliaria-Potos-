@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema de Reservas — Hacienda Potosí</title>
+<link rel="stylesheet" href="css/design-tokens.css">
+<link rel="stylesheet" href="css/reservas-admin.css">
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+
+<div class="sidebar-overlay" id="sov"></div>
+<div class="panel-overlay" id="pov"></div>
+
+<div class="app">
+
+<!-- ════════ SIDEBAR ════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar__logo">
+    <img src="assets/images/logo.png" alt="Logo" class="sidebar__logo-img">
+    <div><div class="sidebar__logo-name">Reservas</div><div class="sidebar__logo-sub">Sistema Central</div></div>
+  </div>
+
+  <a href="admin.html" class="sidebar__back">
+    <i data-lucide="arrow-left"></i> Volver al panel
+  </a>
+
+  <nav class="sidebar__nav">
+    <span class="sidebar__section-label">Gestión</span>
+    <a class="nav-item active" data-view="v-dashboard" href="#">
+      <i data-lucide="layout-dashboard"></i> Dashboard
+    </a>
+    <a class="nav-item" data-view="v-nueva" href="#">
+      <i data-lucide="calendar-plus"></i> Nueva Reserva
+    </a>
+    <a class="nav-item" data-view="v-listado" href="#">
+      <i data-lucide="list"></i> Reservas
+      <span class="nbadge">18</span>
+    </a>
+    <a class="nav-item" data-view="v-calendario" href="#">
+      <i data-lucide="calendar-days"></i> Calendario
+    </a>
+
+    <span class="sidebar__section-label">Operativo</span>
+    <a class="nav-item" data-view="v-checkin" href="#">
+      <i data-lucide="log-in"></i> Check-in
+      <span class="nbadge">3</span>
+    </a>
+    <a class="nav-item" data-view="v-checkout" href="#">
+      <i data-lucide="log-out"></i> Check-out
+      <span class="nbadge">2</span>
+    </a>
+
+    <span class="sidebar__section-label">Clientes</span>
+    <a class="nav-item" data-view="v-huespedes" href="#">
+      <i data-lucide="users"></i> Huéspedes
+    </a>
+    <a class="nav-item" data-view="v-pagos" href="#">
+      <i data-lucide="credit-card"></i> Pagos
+      <span class="nbadge nbadge--red">5</span>
+    </a>
+    <a class="nav-item" data-view="v-alertas" href="#">
+      <i data-lucide="bell"></i> Centro de Alertas
+      <span class="nbadge nbadge--red">7</span>
+    </a>
+  </nav>
+
+  <div class="sidebar__footer">
+    <div class="sidebar__user">
+      <div class="sidebar__av">AS</div>
+      <div><div class="sidebar__user-name">Administrador</div><div class="sidebar__user-role">Super Admin</div></div>
+      <i data-lucide="log-out" style="width:13px;height:13px;color:rgba(255,255,255,.3);margin-left:auto;cursor:pointer"></i>
+    </div>
+  </div>
+</aside>
+
+<!-- ════════ TOPBAR ════════ -->
+<header class="topbar">
+  <div class="topbar__left">
+    <button class="topbar__ham" id="ham-btn"><i data-lucide="menu" style="width:17px;height:17px"></i></button>
+    <div class="topbar__breadcrumb">
+      <a href="admin.html">Panel</a>
+      <span class="topbar__sep">/</span>
+      <span class="topbar__title" id="topbar-title">Dashboard de Reservas</span>
+    </div>
+    <div class="topbar__search">
+      <i data-lucide="search"></i>
+      <input type="text" placeholder="Buscar reserva, huésped, código...">
+    </div>
+  </div>
+  <div class="topbar__right">
+    <button class="topbar__iconbtn" title="Alertas">
+      <i data-lucide="bell"></i>
+      <span class="topbar__notif"></span>
+    </button>
+    <div class="topbar__div"></div>
+    <div class="topbar__av" title="Perfil">AS</div>
+  </div>
+</header>
+
+<!-- ════════ MAIN ════════ -->
+<main class="main" id="main">
+
+<!-- ══════════════════════════════
+     VISTA 1 · DASHBOARD
+══════════════════════════════ -->
+<div class="view active" id="v-dashboard">
+  <div class="ph">
+    <div><span class="ph__eyebrow">— Sistema Central de Reservas —</span><h1 class="ph__title">Dashboard de Reservas</h1></div>
+    <div class="ph__actions">
+      <button class="btn btn--outline btn--sm"><i data-lucide="download"></i> Exportar</button>
+      <button class="btn btn--primary btn--sm" onclick="switchView('v-nueva')"><i data-lucide="plus"></i> Nueva Reserva</button>
+    </div>
+  </div>
+
+  <!-- KPIs -->
+  <div class="kpi-grid">
+    <div class="kpi-card" style="--kpi-c:#2F4F3E"><div class="kpi-icon"><i data-lucide="calendar-check"></i></div><div><span class="kpi-label">Reservas activas</span><div class="kpi-value">58</div><div class="kpi-trend kpi-trend--up"><i data-lucide="trending-up"></i> +12%</div></div></div>
+    <div class="kpi-card" style="--kpi-c:#B07D20;--kpi-bg:rgba(176,125,32,.1);--kpi-sv:#B07D20"><div class="kpi-icon"><i data-lucide="clock"></i></div><div><span class="kpi-label">Pendientes</span><div class="kpi-value">9</div><div class="kpi-trend kpi-trend--down"><i data-lucide="alert-triangle"></i> 3 hoy</div></div></div>
+    <div class="kpi-card" style="--kpi-c:#2D6A4F;--kpi-bg:rgba(45,106,79,.1);--kpi-sv:#2D6A4F"><div class="kpi-icon"><i data-lucide="log-in"></i></div><div><span class="kpi-label">Check-ins hoy</span><div class="kpi-value">3</div><div class="kpi-trend kpi-trend--neutral"><i data-lucide="minus"></i> Programados</div></div></div>
+    <div class="kpi-card" style="--kpi-c:#C0392B;--kpi-bg:rgba(192,57,43,.1);--kpi-sv:#C0392B"><div class="kpi-icon"><i data-lucide="log-out"></i></div><div><span class="kpi-label">Check-outs hoy</span><div class="kpi-value">2</div><div class="kpi-trend kpi-trend--neutral"><i data-lucide="minus"></i> Programados</div></div></div>
+    <div class="kpi-card" style="--kpi-c:#C0392B;--kpi-bg:rgba(192,57,43,.08);--kpi-sv:#C0392B"><div class="kpi-icon"><i data-lucide="credit-card"></i></div><div><span class="kpi-label">Pagos pendientes</span><div class="kpi-value">5</div><div class="kpi-trend kpi-trend--down"><i data-lucide="alert-triangle"></i> Urgente</div></div></div>
+    <div class="kpi-card" style="--kpi-c:#556B2F;--kpi-bg:rgba(85,107,47,.1);--kpi-sv:#556B2F"><div class="kpi-icon"><i data-lucide="percent"></i></div><div><span class="kpi-label">Ocupación general</span><div class="kpi-value">87%</div><div class="kpi-trend kpi-trend--up"><i data-lucide="trending-up"></i> +3pp</div></div></div>
+  </div>
+
+  <!-- Gráficos + resumen -->
+  <div class="grid-msw" style="margin-bottom:1.25rem">
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <!-- Reservas por mes -->
+      <div class="sc">
+        <div class="sc__head">
+          <span class="sc__title"><i data-lucide="bar-chart-2"></i> Reservas por mes</span>
+          <div style="display:flex;gap:.3rem">
+            <button class="ftab active" style="padding:.3rem .7rem;font-size:.65rem">2025</button>
+            <button class="ftab" style="padding:.3rem .7rem;font-size:.65rem">2024</button>
+          </div>
+        </div>
+        <div class="sc__body">
+          <div class="chart-wrap"><svg id="res-chart" class="chart-svg" viewBox="0 0 700 170" preserveAspectRatio="none"></svg><div class="chart-tt" id="res-tt"></div></div>
+        </div>
+      </div>
+      <!-- Canal de origen -->
+      <div class="sc">
+        <div class="sc__head"><span class="sc__title"><i data-lucide="globe"></i> Canal de origen</span></div>
+        <div class="sc__body">
+          <div class="bar-chart">
+            <div class="bar-item"><span class="bar-item__label">Directo / WhatsApp</span><div class="bar-item__track"><div class="bar-item__fill" style="width:55%;background:var(--color-verde-bosque)"></div></div><span class="bar-item__val">55%</span></div>
+            <div class="bar-item"><span class="bar-item__label">Booking.com</span><div class="bar-item__track"><div class="bar-item__fill" style="width:22%;background:var(--color-dorado)"></div></div><span class="bar-item__val">22%</span></div>
+            <div class="bar-item"><span class="bar-item__label">Airbnb</span><div class="bar-item__track"><div class="bar-item__fill" style="width:14%;background:var(--color-verde-oliva)"></div></div><span class="bar-item__val">14%</span></div>
+            <div class="bar-item"><span class="bar-item__label">Instagram / Redes</span><div class="bar-item__track"><div class="bar-item__fill" style="width:9%;background:rgba(176,141,87,.6)"></div></div><span class="bar-item__val">9%</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Panel derecho -->
+    <div style="display:flex;flex-direction:column;gap:1rem">
+      <!-- Por propiedad / donut -->
+      <div class="sc">
+        <div class="sc__head"><span class="sc__title"><i data-lucide="pie-chart"></i> Por propiedad</span></div>
+        <div class="sc__body">
+          <div style="display:flex;align-items:center;gap:1.1rem">
+            <div class="donut-mini" style="width:90px;height:90px">
+              <svg viewBox="0 0 100 100" style="width:90px;height:90px;transform:rotate(-90deg)">
+                <circle cx="50" cy="50" r="35" fill="none" stroke="#EDE8DC" stroke-width="13"/>
+                <circle cx="50" cy="50" r="35" fill="none" stroke="#2F4F3E" stroke-width="13" stroke-dasharray="136 220" stroke-dashoffset="0" stroke-linecap="round"/>
+                <circle cx="50" cy="50" r="35" fill="none" stroke="#B08D57" stroke-width="13" stroke-dasharray="84 220" stroke-dashoffset="-138" stroke-linecap="round" opacity=".8"/>
+              </svg>
+              <div class="donut-mini__val"><span class="donut-mini__num">58</span><span class="donut-mini__lbl">total</span></div>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;gap:.5rem">
+              <div style="display:flex;align-items:center;gap:.5rem">
+                <div style="width:8px;height:8px;border-radius:2px;background:var(--color-verde-bosque);flex-shrink:0"></div>
+                <span style="font-size:.72rem;color:var(--color-texto-muted);flex:1">Hacienda</span>
+                <span style="font-size:.75rem;font-weight:700;color:var(--color-texto)">36 (62%)</span>
+              </div>
+              <div style="display:flex;align-items:center;gap:.5rem">
+                <div style="width:8px;height:8px;border-radius:2px;background:var(--color-dorado);flex-shrink:0"></div>
+                <span style="font-size:.72rem;color:var(--color-texto-muted);flex:1">Apartamentos</span>
+                <span style="font-size:.75rem;font-weight:700;color:var(--color-texto)">22 (38%)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Próximas llegadas -->
+      <div class="sc">
+        <div class="sc__head"><span class="sc__title"><i data-lucide="clock"></i> Próximas llegadas</span></div>
+        <div class="sc__body" style="padding-top:.75rem">
+          <div style="display:flex;flex-direction:column;gap:.5rem">
+            <div style="display:flex;align-items:center;gap:.65rem;padding:.55rem 0;border-bottom:1px solid rgba(160,144,112,.09)">
+              <div class="avatar avatar--sm">MG</div>
+              <div style="flex:1;min-width:0"><div style="font-size:.78rem;font-weight:600;color:var(--color-texto);white-space:nowrap;overflow:hidden;text-overflow:ellipsis">María García</div><div style="font-size:.62rem;color:var(--color-texto-muted)">Hacienda · Hoy 3PM · 8 pers.</div></div>
+              <span class="badge badge--checkin badge--no-dot">Hoy</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:.65rem;padding:.55rem 0;border-bottom:1px solid rgba(160,144,112,.09)">
+              <div class="avatar avatar--sm avatar--gold">CR</div>
+              <div style="flex:1;min-width:0"><div style="font-size:.78rem;font-weight:600;color:var(--color-texto)">Carlos Rodríguez</div><div style="font-size:.62rem;color:var(--color-texto-muted)">Apt. 101 · Mañana 2PM · 2 pers.</div></div>
+              <span class="badge badge--confirmada badge--no-dot">Mañana</span>
+            </div>
+            <div style="display:flex;align-items:center;gap:.65rem;padding:.55rem 0">
+              <div class="avatar avatar--sm">AL</div>
+              <div style="flex:1;min-width:0"><div style="font-size:.78rem;font-weight:600;color:var(--color-texto)">Ana López</div><div style="font-size:.62rem;color:var(--color-texto-muted)">Hacienda · 20 jul · 10 pers.</div></div>
+              <span class="badge badge--confirmada badge--no-dot">3 días</span>
+            </div>
+          </div>
+        </div>
+        <div class="sc__foot"><button class="btn-link" onclick="switchView('v-checkin')">Ver check-ins <i data-lucide="arrow-right"></i></button></div>
+      </div>
+    </div>
+  </div>
+</div><!-- /v-dashboard -->

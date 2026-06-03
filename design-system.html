@@ -1,0 +1,1715 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Design System — Hacienda Potosí</title>
+  <link rel="stylesheet" href="css/design-tokens.css">
+  <link rel="stylesheet" href="css/design-system.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <style>
+    /* ── Estilos exclusivos de la guía ── */
+    body { background: var(--color-crema); font-family: var(--font-cuerpo); }
+    .guide-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      background: var(--color-verde-bosque-dark);
+      padding: 0.9rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.2);
+    }
+    .guide-nav__brand {
+      display: flex; align-items: center; gap: 0.75rem;
+      font-family: var(--font-titulo); font-size: 1.1rem;
+      color: var(--color-blanco); font-weight: 600;
+    }
+    .guide-nav__logo { height: 32px; width: auto; }
+    .guide-nav__tag {
+      font-size: 0.6rem; font-weight: 700; letter-spacing: 0.15em;
+      background: rgba(176,141,87,0.25); color: var(--color-dorado-light);
+      padding: 0.2rem 0.6rem; border-radius: 4px;
+    }
+    .guide-nav__links { display: flex; gap: 1.5rem; }
+    .guide-nav__link {
+      font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em;
+      color: rgba(255,255,255,0.7); transition: color 0.2s;
+    }
+    .guide-nav__link:hover { color: var(--color-dorado-light); }
+    .guide-wrap { max-width: 1200px; margin: 0 auto; padding: 6rem 2rem 5rem; }
+    .guide-hero {
+      text-align: center; padding: 3rem 0 4rem;
+      border-bottom: 1px solid rgba(176,141,87,0.2);
+      margin-bottom: 4rem;
+    }
+    .guide-hero__eyebrow {
+      font-size: 0.65rem; font-weight: 700; letter-spacing: 0.2em;
+      text-transform: uppercase; color: var(--color-dorado-dark);
+      display: block; margin-bottom: 1rem;
+    }
+    .guide-hero__title {
+      font-family: var(--font-titulo); font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 700; color: var(--color-verde-bosque-dark); line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+    .guide-hero__subtitle {
+      font-size: 1rem; color: var(--color-texto-muted);
+      max-width: 560px; margin: 0 auto 2rem; line-height: 1.7;
+    }
+    .guide-hero__meta {
+      display: flex; align-items: center; justify-content: center;
+      gap: 2rem; font-size: 0.75rem; color: var(--color-texto-muted);
+    }
+    .guide-hero__meta span { display: flex; align-items: center; gap: 0.4rem; }
+    .guide-section { margin-bottom: 5rem; }
+    .guide-section__header { margin-bottom: 2rem; }
+    .guide-section__num {
+      font-size: 0.6rem; font-weight: 700; letter-spacing: 0.2em;
+      color: var(--color-dorado-dark); display: block; margin-bottom: 0.4rem;
+    }
+    .guide-section__title {
+      font-family: var(--font-titulo); font-size: 1.7rem; font-weight: 700;
+      color: var(--color-verde-bosque-dark); margin-bottom: 0.4rem;
+    }
+    .guide-section__desc { font-size: 0.85rem; color: var(--color-texto-muted); }
+    .guide-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
+    .guide-col { flex: 1; min-width: 240px; }
+    .guide-chip {
+      display: inline-block; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; background: var(--color-crema-dark);
+      color: var(--color-texto-muted); padding: 0.2rem 0.6rem;
+      border-radius: 4px; margin-bottom: 0.6rem;
+    }
+    .guide-separator {
+      height: 1px; background: linear-gradient(90deg, transparent, rgba(176,141,87,0.25), transparent);
+      margin: 3rem 0;
+    }
+    /* Swatch colores */
+    .color-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px,1fr)); gap: 1rem; }
+    .color-swatch { border-radius: var(--radius-sm); overflow: hidden; box-shadow: var(--shadow-sm); }
+    .color-swatch__block { height: 80px; }
+    .color-swatch__info { background: var(--color-blanco); padding: 0.6rem 0.8rem; }
+    .color-swatch__name { font-size: 0.72rem; font-weight: 600; color: var(--color-texto); display: block; }
+    .color-swatch__hex  { font-family: 'Courier New', monospace; font-size: 0.65rem; color: var(--color-texto-muted); }
+    /* Tipografía specimen */
+    .type-specimen { border-left: 3px solid var(--color-dorado-border); padding-left: 1.2rem; margin-bottom: 1.5rem; }
+    .type-specimen__meta { font-size: 0.65rem; font-weight: 600; letter-spacing: 0.1em; color: var(--color-texto-muted); margin-bottom: 0.4rem; }
+    /* Icon grid */
+    .icon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); gap: 0.75rem; }
+    .icon-item {
+      display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+      padding: 0.9rem 0.5rem; border-radius: var(--radius-sm);
+      background: var(--color-blanco); border: 1px solid rgba(160,144,112,0.15);
+      font-size: 0.6rem; color: var(--color-texto-muted); text-align: center;
+      transition: var(--transition-fast);
+    }
+    .icon-item:hover { border-color: var(--color-dorado-border); background: var(--color-crema-light); }
+    .icon-item svg { stroke: var(--color-verde-bosque); }
+    /* Shadow samples */
+    .shadow-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 1.2rem; }
+    .shadow-box {
+      height: 70px; background: var(--color-blanco);
+      border-radius: var(--radius-md); display: flex; align-items: center;
+      justify-content: center; font-size: 0.7rem; color: var(--color-texto-muted);
+    }
+    /* Radius samples */
+    .radius-row { display: flex; flex-wrap: wrap; gap: 1rem; }
+    .radius-box {
+      width: 90px; height: 60px; background: var(--color-verde-bosque);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.65rem; font-weight: 600; color: rgba(255,255,255,0.8);
+    }
+    /* Demo layout */
+    .demo-sidebar-preview {
+      height: 400px; background: var(--color-verde-bosque-dark);
+      border-radius: var(--radius-md); overflow: hidden; display: flex; flex-direction: column;
+    }
+    .demo-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 1.2rem; }
+  </style>
+</head>
+<body>
+<!-- ── GUIDE NAV ── -->
+<nav class="guide-nav">
+  <div class="guide-nav__brand">
+    <img src="assets/images/logo.png" alt="Hacienda Potosí" class="guide-nav__logo">
+    <span>Design System</span>
+    <span class="guide-nav__tag">v1.0</span>
+  </div>
+  <div class="guide-nav__links">
+    <a href="#colores"      class="guide-nav__link">Colores</a>
+    <a href="#tipografia"   class="guide-nav__link">Tipografía</a>
+    <a href="#botones"      class="guide-nav__link">Botones</a>
+    <a href="#inputs"       class="guide-nav__link">Inputs</a>
+    <a href="#badges"       class="guide-nav__link">Badges</a>
+    <a href="#cards"        class="guide-nav__link">Cards</a>
+    <a href="#tabla"        class="guide-nav__link">Tablas</a>
+    <a href="#calendario"   class="guide-nav__link">Calendario</a>
+    <a href="#modal"        class="guide-nav__link">Modal</a>
+    <a href="#navegacion"   class="guide-nav__link">Nav</a>
+    <a href="#iconos"       class="guide-nav__link">Iconos</a>
+  </div>
+</nav>
+
+<div class="guide-wrap">
+
+<!-- ── HERO ── -->
+<div class="guide-hero">
+  <span class="guide-hero__eyebrow">— HACIENDA POTOSÍ — PLATAFORMA ADMINISTRATIVA —</span>
+  <h1 class="guide-hero__title">Design System</h1>
+  <p class="guide-hero__subtitle">
+    Identidad visual, tokens de diseño y biblioteca de componentes base
+    para la plataforma de gestión de Hacienda Potosí y Apartamentos Vacacionales.
+  </p>
+  <div class="guide-hero__meta">
+    <span><i data-lucide="palette" style="width:14px;height:14px;stroke:var(--color-dorado-dark)"></i> Paleta verde-dorado</span>
+    <span><i data-lucide="type" style="width:14px;height:14px;stroke:var(--color-dorado-dark)"></i> Playfair + Inter</span>
+    <span><i data-lucide="box" style="width:14px;height:14px;stroke:var(--color-dorado-dark)"></i> 15+ Componentes</span>
+    <span><i data-lucide="globe" style="width:14px;height:14px;stroke:var(--color-dorado-dark)"></i> Español</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════
+  01 · DESIGN TOKENS
+════════════════════════════════════ -->
+<section class="guide-section" id="tokens">
+  <div class="guide-section__header">
+    <span class="guide-section__num">01 — TOKENS</span>
+    <h2 class="guide-section__title">Design Tokens</h2>
+    <p class="guide-section__desc">Variables CSS reutilizables que definen toda la identidad visual del sistema.</p>
+  </div>
+
+  <!-- Bordes -->
+  <span class="guide-chip">Radio de bordes</span>
+  <div class="radius-row" style="margin-bottom:2rem">
+    <div class="radius-box" style="border-radius:var(--radius-xs)">6px</div>
+    <div class="radius-box" style="border-radius:var(--radius-sm)">10px</div>
+    <div class="radius-box" style="border-radius:var(--radius-md)">17px · Principal</div>
+    <div class="radius-box" style="border-radius:var(--radius-lg)">20px</div>
+    <div class="radius-box" style="border-radius:var(--radius-xl)">24px</div>
+    <div class="radius-box" style="border-radius:var(--radius-full)">9999px</div>
+  </div>
+
+  <!-- Sombras -->
+  <span class="guide-chip">Sombras</span>
+  <div class="shadow-row" style="margin-bottom:2rem">
+    <div class="shadow-box" style="box-shadow:var(--shadow-xs)">xs</div>
+    <div class="shadow-box" style="box-shadow:var(--shadow-sm)">sm</div>
+    <div class="shadow-box" style="box-shadow:var(--shadow-md)">md</div>
+    <div class="shadow-box" style="box-shadow:var(--shadow-lg)">lg</div>
+    <div class="shadow-box" style="box-shadow:var(--shadow-xl)">xl</div>
+    <div class="shadow-box" style="box-shadow:var(--shadow-dorado)">dorado</div>
+    <div class="shadow-box" style="box-shadow:var(--shadow-verde)">verde</div>
+  </div>
+</section>
+<div class="guide-separator"></div>
+
+<!-- ═══════════════════════════════════
+  02 · COLORES
+════════════════════════════════════ -->
+<section class="guide-section" id="colores">
+  <div class="guide-section__header">
+    <span class="guide-section__num">02 — COLORES</span>
+    <h2 class="guide-section__title">Sistema de Colores</h2>
+    <p class="guide-section__desc">Paleta principal inspirada en la naturaleza cafetera del Quindío.</p>
+  </div>
+
+  <span class="guide-chip">Colores primarios</span>
+  <div class="color-grid" style="margin-bottom:1.5rem">
+    <div class="color-swatch">
+      <div class="color-swatch__block" style="background:#2F4F3E"></div>
+      <div class="color-swatch__info"><span class="color-swatch__name">Verde Bosque</span><span class="color-swatch__hex">#2F4F3E</span></div>
+    </div>
+    <div class="color-swatch">
+      <div class="color-swatch__block" style="background:#1C3322"></div>
+      <div class="color-swatch__info"><span class="color-swatch__name">Verde Oscuro</span><span class="color-swatch__hex">#1C3322</span></div>
+    </div>
+    <div class="color-swatch">
+      <div class="color-swatch__block" style="background:#556B2F"></div>
+      <div class="color-swatch__info"><span class="color-swatch__name">Verde Oliva</span><span class="color-swatch__hex">#556B2F</span></div>
+    </div>
+    <div class="color-swatch">
+      <div class="color-swatch__block" style="background:#B08D57"></div>
+      <div class="color-swatch__info"><span class="color-swatch__name">Dorado Café</span><span class="color-swatch__hex">#B08D57</span></div>
+    </div>
+    <div class="color-swatch">
+      <div class="color-swatch__block" style="background:#C8A97A"></div>
+      <div class="color-swatch__info"><span class="color-swatch__name">Dorado Claro</span><span class="color-swatch__hex">#C8A97A</span></div>
+    </div>
+    <div class="color-swatch">
+      <div class="color-swatch__block" style="background:#8C6D3F"></div>
+      <div class="color-swatch__info"><span class="color-swatch__name">Dorado Oscuro</span><span class="color-swatch__hex">#8C6D3F</span></div>
+    </div>
+    <div class="color-swatch">
+      <div class="color-swatch__block" style="background:#F7F4EE;border:1px solid rgba(0,0,0,0.06)"></div>
+      <div class="color-swatch__info"><span class="color-swatch__name">Crema</span><span class="color-swatch__hex">#F7F4EE</span></div>
+    </div>
+    <div class="color-swatch">
+      <div class="color-swatch__block" style="background:#FFFFFF;border:1px solid rgba(0,0,0,0.06)"></div>
+      <div class="color-swatch__info"><span class="color-swatch__name">Blanco</span><span class="color-swatch__hex">#FFFFFF</span></div>
+    </div>
+    <div class="color-swatch">
+      <div class="color-swatch__block" style="background:#1F1F1F"></div>
+      <div class="color-swatch__info"><span class="color-swatch__name">Texto Oscuro</span><span class="color-swatch__hex">#1F1F1F</span></div>
+    </div>
+  </div>
+
+  <span class="guide-chip">Colores semánticos</span>
+  <div class="color-grid">
+    <div class="color-swatch">
+      <div class="color-swatch__block" style="background:#2D6A4F"></div>
+      <div class="color-swatch__info"><span class="color-swatch__name">Éxito</span><span class="color-swatch__hex">#2D6A4F</span></div>
+    </div>
+    <div class="color-swatch">
+      <div class="color-swatch__block" style="background:#B07D20"></div>
+      <div class="color-swatch__info"><span class="color-swatch__name">Advertencia</span><span class="color-swatch__hex">#B07D20</span></div>
+    </div>
+    <div class="color-swatch">
+      <div class="color-swatch__block" style="background:#C0392B"></div>
+      <div class="color-swatch__info"><span class="color-swatch__name">Error</span><span class="color-swatch__hex">#C0392B</span></div>
+    </div>
+    <div class="color-swatch">
+      <div class="color-swatch__block" style="background:#2F4F3E"></div>
+      <div class="color-swatch__info"><span class="color-swatch__name">Info</span><span class="color-swatch__hex">#2F4F3E</span></div>
+    </div>
+  </div>
+</section>
+<div class="guide-separator"></div>
+
+<!-- ═══════════════════════════════════
+  03 · TIPOGRAFÍA
+════════════════════════════════════ -->
+<section class="guide-section" id="tipografia">
+  <div class="guide-section__header">
+    <span class="guide-section__num">03 — TIPOGRAFÍA</span>
+    <h2 class="guide-section__title">Sistema Tipográfico</h2>
+    <p class="guide-section__desc">Tres familias con roles definidos: elegancia en títulos, calidez en subtítulos, claridad en contenido.</p>
+  </div>
+
+  <div class="type-specimen">
+    <p class="type-specimen__meta">PLAYFAIR DISPLAY · Títulos principales · Bold / SemiBold</p>
+    <h1 class="ds-h1">Hacienda Potosí</h1>
+    <h2 class="ds-h2">Naturaleza & Elegancia</h2>
+    <h3 class="ds-h3">Turismo Rural Premium</h3>
+  </div>
+
+  <div class="type-specimen">
+    <p class="type-specimen__meta">CORMORANT GARAMOND · Subtítulos · Italic / SemiBold</p>
+    <h4 class="ds-h4">Un legado de tierra, café y hospitalidad</h4>
+    <h5 class="ds-h5">Experiencias que enriquecen el alma</h5>
+  </div>
+
+  <div class="type-specimen">
+    <p class="type-specimen__meta">INTER · Cuerpo, UI, etiquetas · Regular / Medium / SemiBold</p>
+    <p class="ds-label" style="margin-bottom:0.5rem">— ETIQUETA DE SECCIÓN —</p>
+    <p class="ds-body-lg">Texto cuerpo grande: Hacienda Potosí es un refugio en el corazón del paisaje cafetero colombiano.</p>
+    <p class="ds-body">Texto cuerpo normal: Cada detalle está pensado para ofrecerte experiencias auténticas y memorables en familia.</p>
+    <p class="ds-body-sm">Texto pequeño: Reserva protegida · Sin cobros hasta confirmar · Atención personalizada 24h.</p>
+    <p class="ds-caption">Caption / meta: Villa Rodas, Quimbaya, Quindío · Est. Colombia</p>
+  </div>
+
+  <span class="guide-chip">Escala completa</span>
+  <div style="display:flex;flex-direction:column;gap:0.6rem;margin-top:0.8rem">
+    <div style="display:flex;align-items:baseline;gap:1.5rem">
+      <span style="font-size:0.65rem;font-weight:600;color:var(--color-texto-muted);min-width:60px">48px / 3xl</span>
+      <span style="font-family:var(--font-titulo);font-size:var(--text-5xl);line-height:1;color:var(--color-verde-bosque-dark)">Aa</span>
+    </div>
+    <div style="display:flex;align-items:baseline;gap:1.5rem">
+      <span style="font-size:0.65rem;font-weight:600;color:var(--color-texto-muted);min-width:60px">36px / 4xl</span>
+      <span style="font-family:var(--font-titulo);font-size:var(--text-4xl);line-height:1;color:var(--color-verde-bosque-dark)">Hacienda Potosí</span>
+    </div>
+    <div style="display:flex;align-items:baseline;gap:1.5rem">
+      <span style="font-size:0.65rem;font-weight:600;color:var(--color-texto-muted);min-width:60px">30px / 3xl</span>
+      <span style="font-family:var(--font-titulo);font-size:var(--text-3xl);color:var(--color-verde-bosque-dark)">Reserva tu estadía</span>
+    </div>
+    <div style="display:flex;align-items:baseline;gap:1.5rem">
+      <span style="font-size:0.65rem;font-weight:600;color:var(--color-texto-muted);min-width:60px">24px / 2xl</span>
+      <span style="font-size:var(--text-2xl);color:var(--color-texto)">Gestión de reservas</span>
+    </div>
+    <div style="display:flex;align-items:baseline;gap:1.5rem">
+      <span style="font-size:0.65rem;font-weight:600;color:var(--color-texto-muted);min-width:60px">20px / xl</span>
+      <span style="font-size:var(--text-xl);color:var(--color-texto)">Panel de control administrativo</span>
+    </div>
+    <div style="display:flex;align-items:baseline;gap:1.5rem">
+      <span style="font-size:0.65rem;font-weight:600;color:var(--color-texto-muted);min-width:60px">16px / md</span>
+      <span style="font-size:var(--text-md);color:var(--color-texto)">Información de alojamiento y disponibilidad</span>
+    </div>
+    <div style="display:flex;align-items:baseline;gap:1.5rem">
+      <span style="font-size:0.65rem;font-weight:600;color:var(--color-texto-muted);min-width:60px">14px / base</span>
+      <span style="font-size:var(--text-base);color:var(--color-texto-suave)">Descripción del apartamento o hacienda disponible para reserva</span>
+    </div>
+    <div style="display:flex;align-items:baseline;gap:1.5rem">
+      <span style="font-size:0.65rem;font-weight:600;color:var(--color-texto-muted);min-width:60px">12px / sm</span>
+      <span style="font-size:var(--text-sm);color:var(--color-texto-muted)">Reserva protegida · Sin cobros hasta confirmar</span>
+    </div>
+    <div style="display:flex;align-items:baseline;gap:1.5rem">
+      <span style="font-size:0.65rem;font-weight:600;color:var(--color-texto-muted);min-width:60px">10px / xs</span>
+      <span style="font-size:var(--text-xs);font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--color-dorado-dark)">ETIQUETA DE CAMPO</span>
+    </div>
+  </div>
+</section>
+<div class="guide-separator"></div>
+
+<!-- ═══════════════════════════════════
+  04 · BOTONES
+════════════════════════════════════ -->
+<section class="guide-section" id="botones">
+  <div class="guide-section__header">
+    <span class="guide-section__num">04 — BOTONES</span>
+    <h2 class="guide-section__title">Botones</h2>
+    <p class="guide-section__desc">Cinco variantes con jerarquía clara. Radio 17px en todas las variantes. Inter SemiBold.</p>
+  </div>
+
+  <span class="guide-chip">Variantes principales</span>
+  <div class="guide-row" style="margin-top:0.8rem">
+    <button class="ds-btn ds-btn--primary">
+      <i data-lucide="calendar" style="width:16px;height:16px"></i> Primario
+    </button>
+    <button class="ds-btn ds-btn--secondary">
+      <i data-lucide="star" style="width:16px;height:16px"></i> Secundario
+    </button>
+    <button class="ds-btn ds-btn--outline">
+      <i data-lucide="eye" style="width:16px;height:16px"></i> Outline Verde
+    </button>
+    <button class="ds-btn ds-btn--outline-gold">
+      <i data-lucide="bookmark" style="width:16px;height:16px"></i> Outline Dorado
+    </button>
+    <button class="ds-btn ds-btn--ghost">
+      <i data-lucide="more-horizontal" style="width:16px;height:16px"></i> Ghost
+    </button>
+    <button class="ds-btn ds-btn--danger">
+      <i data-lucide="trash-2" style="width:16px;height:16px"></i> Peligro
+    </button>
+  </div>
+
+  <span class="guide-chip">Tamaños</span>
+  <div class="guide-row" style="align-items:center;margin-top:0.8rem">
+    <button class="ds-btn ds-btn--primary ds-btn--sm">Pequeño</button>
+    <button class="ds-btn ds-btn--primary">Normal</button>
+    <button class="ds-btn ds-btn--primary ds-btn--lg">Grande</button>
+    <button class="ds-btn ds-btn--primary ds-btn--xl">Extra Grande</button>
+  </div>
+
+  <span class="guide-chip">Estados</span>
+  <div class="guide-row" style="margin-top:0.8rem">
+    <button class="ds-btn ds-btn--primary">Activo</button>
+    <button class="ds-btn ds-btn--primary" disabled>Deshabilitado</button>
+    <button class="ds-btn ds-btn--secondary ds-btn--icon">
+      <i data-lucide="plus" style="width:18px;height:18px;stroke:#fff"></i>
+    </button>
+    <button class="ds-btn ds-btn--outline ds-btn--icon">
+      <i data-lucide="filter" style="width:18px;height:18px"></i>
+    </button>
+  </div>
+
+  <span class="guide-chip">Ancho completo</span>
+  <div style="max-width:400px;margin-top:0.8rem">
+    <button class="ds-btn ds-btn--primary ds-btn--full ds-btn--lg">
+      <i data-lucide="calendar-check" style="width:18px;height:18px"></i>
+      Confirmar Reserva
+    </button>
+  </div>
+</section>
+<div class="guide-separator"></div>
+
+<!-- ═══════════════════════════════════
+  05 · INPUTS
+════════════════════════════════════ -->
+<section class="guide-section" id="inputs">
+  <div class="guide-section__header">
+    <span class="guide-section__num">05 — INPUTS</span>
+    <h2 class="guide-section__title">Campos de Formulario</h2>
+    <p class="guide-section__desc">Inputs con estados bien definidos. Radio 17px. Foco verde bosque con halo sutil.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.5rem;max-width:900px">
+
+    <div class="ds-field">
+      <label class="ds-field__label">Nombre completo <span class="ds-req">*</span></label>
+      <div class="ds-input-wrap">
+        <i data-lucide="user" style="width:16px;height:16px" class="ds-input-icon"></i>
+        <input type="text" class="ds-input" placeholder="Ej. María García">
+      </div>
+    </div>
+
+    <div class="ds-field">
+      <label class="ds-field__label">Fecha de llegada <span class="ds-req">*</span></label>
+      <div class="ds-input-wrap">
+        <i data-lucide="calendar" style="width:16px;height:16px" class="ds-input-icon"></i>
+        <input type="date" class="ds-input">
+      </div>
+    </div>
+
+    <div class="ds-field">
+      <label class="ds-field__label">Número de huéspedes</label>
+      <div class="ds-input-wrap">
+        <i data-lucide="users" style="width:16px;height:16px" class="ds-input-icon"></i>
+        <input type="number" class="ds-input" placeholder="2" min="1" max="14">
+      </div>
+    </div>
+
+    <div class="ds-field">
+      <label class="ds-field__label">Valor total</label>
+      <div class="ds-input-wrap ds-input--currency" style="position:relative">
+        <span style="position:absolute;left:0.9rem;top:50%;transform:translateY(-50%);font-size:0.82rem;color:var(--color-texto-muted);font-weight:600;pointer-events:none">$</span>
+        <input type="number" class="ds-input" style="padding-left:1.8rem" placeholder="450.000">
+      </div>
+    </div>
+
+    <div class="ds-field">
+      <label class="ds-field__label">Alojamiento</label>
+      <select class="ds-select">
+        <option value="">Seleccionar...</option>
+        <option>Hacienda Completa</option>
+        <option>Apartamento Suite 1</option>
+        <option>Apartamento Suite 2</option>
+      </select>
+    </div>
+
+    <div class="ds-field">
+      <label class="ds-field__label">Teléfono / WhatsApp</label>
+      <div class="ds-input-wrap">
+        <i data-lucide="phone" style="width:16px;height:16px" class="ds-input-icon"></i>
+        <input type="tel" class="ds-input" placeholder="+57 300 000 0000">
+      </div>
+    </div>
+
+    <div class="ds-field" style="grid-column:1/-1">
+      <label class="ds-field__label">Notas adicionales</label>
+      <textarea class="ds-textarea" rows="3" placeholder="Solicitudes especiales, restricciones alimentarias, celebraciones..."></textarea>
+      <span class="ds-field__hint">Máximo 500 caracteres.</span>
+    </div>
+
+    <div class="ds-field">
+      <label class="ds-field__label">Estado error</label>
+      <input type="email" class="ds-input is-error" value="correo-invalido">
+      <span class="ds-field__error">Ingresa un correo electrónico válido.</span>
+    </div>
+
+    <div class="ds-field">
+      <label class="ds-field__label">Estado éxito</label>
+      <input type="text" class="ds-input is-success" value="María García">
+    </div>
+
+  </div>
+</section>
+<div class="guide-separator"></div>
+
+<!-- ═══════════════════════════════════
+  06 · BADGES & TAGS
+════════════════════════════════════ -->
+<section class="guide-section" id="badges">
+  <div class="guide-section__header">
+    <span class="guide-section__num">06 — BADGES</span>
+    <h2 class="guide-section__title">Badges & Estados</h2>
+    <p class="guide-section__desc">Indicadores visuales de estado para reservas, propiedades y operaciones.</p>
+  </div>
+
+  <span class="guide-chip">Estados de reserva</span>
+  <div class="guide-row" style="margin-top:0.8rem">
+    <span class="ds-badge ds-badge--confirmado">Confirmado</span>
+    <span class="ds-badge ds-badge--pendiente">Pendiente</span>
+    <span class="ds-badge ds-badge--cancelado">Cancelado</span>
+    <span class="ds-badge ds-badge--mantenimiento">Mantenimiento</span>
+    <span class="ds-badge ds-badge--disponible">Disponible</span>
+  </div>
+
+  <span class="guide-chip" style="margin-top:1.5rem;display:inline-block">Sin indicador puntual</span>
+  <div class="guide-row" style="margin-top:0.8rem">
+    <span class="ds-badge ds-badge--confirmado ds-badge--no-dot">Confirmado</span>
+    <span class="ds-badge ds-badge--pendiente ds-badge--no-dot">Pendiente</span>
+    <span class="ds-badge ds-badge--cancelado ds-badge--no-dot">Cancelado</span>
+    <span class="ds-badge ds-badge--mantenimiento ds-badge--no-dot">Mantenimiento</span>
+    <span class="ds-badge ds-badge--disponible ds-badge--no-dot">Disponible</span>
+  </div>
+
+  <span class="guide-chip" style="margin-top:1.5rem;display:inline-block">Tags de categoría</span>
+  <div class="guide-row" style="margin-top:0.8rem">
+    <span class="ds-tag"><i data-lucide="tree-pine" style="width:12px;height:12px"></i> Naturaleza</span>
+    <span class="ds-tag"><i data-lucide="home" style="width:12px;height:12px"></i> Hacienda</span>
+    <span class="ds-tag"><i data-lucide="building-2" style="width:12px;height:12px"></i> Apartamento</span>
+    <span class="ds-tag"><i data-lucide="star" style="width:12px;height:12px"></i> Destacado</span>
+    <span class="ds-tag"><i data-lucide="wifi" style="width:12px;height:12px"></i> WiFi</span>
+    <span class="ds-tag"><i data-lucide="coffee" style="width:12px;height:12px"></i> Desayuno</span>
+    <span class="ds-tag"><i data-lucide="shield" style="width:12px;height:12px"></i> Privacidad total</span>
+  </div>
+
+  <span class="guide-chip" style="margin-top:1.5rem;display:inline-block">Alertas contextuales</span>
+  <div style="display:flex;flex-direction:column;gap:0.75rem;max-width:600px;margin-top:0.8rem">
+    <div class="ds-alert ds-alert--info">
+      <i data-lucide="info" style="width:18px;height:18px"></i>
+      <div class="ds-alert__content">
+        <p class="ds-alert__title">Información</p>
+        <p>Esta reserva incluye desayuno para todos los huéspedes confirmados.</p>
+      </div>
+    </div>
+    <div class="ds-alert ds-alert--success">
+      <i data-lucide="check-circle" style="width:18px;height:18px"></i>
+      <div class="ds-alert__content">
+        <p class="ds-alert__title">Reserva confirmada</p>
+        <p>La reserva #2024-089 fue confirmada exitosamente. Se envió confirmación al huésped.</p>
+      </div>
+    </div>
+    <div class="ds-alert ds-alert--warning">
+      <i data-lucide="alert-triangle" style="width:18px;height:18px"></i>
+      <div class="ds-alert__content">
+        <p class="ds-alert__title">Anticipo pendiente</p>
+        <p>El huésped aún no ha realizado el pago del anticipo requerido.</p>
+      </div>
+    </div>
+    <div class="ds-alert ds-alert--error">
+      <i data-lucide="x-circle" style="width:18px;height:18px"></i>
+      <div class="ds-alert__content">
+        <p class="ds-alert__title">Conflicto de fechas</p>
+        <p>Las fechas seleccionadas se superponen con una reserva existente.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="guide-separator"></div>
+
+<!-- ═══════════════════════════════════
+  07 · CARDS
+════════════════════════════════════ -->
+<section class="guide-section" id="cards">
+  <div class="guide-section__header">
+    <span class="guide-section__num">07 — CARDS</span>
+    <h2 class="guide-section__title">Cards</h2>
+    <p class="guide-section__desc">Cuatro tipos de tarjeta para distintos contextos: KPI, imagen, información y estadística.</p>
+  </div>
+
+  <!-- KPI Cards -->
+  <span class="guide-chip">Cards KPI</span>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1rem;margin-top:0.8rem;margin-bottom:2rem">
+    <div class="ds-card-kpi">
+      <div class="ds-card-kpi__icon">
+        <i data-lucide="calendar-check" style="width:22px;height:22px"></i>
+      </div>
+      <div class="ds-card-kpi__content">
+        <p class="ds-card-kpi__label">Reservas activas</p>
+        <p class="ds-card-kpi__value">24</p>
+        <div class="ds-card-kpi__trend ds-card-kpi__trend--up">
+          <i data-lucide="trending-up" style="width:13px;height:13px"></i> +12% este mes
+        </div>
+      </div>
+    </div>
+    <div class="ds-card-kpi">
+      <div class="ds-card-kpi__icon ds-card-kpi__icon--gold">
+        <i data-lucide="dollar-sign" style="width:22px;height:22px"></i>
+      </div>
+      <div class="ds-card-kpi__content">
+        <p class="ds-card-kpi__label">Ingresos del mes</p>
+        <p class="ds-card-kpi__value">$8.4M</p>
+        <div class="ds-card-kpi__trend ds-card-kpi__trend--up">
+          <i data-lucide="trending-up" style="width:13px;height:13px"></i> +8% vs anterior
+        </div>
+      </div>
+    </div>
+    <div class="ds-card-kpi">
+      <div class="ds-card-kpi__icon">
+        <i data-lucide="home" style="width:22px;height:22px"></i>
+      </div>
+      <div class="ds-card-kpi__content">
+        <p class="ds-card-kpi__label">Ocupación hacienda</p>
+        <p class="ds-card-kpi__value">87%</p>
+        <div class="ds-card-kpi__trend ds-card-kpi__trend--down">
+          <i data-lucide="trending-down" style="width:13px;height:13px"></i> -3% vs anterior
+        </div>
+      </div>
+    </div>
+    <div class="ds-card-kpi">
+      <div class="ds-card-kpi__icon ds-card-kpi__icon--gold">
+        <i data-lucide="users" style="width:22px;height:22px"></i>
+      </div>
+      <div class="ds-card-kpi__content">
+        <p class="ds-card-kpi__label">Huéspedes totales</p>
+        <p class="ds-card-kpi__value">312</p>
+        <div class="ds-card-kpi__trend ds-card-kpi__trend--up">
+          <i data-lucide="trending-up" style="width:13px;height:13px"></i> +18% anual
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card Imagen -->
+  <span class="guide-chip">Card Imagen</span>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem;margin-top:0.8rem;margin-bottom:2rem">
+    <div class="ds-card-image ds-card--hover">
+      <div class="ds-card-image__thumb">
+        <img src="assets/images/hacienda-hero.jpg" alt="Hacienda Potosí">
+        <div class="ds-card-image__badge">
+          <span class="ds-badge ds-badge--disponible ds-badge--no-dot">Disponible</span>
+        </div>
+      </div>
+      <div class="ds-card-image__body">
+        <span class="ds-label" style="margin-bottom:0.4rem">VILLA RODAS · QUIMBAYA</span>
+        <h3 style="font-family:var(--font-titulo);font-size:1.2rem;font-weight:600;color:var(--color-verde-bosque-dark);margin-bottom:0.5rem">Hacienda Completa</h3>
+        <p class="ds-body-sm">Finca privada para grupos. 5 habitaciones, capacidad 14 personas, desayuno incluido.</p>
+      </div>
+      <div class="ds-card-image__footer">
+        <div>
+          <span style="font-family:var(--font-titulo);font-size:1.3rem;font-weight:700;color:var(--color-verde-bosque-dark)">$850K</span>
+          <span class="ds-body-sm"> / noche</span>
+        </div>
+        <button class="ds-btn ds-btn--outline ds-btn--sm">
+          Ver detalles <i data-lucide="arrow-right" style="width:14px;height:14px"></i>
+        </button>
+      </div>
+    </div>
+    <div class="ds-card-image ds-card--hover">
+      <div class="ds-card-image__thumb">
+        <img src="assets/images/apartamento-hero.jpg" alt="Apartamento">
+        <div class="ds-card-image__badge">
+          <span class="ds-badge ds-badge--pendiente ds-badge--no-dot">Pendiente</span>
+        </div>
+      </div>
+      <div class="ds-card-image__body">
+        <span class="ds-label" style="margin-bottom:0.4rem">APARTAMENTOS · SUITE</span>
+        <h3 style="font-family:var(--font-titulo);font-size:1.2rem;font-weight:600;color:var(--color-verde-bosque-dark);margin-bottom:0.5rem">Suite Panorámica</h3>
+        <p class="ds-body-sm">Vistas privilegiadas al paisaje cafetero. Ideal para parejas o estancias románticas.</p>
+      </div>
+      <div class="ds-card-image__footer">
+        <div>
+          <span style="font-family:var(--font-titulo);font-size:1.3rem;font-weight:700;color:var(--color-verde-bosque-dark)">$320K</span>
+          <span class="ds-body-sm"> / noche</span>
+        </div>
+        <button class="ds-btn ds-btn--outline ds-btn--sm">
+          Ver detalles <i data-lucide="arrow-right" style="width:14px;height:14px"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card Información -->
+  <span class="guide-chip">Card Información</span>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem;margin-top:0.8rem;margin-bottom:2rem">
+    <div class="ds-card-info">
+      <i data-lucide="shield-check" style="width:20px;height:20px" class="ds-card-info__icon"></i>
+      <div class="ds-card-info__content">
+        <p class="ds-card-info__title">Reserva Protegida</p>
+        <p class="ds-card-info__text">Sin cobros hasta confirmar disponibilidad. El anticipo se gestiona directamente con el equipo.</p>
+      </div>
+    </div>
+    <div class="ds-card-info">
+      <i data-lucide="map-pin" style="width:20px;height:20px" class="ds-card-info__icon"></i>
+      <div class="ds-card-info__content">
+        <p class="ds-card-info__title">Ubicación</p>
+        <p class="ds-card-info__text">Villa Rodas, Quimbaya, Quindío. A 15 minutos del centro de Montenegro y el Parque del Café.</p>
+      </div>
+    </div>
+    <div class="ds-card-info">
+      <i data-lucide="clock" style="width:20px;height:20px" class="ds-card-info__icon"></i>
+      <div class="ds-card-info__content">
+        <p class="ds-card-info__title">Check-in / Check-out</p>
+        <p class="ds-card-info__text">Llegada: 3:00 PM · Salida: 12:00 PM. Check-in anticipado disponible previa solicitud.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cards Estadística -->
+  <span class="guide-chip">Cards Estadística</span>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:1rem;margin-top:0.8rem">
+    <div class="ds-card-stat">
+      <div class="ds-card-stat__value">14</div>
+      <div class="ds-card-stat__label">Huéspedes máx.</div>
+    </div>
+    <div class="ds-card-stat">
+      <div class="ds-card-stat__value ds-card-stat__value--gold">5★</div>
+      <div class="ds-card-stat__label">Calificación</div>
+    </div>
+    <div class="ds-card-stat">
+      <div class="ds-card-stat__value">98%</div>
+      <div class="ds-card-stat__label">Satisfacción</div>
+      <div class="ds-card-stat__sublabel">Temporada 2024</div>
+    </div>
+    <div class="ds-card-stat">
+      <div class="ds-card-stat__value ds-card-stat__value--gold">∞</div>
+      <div class="ds-card-stat__label">Naturaleza</div>
+    </div>
+  </div>
+</section>
+<div class="guide-separator"></div>
+
+<!-- ═══════════════════════════════════
+  08 · TABLA
+════════════════════════════════════ -->
+<section class="guide-section" id="tabla">
+  <div class="guide-section__header">
+    <span class="guide-section__num">08 — TABLAS</span>
+    <h2 class="guide-section__title">Tablas</h2>
+    <p class="guide-section__desc">Cabecera verde bosque, filas alternadas sutiles, acciones inline. Radio 17px en el contenedor.</p>
+  </div>
+
+  <div class="ds-table-wrap">
+    <table class="ds-table">
+      <thead>
+        <tr>
+          <th>Reserva</th>
+          <th>Huésped</th>
+          <th>Alojamiento</th>
+          <th>Llegada</th>
+          <th>Salida</th>
+          <th class="ds-col-center">Huéspedes</th>
+          <th class="ds-col-right">Total</th>
+          <th class="ds-col-center">Estado</th>
+          <th class="ds-col-center">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code class="ds-mono">#2024-089</code></td>
+          <td>
+            <div style="display:flex;align-items:center;gap:0.6rem">
+              <div class="ds-avatar ds-avatar--sm">MG</div>
+              <span>María García</span>
+            </div>
+          </td>
+          <td>Hacienda Completa</td>
+          <td>15 jul 2025</td>
+          <td>18 jul 2025</td>
+          <td class="ds-col-center">8</td>
+          <td class="ds-col-right" style="font-weight:600;color:var(--color-verde-bosque-dark)">$2.550.000</td>
+          <td class="ds-col-center"><span class="ds-badge ds-badge--confirmado">Confirmado</span></td>
+          <td>
+            <div class="ds-table-actions" style="justify-content:center">
+              <div class="ds-tooltip-wrap">
+                <button class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm">
+                  <i data-lucide="eye" style="width:15px;height:15px;stroke:var(--color-texto-muted)"></i>
+                </button>
+                <span class="ds-tooltip">Ver detalle</span>
+              </div>
+              <div class="ds-tooltip-wrap">
+                <button class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm">
+                  <i data-lucide="edit-3" style="width:15px;height:15px;stroke:var(--color-texto-muted)"></i>
+                </button>
+                <span class="ds-tooltip">Editar</span>
+              </div>
+              <div class="ds-tooltip-wrap">
+                <button class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm">
+                  <i data-lucide="trash-2" style="width:15px;height:15px;stroke:var(--color-error)"></i>
+                </button>
+                <span class="ds-tooltip">Eliminar</span>
+              </div>
+            </div>
+          </td>
+        </tr>
+        <tr class="is-selected">
+          <td><code class="ds-mono">#2024-090</code></td>
+          <td>
+            <div style="display:flex;align-items:center;gap:0.6rem">
+              <div class="ds-avatar ds-avatar--sm" style="background:rgba(176,141,87,0.15);color:var(--color-dorado-dark)">CR</div>
+              <span>Carlos Rodríguez</span>
+            </div>
+          </td>
+          <td>Suite Panorámica</td>
+          <td>20 jul 2025</td>
+          <td>22 jul 2025</td>
+          <td class="ds-col-center">2</td>
+          <td class="ds-col-right" style="font-weight:600;color:var(--color-verde-bosque-dark)">$640.000</td>
+          <td class="ds-col-center"><span class="ds-badge ds-badge--pendiente">Pendiente</span></td>
+          <td>
+            <div class="ds-table-actions" style="justify-content:center">
+              <button class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm">
+                <i data-lucide="eye" style="width:15px;height:15px;stroke:var(--color-texto-muted)"></i>
+              </button>
+              <button class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm">
+                <i data-lucide="edit-3" style="width:15px;height:15px;stroke:var(--color-texto-muted)"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td><code class="ds-mono">#2024-091</code></td>
+          <td>
+            <div style="display:flex;align-items:center;gap:0.6rem">
+              <div class="ds-avatar ds-avatar--sm">AL</div>
+              <span>Ana López</span>
+            </div>
+          </td>
+          <td>Hacienda Completa</td>
+          <td>25 jul 2025</td>
+          <td>27 jul 2025</td>
+          <td class="ds-col-center">12</td>
+          <td class="ds-col-right" style="font-weight:600;color:var(--color-texto-muted);text-decoration:line-through">$1.700.000</td>
+          <td class="ds-col-center"><span class="ds-badge ds-badge--cancelado">Cancelado</span></td>
+          <td>
+            <div class="ds-table-actions" style="justify-content:center">
+              <button class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm">
+                <i data-lucide="eye" style="width:15px;height:15px;stroke:var(--color-texto-muted)"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+        <tr>
+          <td><code class="ds-mono">#2024-092</code></td>
+          <td>
+            <div style="display:flex;align-items:center;gap:0.6rem">
+              <div class="ds-avatar ds-avatar--sm" style="background:rgba(85,107,47,0.12);color:var(--color-verde-oliva)">JP</div>
+              <span>Juan Pérez</span>
+            </div>
+          </td>
+          <td>Suite Jardín</td>
+          <td>30 jul 2025</td>
+          <td>02 ago 2025</td>
+          <td class="ds-col-center">3</td>
+          <td class="ds-col-right" style="font-weight:600;color:var(--color-verde-bosque-dark)">$960.000</td>
+          <td class="ds-col-center"><span class="ds-badge ds-badge--disponible">Disponible</span></td>
+          <td>
+            <div class="ds-table-actions" style="justify-content:center">
+              <button class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm">
+                <i data-lucide="eye" style="width:15px;height:15px;stroke:var(--color-texto-muted)"></i>
+              </button>
+              <button class="ds-btn ds-btn--ghost ds-btn--icon ds-btn--sm">
+                <i data-lucide="edit-3" style="width:15px;height:15px;stroke:var(--color-texto-muted)"></i>
+              </button>
+            </div>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+<div class="guide-separator"></div>
+
+<!-- ═══════════════════════════════════
+  09 · CALENDARIO
+════════════════════════════════════ -->
+<section class="guide-section" id="calendario">
+  <div class="guide-section__header">
+    <span class="guide-section__num">09 — CALENDARIO</span>
+    <h2 class="guide-section__title">Calendario de Disponibilidad</h2>
+    <p class="guide-section__desc">Selector de rango de fechas con estados visuales: disponible, ocupado, seleccionado, bloqueado.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:auto 1fr;gap:2rem;align-items:start;flex-wrap:wrap">
+    <div>
+      <div class="ds-calendar" style="width:320px" id="demo-calendar">
+        <div class="ds-calendar__nav">
+          <button class="ds-calendar__nav-btn" id="cal-prev">
+            <i data-lucide="chevron-left" style="width:18px;height:18px"></i>
+          </button>
+          <span class="ds-calendar__month" id="cal-month">Julio 2025</span>
+          <button class="ds-calendar__nav-btn" id="cal-next">
+            <i data-lucide="chevron-right" style="width:18px;height:18px"></i>
+          </button>
+        </div>
+        <div class="ds-calendar__weekdays">
+          <div class="ds-calendar__weekday">Do</div>
+          <div class="ds-calendar__weekday">Lu</div>
+          <div class="ds-calendar__weekday">Ma</div>
+          <div class="ds-calendar__weekday">Mi</div>
+          <div class="ds-calendar__weekday">Ju</div>
+          <div class="ds-calendar__weekday">Vi</div>
+          <div class="ds-calendar__weekday">Sá</div>
+        </div>
+        <div class="ds-calendar__days" id="cal-days"></div>
+      </div>
+
+      <!-- Leyenda -->
+      <div style="margin-top:1rem;display:flex;flex-wrap:wrap;gap:0.6rem 1.2rem">
+        <div style="display:flex;align-items:center;gap:0.4rem;font-size:0.68rem;color:var(--color-texto-muted)">
+          <span style="width:12px;height:12px;border-radius:3px;background:var(--color-exito-bg);border:1px solid var(--color-exito);display:inline-block"></span>Disponible
+        </div>
+        <div style="display:flex;align-items:center;gap:0.4rem;font-size:0.68rem;color:var(--color-texto-muted)">
+          <span style="width:12px;height:12px;border-radius:3px;background:var(--color-error-bg);border:1px solid var(--color-error);display:inline-block"></span>Ocupado
+        </div>
+        <div style="display:flex;align-items:center;gap:0.4rem;font-size:0.68rem;color:var(--color-texto-muted)">
+          <span style="width:12px;height:12px;border-radius:3px;background:var(--color-verde-bosque-dark);display:inline-block"></span>Seleccionado
+        </div>
+        <div style="display:flex;align-items:center;gap:0.4rem;font-size:0.68rem;color:var(--color-texto-muted)">
+          <span style="width:12px;height:12px;border-radius:3px;background:#f0f0f0;border:1px solid #ccc;display:inline-block"></span>Bloqueado
+        </div>
+      </div>
+    </div>
+
+    <!-- Fechas seleccionadas -->
+    <div style="display:flex;flex-direction:column;gap:0.8rem;padding-top:0.5rem">
+      <span class="ds-label">Rango seleccionado</span>
+      <div style="display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:0.8rem;background:var(--color-blanco);border:1.5px solid var(--color-dorado-border);border-radius:var(--radius-md);padding:1rem 1.2rem">
+        <div>
+          <span style="font-size:0.6rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-texto-muted);display:block;margin-bottom:0.3rem">Llegada</span>
+          <span id="cal-llegada" style="font-size:0.9rem;font-weight:600;color:var(--color-verde-bosque-dark)">— Seleccionar —</span>
+        </div>
+        <i data-lucide="arrow-right" style="width:16px;height:16px;stroke:var(--color-dorado-dark)"></i>
+        <div>
+          <span style="font-size:0.6rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:var(--color-texto-muted);display:block;margin-bottom:0.3rem">Salida</span>
+          <span id="cal-salida" style="font-size:0.9rem;font-weight:600;color:var(--color-verde-bosque-dark)">— Seleccionar —</span>
+        </div>
+      </div>
+      <div id="cal-noches" style="font-size:0.8rem;color:var(--color-texto-muted);font-style:italic"></div>
+    </div>
+  </div>
+</section>
+<div class="guide-separator"></div>
+
+<!-- ═══════════════════════════════════
+  10 · MODAL
+════════════════════════════════════ -->
+<section class="guide-section" id="modal">
+  <div class="guide-section__header">
+    <span class="guide-section__num">10 — MODALES</span>
+    <h2 class="guide-section__title">Modales</h2>
+    <p class="guide-section__desc">Overlay con blur, animación suave de entrada y radio 17px. Tres tamaños disponibles.</p>
+  </div>
+
+  <div class="guide-row">
+    <button class="ds-btn ds-btn--primary" onclick="document.getElementById('demo-modal').classList.add('is-open')">
+      <i data-lucide="maximize-2" style="width:16px;height:16px"></i> Abrir modal
+    </button>
+    <button class="ds-btn ds-btn--outline" onclick="document.getElementById('demo-modal-sm').classList.add('is-open')">
+      Modal pequeño
+    </button>
+  </div>
+</section>
+
+<!-- Modal demo -->
+<div class="ds-modal-backdrop" id="demo-modal">
+  <div class="ds-modal">
+    <div class="ds-modal__header">
+      <div>
+        <span class="ds-label" style="margin-bottom:0.4rem">— NUEVA RESERVA —</span>
+        <h3 class="ds-modal__title">Crear Reserva</h3>
+        <p class="ds-modal__subtitle">Completa los datos para registrar una nueva reserva en el sistema.</p>
+      </div>
+      <button class="ds-modal__close" onclick="document.getElementById('demo-modal').classList.remove('is-open')">
+        <i data-lucide="x" style="width:16px;height:16px"></i>
+      </button>
+    </div>
+    <div class="ds-modal__body">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem">
+        <div class="ds-field">
+          <label class="ds-field__label">Huésped <span class="ds-req">*</span></label>
+          <input type="text" class="ds-input" placeholder="Nombre completo">
+        </div>
+        <div class="ds-field">
+          <label class="ds-field__label">Teléfono</label>
+          <input type="tel" class="ds-input" placeholder="+57 300 000 0000">
+        </div>
+        <div class="ds-field">
+          <label class="ds-field__label">Alojamiento</label>
+          <select class="ds-select">
+            <option>Hacienda Completa</option>
+            <option>Suite Panorámica</option>
+          </select>
+        </div>
+        <div class="ds-field">
+          <label class="ds-field__label">Huéspedes</label>
+          <input type="number" class="ds-input" placeholder="4" min="1" max="14">
+        </div>
+        <div class="ds-field">
+          <label class="ds-field__label">Llegada</label>
+          <input type="date" class="ds-input">
+        </div>
+        <div class="ds-field">
+          <label class="ds-field__label">Salida</label>
+          <input type="date" class="ds-input">
+        </div>
+      </div>
+      <div class="ds-alert ds-alert--info">
+        <i data-lucide="info" style="width:16px;height:16px"></i>
+        <div class="ds-alert__content">El anticipo del 30% debe confirmarse dentro de las 24h siguientes.</div>
+      </div>
+    </div>
+    <div class="ds-modal__footer">
+      <button class="ds-btn ds-btn--ghost" onclick="document.getElementById('demo-modal').classList.remove('is-open')">Cancelar</button>
+      <button class="ds-btn ds-btn--primary">
+        <i data-lucide="check" style="width:16px;height:16px"></i> Crear Reserva
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Modal pequeño demo -->
+<div class="ds-modal-backdrop" id="demo-modal-sm">
+  <div class="ds-modal ds-modal--sm">
+    <div class="ds-modal__header">
+      <div>
+        <h3 class="ds-modal__title">Confirmar cancelación</h3>
+        <p class="ds-modal__subtitle">Esta acción no se puede deshacer.</p>
+      </div>
+      <button class="ds-modal__close" onclick="document.getElementById('demo-modal-sm').classList.remove('is-open')">
+        <i data-lucide="x" style="width:16px;height:16px"></i>
+      </button>
+    </div>
+    <div class="ds-modal__body">
+      <div class="ds-alert ds-alert--warning">
+        <i data-lucide="alert-triangle" style="width:16px;height:16px"></i>
+        <div class="ds-alert__content">¿Estás seguro de cancelar la reserva <strong>#2024-089</strong>? Se notificará al huésped automáticamente.</div>
+      </div>
+    </div>
+    <div class="ds-modal__footer">
+      <button class="ds-btn ds-btn--ghost" onclick="document.getElementById('demo-modal-sm').classList.remove('is-open')">No, volver</button>
+      <button class="ds-btn ds-btn--danger">Sí, cancelar reserva</button>
+    </div>
+  </div>
+</div>
+
+<div class="guide-separator"></div>
+
+<!-- ═══════════════════════════════════
+  11 · DROPDOWN & TABS
+════════════════════════════════════ -->
+<section class="guide-section" id="navegacion">
+  <div class="guide-section__header">
+    <span class="guide-section__num">11 — NAVEGACIÓN</span>
+    <h2 class="guide-section__title">Dropdown, Tabs & Tooltips</h2>
+  </div>
+
+  <span class="guide-chip">Dropdowns</span>
+  <div class="guide-row" style="margin-top:0.8rem;margin-bottom:2.5rem;align-items:flex-start">
+
+    <div class="ds-dropdown" id="dd1">
+      <button class="ds-btn ds-btn--outline" onclick="toggleDropdown('dd1-menu')">
+        Opciones <i data-lucide="chevron-down" style="width:14px;height:14px"></i>
+      </button>
+      <div class="ds-dropdown__menu" id="dd1-menu">
+        <span class="ds-dropdown__label">Gestionar</span>
+        <button class="ds-dropdown__item"><i data-lucide="eye" style="width:15px;height:15px"></i> Ver detalle</button>
+        <button class="ds-dropdown__item"><i data-lucide="edit-3" style="width:15px;height:15px"></i> Editar reserva</button>
+        <button class="ds-dropdown__item"><i data-lucide="send" style="width:15px;height:15px"></i> Reenviar confirmación</button>
+        <div class="ds-dropdown__divider"></div>
+        <button class="ds-dropdown__item ds-dropdown__item--danger"><i data-lucide="trash-2" style="width:15px;height:15px"></i> Eliminar</button>
+      </div>
+    </div>
+
+    <div class="ds-dropdown" id="dd2">
+      <button class="ds-btn ds-btn--secondary" onclick="toggleDropdown('dd2-menu')">
+        <i data-lucide="filter" style="width:15px;height:15px"></i> Filtrar por estado
+      </button>
+      <div class="ds-dropdown__menu" id="dd2-menu">
+        <button class="ds-dropdown__item">
+          <span class="ds-badge ds-badge--confirmado ds-badge--no-dot" style="pointer-events:none">Confirmado</span>
+        </button>
+        <button class="ds-dropdown__item">
+          <span class="ds-badge ds-badge--pendiente ds-badge--no-dot" style="pointer-events:none">Pendiente</span>
+        </button>
+        <button class="ds-dropdown__item">
+          <span class="ds-badge ds-badge--cancelado ds-badge--no-dot" style="pointer-events:none">Cancelado</span>
+        </button>
+        <button class="ds-dropdown__item">
+          <span class="ds-badge ds-badge--mantenimiento ds-badge--no-dot" style="pointer-events:none">Mantenimiento</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <span class="guide-chip">Tabs — línea base</span>
+  <div class="ds-tabs" style="margin-top:0.8rem;margin-bottom:2.5rem" id="tabs-demo-1">
+    <div class="ds-tabs__nav">
+      <button class="ds-tabs__tab is-active" data-tab="t1-1" data-group="tabs-demo-1">
+        <i data-lucide="calendar" style="width:15px;height:15px"></i> Reservas
+        <span class="ds-tabs__badge-count">24</span>
+      </button>
+      <button class="ds-tabs__tab" data-tab="t1-2" data-group="tabs-demo-1">
+        <i data-lucide="home" style="width:15px;height:15px"></i> Hacienda
+      </button>
+      <button class="ds-tabs__tab" data-tab="t1-3" data-group="tabs-demo-1">
+        <i data-lucide="building-2" style="width:15px;height:15px"></i> Apartamentos
+        <span class="ds-tabs__badge-count">3</span>
+      </button>
+      <button class="ds-tabs__tab" data-tab="t1-4" data-group="tabs-demo-1">
+        <i data-lucide="bar-chart-2" style="width:15px;height:15px"></i> Reportes
+      </button>
+    </div>
+    <div class="ds-tabs__panel is-active" id="t1-1">
+      <div class="ds-card" style="max-width:400px"><div class="ds-card__body"><p class="ds-body-sm">Panel de Reservas: listado de reservas activas, historial y gestión de pagos.</p></div></div>
+    </div>
+    <div class="ds-tabs__panel" id="t1-2">
+      <div class="ds-card" style="max-width:400px"><div class="ds-card__body"><p class="ds-body-sm">Panel de Hacienda: disponibilidad, mantenimiento y configuración de la finca.</p></div></div>
+    </div>
+    <div class="ds-tabs__panel" id="t1-3">
+      <div class="ds-card" style="max-width:400px"><div class="ds-card__body"><p class="ds-body-sm">Panel de Apartamentos: gestión de suites, precios y ocupación.</p></div></div>
+    </div>
+    <div class="ds-tabs__panel" id="t1-4">
+      <div class="ds-card" style="max-width:400px"><div class="ds-card__body"><p class="ds-body-sm">Panel de Reportes: ingresos, ocupación y estadísticas operativas.</p></div></div>
+    </div>
+  </div>
+
+  <span class="guide-chip">Tabs — variante pills</span>
+  <div class="ds-tabs ds-tabs--pills" style="margin-top:0.8rem;margin-bottom:2.5rem" id="tabs-demo-2">
+    <div class="ds-tabs__nav">
+      <button class="ds-tabs__tab is-active" data-tab="t2-1" data-group="tabs-demo-2">Todas</button>
+      <button class="ds-tabs__tab" data-tab="t2-2" data-group="tabs-demo-2">Confirmadas</button>
+      <button class="ds-tabs__tab" data-tab="t2-3" data-group="tabs-demo-2">Pendientes</button>
+      <button class="ds-tabs__tab" data-tab="t2-4" data-group="tabs-demo-2">Canceladas</button>
+    </div>
+    <div class="ds-tabs__panel is-active" id="t2-1"><p class="ds-body-sm" style="margin-top:0.5rem">Mostrando todas las reservas del período.</p></div>
+    <div class="ds-tabs__panel" id="t2-2"><p class="ds-body-sm" style="margin-top:0.5rem">Mostrando reservas confirmadas.</p></div>
+    <div class="ds-tabs__panel" id="t2-3"><p class="ds-body-sm" style="margin-top:0.5rem">Mostrando reservas pendientes de anticipo.</p></div>
+    <div class="ds-tabs__panel" id="t2-4"><p class="ds-body-sm" style="margin-top:0.5rem">Mostrando reservas canceladas.</p></div>
+  </div>
+
+  <span class="guide-chip">Tooltips</span>
+  <div class="guide-row" style="margin-top:1rem">
+    <div class="ds-tooltip-wrap">
+      <button class="ds-btn ds-btn--outline ds-btn--icon">
+        <i data-lucide="info" style="width:18px;height:18px"></i>
+      </button>
+      <span class="ds-tooltip">Información adicional</span>
+    </div>
+    <div class="ds-tooltip-wrap">
+      <button class="ds-btn ds-btn--outline ds-btn--icon">
+        <i data-lucide="edit-3" style="width:18px;height:18px"></i>
+      </button>
+      <span class="ds-tooltip">Editar registro</span>
+    </div>
+    <div class="ds-tooltip-wrap">
+      <button class="ds-btn ds-btn--outline ds-btn--icon">
+        <i data-lucide="trash-2" style="width:18px;height:18px"></i>
+      </button>
+      <span class="ds-tooltip ds-tooltip--bottom">Eliminar permanentemente</span>
+    </div>
+    <div class="ds-tooltip-wrap">
+      <span class="ds-badge ds-badge--confirmado" style="cursor:default">Confirmado</span>
+      <span class="ds-tooltip">Anticipo recibido · 15 jul 2025</span>
+    </div>
+  </div>
+</section>
+<div class="guide-separator"></div>
+
+<!-- ═══════════════════════════════════
+  12 · SIDEBAR + TOPBAR PREVIEW
+════════════════════════════════════ -->
+<section class="guide-section" id="layout">
+  <div class="guide-section__header">
+    <span class="guide-section__num">12 — LAYOUT ADMIN</span>
+    <h2 class="guide-section__title">Sidebar & Topbar</h2>
+    <p class="guide-section__desc">Vista previa del layout administrativo. Sidebar fijo 260px, colapsable a 68px.</p>
+  </div>
+
+  <!-- Topbar preview -->
+  <span class="guide-chip">Topbar</span>
+  <div style="background:var(--color-blanco);border:1px solid rgba(160,144,112,0.15);border-radius:var(--radius-md);overflow:hidden;margin-top:0.8rem;margin-bottom:2rem;box-shadow:var(--shadow-sm)">
+    <div class="ds-topbar" style="position:static">
+      <div class="ds-topbar__left">
+        <button class="ds-topbar__icon-btn">
+          <i data-lucide="menu" style="width:18px;height:18px;stroke:var(--color-texto-muted)"></i>
+        </button>
+        <div class="ds-topbar__search">
+          <i data-lucide="search" style="width:15px;height:15px"></i>
+          <input type="text" placeholder="Buscar reservas, huéspedes...">
+        </div>
+      </div>
+      <div class="ds-topbar__right">
+        <div class="ds-topbar__icon-btn" style="position:relative">
+          <i data-lucide="bell" style="width:18px;height:18px;stroke:var(--color-texto-muted)"></i>
+          <span class="ds-topbar__notif-dot"></span>
+        </div>
+        <div class="ds-topbar__icon-btn">
+          <i data-lucide="settings" style="width:18px;height:18px;stroke:var(--color-texto-muted)"></i>
+        </div>
+        <div class="ds-topbar__divider"></div>
+        <div style="display:flex;align-items:center;gap:0.6rem;cursor:pointer">
+          <div class="ds-avatar ds-avatar--sm">AS</div>
+          <div style="display:none">
+            <span style="font-size:0.78rem;font-weight:600;color:var(--color-texto);display:block">Administrador</span>
+            <span style="font-size:0.65rem;color:var(--color-texto-muted)">Hacienda Potosí</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sidebar preview -->
+  <span class="guide-chip">Sidebar</span>
+  <div style="margin-top:0.8rem;display:flex;gap:1.5rem;flex-wrap:wrap">
+    <!-- Sidebar expandido -->
+    <div style="border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-lg);flex-shrink:0">
+      <div style="width:260px;height:480px;background:var(--color-verde-bosque-dark);display:flex;flex-direction:column;overflow:hidden">
+        <div style="padding:1.1rem 1rem;border-bottom:1px solid rgba(255,255,255,0.08);display:flex;align-items:center;gap:0.75rem">
+          <img src="assets/images/logo.png" alt="Logo" style="height:32px;width:auto;object-fit:contain">
+          <span style="font-family:var(--font-titulo);font-size:0.95rem;font-weight:600;color:var(--color-blanco)">Hacienda Potosí</span>
+        </div>
+        <div style="flex:1;padding:1rem 0.75rem;overflow:hidden">
+          <span style="font-size:0.58rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.3);padding:0.8rem 0.75rem 0.4rem;display:block">PRINCIPAL</span>
+          <a class="ds-sidebar__item is-active" href="#">
+            <i data-lucide="layout-dashboard" style="width:18px;height:18px" class="ds-sidebar__item-icon"></i>
+            <span class="ds-sidebar__item-text">Dashboard</span>
+          </a>
+          <a class="ds-sidebar__item" href="#">
+            <i data-lucide="calendar" style="width:18px;height:18px" class="ds-sidebar__item-icon"></i>
+            <span class="ds-sidebar__item-text">Reservas</span>
+            <span class="ds-sidebar__item-badge">5</span>
+          </a>
+          <a class="ds-sidebar__item" href="#">
+            <i data-lucide="home" style="width:18px;height:18px" class="ds-sidebar__item-icon"></i>
+            <span class="ds-sidebar__item-text">Hacienda</span>
+          </a>
+          <a class="ds-sidebar__item" href="#">
+            <i data-lucide="building-2" style="width:18px;height:18px" class="ds-sidebar__item-icon"></i>
+            <span class="ds-sidebar__item-text">Apartamentos</span>
+          </a>
+          <span style="font-size:0.58rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;color:rgba(255,255,255,0.3);padding:0.8rem 0.75rem 0.4rem;display:block">GESTIÓN</span>
+          <a class="ds-sidebar__item" href="#">
+            <i data-lucide="users" style="width:18px;height:18px" class="ds-sidebar__item-icon"></i>
+            <span class="ds-sidebar__item-text">Huéspedes</span>
+          </a>
+          <a class="ds-sidebar__item" href="#">
+            <i data-lucide="bar-chart-2" style="width:18px;height:18px" class="ds-sidebar__item-icon"></i>
+            <span class="ds-sidebar__item-text">Reportes</span>
+          </a>
+          <a class="ds-sidebar__item" href="#">
+            <i data-lucide="settings" style="width:18px;height:18px" class="ds-sidebar__item-icon"></i>
+            <span class="ds-sidebar__item-text">Configuración</span>
+          </a>
+        </div>
+        <div style="padding:0.75rem;border-top:1px solid rgba(255,255,255,0.08)">
+          <div style="display:flex;align-items:center;gap:0.75rem;padding:0.5rem 0.5rem;border-radius:8px;cursor:pointer">
+            <div class="ds-avatar ds-avatar--sm" style="background:rgba(176,141,87,0.25);border:1.5px solid rgba(176,141,87,0.35)">
+              <i data-lucide="user" style="width:14px;height:14px;stroke:var(--color-dorado-light)"></i>
+            </div>
+            <div>
+              <span style="font-size:0.78rem;font-weight:600;color:var(--color-blanco);display:block">Administrador</span>
+              <span style="font-size:0.62rem;color:rgba(255,255,255,0.4)">admin@hacienda.co</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar colapsado -->
+    <div style="border-radius:var(--radius-md);overflow:hidden;box-shadow:var(--shadow-lg);flex-shrink:0">
+      <div style="width:68px;height:480px;background:var(--color-verde-bosque-dark);display:flex;flex-direction:column;overflow:hidden;align-items:center">
+        <div style="padding:1.1rem 0;border-bottom:1px solid rgba(255,255,255,0.08);width:100%;display:flex;justify-content:center">
+          <img src="assets/images/logo.png" alt="Logo" style="height:32px;width:32px;object-fit:contain">
+        </div>
+        <div style="flex:1;padding:0.75rem 0.5rem;display:flex;flex-direction:column;gap:4px;width:100%;align-items:center">
+          <a style="width:44px;height:44px;border-radius:10px;background:rgba(176,141,87,0.2);display:flex;align-items:center;justify-content:center;cursor:pointer">
+            <i data-lucide="layout-dashboard" style="width:18px;height:18px;stroke:var(--color-dorado-light)"></i>
+          </a>
+          <a style="width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer">
+            <i data-lucide="calendar" style="width:18px;height:18px;stroke:rgba(255,255,255,0.55)"></i>
+          </a>
+          <a style="width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer">
+            <i data-lucide="home" style="width:18px;height:18px;stroke:rgba(255,255,255,0.55)"></i>
+          </a>
+          <a style="width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer">
+            <i data-lucide="building-2" style="width:18px;height:18px;stroke:rgba(255,255,255,0.55)"></i>
+          </a>
+          <a style="width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer">
+            <i data-lucide="users" style="width:18px;height:18px;stroke:rgba(255,255,255,0.55)"></i>
+          </a>
+          <a style="width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer">
+            <i data-lucide="bar-chart-2" style="width:18px;height:18px;stroke:rgba(255,255,255,0.55)"></i>
+          </a>
+        </div>
+        <div style="padding:0.75rem 0;border-top:1px solid rgba(255,255,255,0.08);display:flex;justify-content:center;width:100%">
+          <div class="ds-avatar ds-avatar--sm" style="background:rgba(176,141,87,0.25);border:1.5px solid rgba(176,141,87,0.35)">
+            <i data-lucide="user" style="width:14px;height:14px;stroke:var(--color-dorado-light)"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<div class="guide-separator"></div>
+
+<!-- ═══════════════════════════════════
+  13 · ICONOGRAFÍA
+════════════════════════════════════ -->
+<section class="guide-section" id="iconos">
+  <div class="guide-section__header">
+    <span class="guide-section__num">13 — ICONOGRAFÍA</span>
+    <h2 class="guide-section__title">Iconos — Lucide React</h2>
+    <p class="guide-section__desc">Estilo lineal consistente. Nunca rellenos. Stroke-width 1.5–2 según contexto.</p>
+  </div>
+
+  <span class="guide-chip">Navegación & acciones</span>
+  <div class="icon-grid" style="margin-top:0.8rem;margin-bottom:1.5rem">
+    <div class="icon-item"><i data-lucide="layout-dashboard" style="width:22px;height:22px"></i>Dashboard</div>
+    <div class="icon-item"><i data-lucide="calendar" style="width:22px;height:22px"></i>Reservas</div>
+    <div class="icon-item"><i data-lucide="home" style="width:22px;height:22px"></i>Hacienda</div>
+    <div class="icon-item"><i data-lucide="building-2" style="width:22px;height:22px"></i>Apartamentos</div>
+    <div class="icon-item"><i data-lucide="users" style="width:22px;height:22px"></i>Huéspedes</div>
+    <div class="icon-item"><i data-lucide="bar-chart-2" style="width:22px;height:22px"></i>Reportes</div>
+    <div class="icon-item"><i data-lucide="settings" style="width:22px;height:22px"></i>Ajustes</div>
+    <div class="icon-item"><i data-lucide="bell" style="width:22px;height:22px"></i>Notif.</div>
+    <div class="icon-item"><i data-lucide="search" style="width:22px;height:22px"></i>Buscar</div>
+    <div class="icon-item"><i data-lucide="filter" style="width:22px;height:22px"></i>Filtrar</div>
+    <div class="icon-item"><i data-lucide="plus" style="width:22px;height:22px"></i>Crear</div>
+    <div class="icon-item"><i data-lucide="edit-3" style="width:22px;height:22px"></i>Editar</div>
+    <div class="icon-item"><i data-lucide="trash-2" style="width:22px;height:22px"></i>Eliminar</div>
+    <div class="icon-item"><i data-lucide="eye" style="width:22px;height:22px"></i>Ver</div>
+    <div class="icon-item"><i data-lucide="download" style="width:22px;height:22px"></i>Exportar</div>
+    <div class="icon-item"><i data-lucide="send" style="width:22px;height:22px"></i>Enviar</div>
+  </div>
+
+  <span class="guide-chip">Turismo & hospitalidad</span>
+  <div class="icon-grid" style="margin-top:0.8rem;margin-bottom:1.5rem">
+    <div class="icon-item"><i data-lucide="tree-pine" style="width:22px;height:22px"></i>Naturaleza</div>
+    <div class="icon-item"><i data-lucide="coffee" style="width:22px;height:22px"></i>Desayuno</div>
+    <div class="icon-item"><i data-lucide="wifi" style="width:22px;height:22px"></i>WiFi</div>
+    <div class="icon-item"><i data-lucide="bed" style="width:22px;height:22px"></i>Habitación</div>
+    <div class="icon-item"><i data-lucide="map-pin" style="width:22px;height:22px"></i>Ubicación</div>
+    <div class="icon-item"><i data-lucide="star" style="width:22px;height:22px"></i>Destacado</div>
+    <div class="icon-item"><i data-lucide="heart" style="width:22px;height:22px"></i>Favorito</div>
+    <div class="icon-item"><i data-lucide="sun" style="width:22px;height:22px"></i>Clima</div>
+    <div class="icon-item"><i data-lucide="moon" style="width:22px;height:22px"></i>Noche</div>
+    <div class="icon-item"><i data-lucide="mountain" style="width:22px;height:22px"></i>Paisaje</div>
+    <div class="icon-item"><i data-lucide="shield" style="width:22px;height:22px"></i>Privacidad</div>
+    <div class="icon-item"><i data-lucide="key" style="width:22px;height:22px"></i>Acceso</div>
+    <div class="icon-item"><i data-lucide="utensils" style="width:22px;height:22px"></i>Cocina</div>
+    <div class="icon-item"><i data-lucide="waves" style="width:22px;height:22px"></i>Piscina</div>
+    <div class="icon-item"><i data-lucide="zap" style="width:22px;height:22px"></i>Actividad</div>
+    <div class="icon-item"><i data-lucide="phone" style="width:22px;height:22px"></i>Contacto</div>
+  </div>
+
+  <span class="guide-chip">Estados & feedback</span>
+  <div class="icon-grid" style="margin-top:0.8rem">
+    <div class="icon-item"><i data-lucide="check-circle" style="width:22px;height:22px;stroke:var(--color-exito)"></i>Confirmado</div>
+    <div class="icon-item"><i data-lucide="clock" style="width:22px;height:22px;stroke:var(--color-advertencia)"></i>Pendiente</div>
+    <div class="icon-item"><i data-lucide="x-circle" style="width:22px;height:22px;stroke:var(--color-error)"></i>Cancelado</div>
+    <div class="icon-item"><i data-lucide="alert-triangle" style="width:22px;height:22px;stroke:var(--color-advertencia)"></i>Alerta</div>
+    <div class="icon-item"><i data-lucide="info" style="width:22px;height:22px;stroke:var(--color-verde-bosque)"></i>Info</div>
+    <div class="icon-item"><i data-lucide="loader" style="width:22px;height:22px;stroke:var(--color-dorado-dark)"></i>Cargando</div>
+    <div class="icon-item"><i data-lucide="trending-up" style="width:22px;height:22px;stroke:var(--color-exito)"></i>Subiendo</div>
+    <div class="icon-item"><i data-lucide="trending-down" style="width:22px;height:22px;stroke:var(--color-error)"></i>Bajando</div>
+  </div>
+</section>
+<div class="guide-separator"></div>
+
+<!-- ═══════════════════════════════════
+  14 · AVATARES, SKELETON, ORNAMENTOS
+════════════════════════════════════ -->
+<section class="guide-section" id="utilidades">
+  <div class="guide-section__header">
+    <span class="guide-section__num">14 — UTILIDADES</span>
+    <h2 class="guide-section__title">Avatares, Skeleton & Ornamentos</h2>
+  </div>
+
+  <span class="guide-chip">Avatares</span>
+  <div class="guide-row" style="align-items:center;margin-top:0.8rem;margin-bottom:2rem">
+    <div class="ds-avatar ds-avatar--sm">MG</div>
+    <div class="ds-avatar ds-avatar--md">CR</div>
+    <div class="ds-avatar ds-avatar--lg">AL</div>
+    <div class="ds-avatar ds-avatar--md" style="background:rgba(176,141,87,0.15);color:var(--color-dorado-dark)">
+      <i data-lucide="user" style="width:18px;height:18px"></i>
+    </div>
+    <div class="ds-avatar ds-avatar--lg" style="background:rgba(176,141,87,0.15);color:var(--color-dorado-dark)">
+      <i data-lucide="user" style="width:24px;height:24px"></i>
+    </div>
+  </div>
+
+  <span class="guide-chip">Skeleton loaders</span>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:1rem;max-width:800px;margin-top:0.8rem;margin-bottom:2rem">
+    <div style="background:var(--color-blanco);border-radius:var(--radius-md);padding:1.2rem;border:1px solid rgba(160,144,112,0.15)">
+      <div class="ds-skeleton" style="height:120px;margin-bottom:0.8rem;border-radius:var(--radius-sm)"></div>
+      <div class="ds-skeleton" style="height:14px;width:70%;margin-bottom:0.5rem"></div>
+      <div class="ds-skeleton" style="height:12px;width:90%"></div>
+    </div>
+    <div style="background:var(--color-blanco);border-radius:var(--radius-md);padding:1.2rem;border:1px solid rgba(160,144,112,0.15);display:flex;gap:0.8rem;align-items:center">
+      <div class="ds-skeleton" style="width:48px;height:48px;border-radius:10px;flex-shrink:0"></div>
+      <div style="flex:1">
+        <div class="ds-skeleton" style="height:12px;width:60%;margin-bottom:0.5rem"></div>
+        <div class="ds-skeleton" style="height:20px;width:40%"></div>
+      </div>
+    </div>
+  </div>
+
+  <span class="guide-chip">Ornamentos decorativos</span>
+  <div style="max-width:500px;margin-top:0.8rem;display:flex;flex-direction:column;gap:1rem">
+    <div class="ds-ornament">
+      <i data-lucide="leaf" style="width:14px;height:14px"></i>
+    </div>
+    <div class="ds-ornament">
+      <span style="font-size:0.62rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase">HACIENDA POTOSÍ</span>
+    </div>
+    <div class="ds-section-divider" style="margin:0"></div>
+  </div>
+</section>
+<div class="guide-separator"></div>
+
+<!-- ═══════════════════════════════════
+  15 · GUÍA DE USO
+════════════════════════════════════ -->
+<section class="guide-section" id="guia">
+  <div class="guide-section__header">
+    <span class="guide-section__num">15 — GUÍA DE USO</span>
+    <h2 class="guide-section__title">Cómo usar el Design System</h2>
+    <p class="guide-section__desc">Instrucciones para integrar los tokens y componentes en cualquier módulo nuevo.</p>
+  </div>
+
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem">
+    <div class="ds-card">
+      <div class="ds-card__header">
+        <div style="display:flex;align-items:center;gap:0.6rem">
+          <div style="width:36px;height:36px;border-radius:8px;background:rgba(47,79,62,0.1);display:flex;align-items:center;justify-content:center">
+            <i data-lucide="file-code" style="width:18px;height:18px;stroke:var(--color-verde-bosque)"></i>
+          </div>
+          <span style="font-weight:600;font-size:0.9rem;color:var(--color-verde-bosque-dark)">1. Importar archivos</span>
+        </div>
+      </div>
+      <div class="ds-card__body">
+        <p class="ds-body-sm" style="margin-bottom:0.8rem">En el <code>&lt;head&gt;</code> de cada módulo, agregar en este orden:</p>
+        <pre style="background:var(--color-verde-bosque-dark);color:rgba(255,255,255,0.85);padding:0.8rem;border-radius:10px;font-size:0.68rem;overflow-x:auto;line-height:1.6">&lt;link rel="stylesheet" href="css/design-tokens.css"&gt;
+&lt;link rel="stylesheet" href="css/design-system.css"&gt;
+&lt;script src=".../lucide.min.js"&gt;&lt;/script&gt;</pre>
+      </div>
+    </div>
+
+    <div class="ds-card">
+      <div class="ds-card__header">
+        <div style="display:flex;align-items:center;gap:0.6rem">
+          <div style="width:36px;height:36px;border-radius:8px;background:rgba(176,141,87,0.12);display:flex;align-items:center;justify-content:center">
+            <i data-lucide="palette" style="width:18px;height:18px;stroke:var(--color-dorado-dark)"></i>
+          </div>
+          <span style="font-weight:600;font-size:0.9rem;color:var(--color-verde-bosque-dark)">2. Usar tokens</span>
+        </div>
+      </div>
+      <div class="ds-card__body">
+        <p class="ds-body-sm" style="margin-bottom:0.8rem">Siempre usar variables CSS en lugar de valores directos:</p>
+        <pre style="background:var(--color-verde-bosque-dark);color:rgba(255,255,255,0.85);padding:0.8rem;border-radius:10px;font-size:0.68rem;overflow-x:auto;line-height:1.6">/* ✅ Correcto */
+color: var(--color-verde-bosque);
+border-radius: var(--radius-md);
+
+/* ❌ Evitar */
+color: #2F4F3E;
+border-radius: 17px;</pre>
+      </div>
+    </div>
+
+    <div class="ds-card">
+      <div class="ds-card__header">
+        <div style="display:flex;align-items:center;gap:0.6rem">
+          <div style="width:36px;height:36px;border-radius:8px;background:rgba(47,79,62,0.1);display:flex;align-items:center;justify-content:center">
+            <i data-lucide="component" style="width:18px;height:18px;stroke:var(--color-verde-bosque)"></i>
+          </div>
+          <span style="font-weight:600;font-size:0.9rem;color:var(--color-verde-bosque-dark)">3. Clases ds-*</span>
+        </div>
+      </div>
+      <div class="ds-card__body">
+        <p class="ds-body-sm" style="margin-bottom:0.8rem">Todos los componentes usan el prefijo <code>ds-</code>:</p>
+        <pre style="background:var(--color-verde-bosque-dark);color:rgba(255,255,255,0.85);padding:0.8rem;border-radius:10px;font-size:0.68rem;overflow-x:auto;line-height:1.6">&lt;button class="ds-btn ds-btn--primary"&gt;
+  Crear reserva
+&lt;/button&gt;
+
+&lt;span class="ds-badge ds-badge--confirmado"&gt;
+  Confirmado
+&lt;/span&gt;</pre>
+      </div>
+    </div>
+
+    <div class="ds-card">
+      <div class="ds-card__header">
+        <div style="display:flex;align-items:center;gap:0.6rem">
+          <div style="width:36px;height:36px;border-radius:8px;background:rgba(176,141,87,0.12);display:flex;align-items:center;justify-content:center">
+            <i data-lucide="smartphone" style="width:18px;height:18px;stroke:var(--color-dorado-dark)"></i>
+          </div>
+          <span style="font-weight:600;font-size:0.9rem;color:var(--color-verde-bosque-dark)">4. Responsive</span>
+        </div>
+      </div>
+      <div class="ds-card__body">
+        <p class="ds-body-sm">Breakpoints integrados:</p>
+        <ul style="font-size:0.75rem;color:var(--color-texto-muted);line-height:2;margin-top:0.4rem;padding-left:1rem">
+          <li><code>≥1100px</code> — Layout completo</li>
+          <li><code>≤1100px</code> — Grid 2 columnas</li>
+          <li><code>≤768px</code> — Sidebar móvil, grids 1 col</li>
+          <li><code>≤480px</code> — Topbar compacto</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- Archivos del sistema -->
+  <div style="margin-top:2rem;background:var(--color-verde-bosque-dark);border-radius:var(--radius-md);padding:1.5rem 2rem">
+    <p style="font-size:0.65rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:var(--color-dorado-light);margin-bottom:1rem">ARCHIVOS DEL DESIGN SYSTEM</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:0.8rem">
+      <div style="display:flex;align-items:center;gap:0.6rem">
+        <i data-lucide="file" style="width:15px;height:15px;stroke:var(--color-dorado-light)"></i>
+        <div>
+          <p style="font-size:0.75rem;font-weight:600;color:var(--color-blanco)">design-tokens.css</p>
+          <p style="font-size:0.62rem;color:rgba(255,255,255,0.45)">Variables · Colores · Tipografía</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.6rem">
+        <i data-lucide="file" style="width:15px;height:15px;stroke:var(--color-dorado-light)"></i>
+        <div>
+          <p style="font-size:0.75rem;font-weight:600;color:var(--color-blanco)">design-system.css</p>
+          <p style="font-size:0.62rem;color:rgba(255,255,255,0.45)">Componentes · Layout · Utils</p>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.6rem">
+        <i data-lucide="file" style="width:15px;height:15px;stroke:var(--color-dorado-light)"></i>
+        <div>
+          <p style="font-size:0.75rem;font-weight:600;color:var(--color-blanco)">design-system.html</p>
+          <p style="font-size:0.62rem;color:rgba(255,255,255,0.45)">Esta guía visual interactiva</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER GUÍA -->
+<footer style="text-align:center;padding:3rem 0 4rem;border-top:1px solid rgba(176,141,87,0.2);margin-top:2rem">
+  <div class="ds-ornament" style="max-width:300px;margin:0 auto 1.5rem">
+    <i data-lucide="leaf" style="width:14px;height:14px"></i>
+  </div>
+  <img src="assets/images/logo.png" alt="Hacienda Potosí" style="height:40px;margin:0 auto 1rem;display:block;opacity:0.7">
+  <p style="font-size:0.72rem;color:var(--color-texto-muted)">Design System v1.0 · Hacienda Potosí & Apartamentos Vacacionales</p>
+  <p style="font-size:0.65rem;color:rgba(122,112,96,0.5);margin-top:0.3rem">Plataforma administrativa · Turismo rural premium · Colombia</p>
+</footer>
+
+</div><!-- /guide-wrap -->
+
+<script>
+// ── Inicializar Lucide Icons ──
+lucide.createIcons();
+
+// ── CALENDARIO INTERACTIVO ──
+(function() {
+  const occupied = [5, 6, 7, 12, 13, 19, 26];
+  const blocked  = [20, 21];
+  let year = 2025, month = 6; // Julio 2025 (0-indexed)
+  let selStart = null, selEnd = null, selecting = false;
+
+  const monthNames = ['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+
+  function renderCalendar() {
+    const monthLabel = document.getElementById('cal-month');
+    const daysEl     = document.getElementById('cal-days');
+    if (!monthLabel || !daysEl) return;
+
+    monthLabel.textContent = monthNames[month].charAt(0).toUpperCase() + monthNames[month].slice(1) + ' ' + year;
+    daysEl.innerHTML = '';
+
+    const firstDay = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+    const today = new Date();
+
+    // Espacios vacíos
+    for (let i = 0; i < firstDay; i++) {
+      const el = document.createElement('div');
+      el.className = 'ds-calendar__day is-empty';
+      daysEl.appendChild(el);
+    }
+
+    for (let d = 1; d <= daysInMonth; d++) {
+      const el = document.createElement('div');
+      el.className = 'ds-calendar__day';
+      el.textContent = d;
+
+      const date = new Date(year, month, d);
+      const isPast = date < new Date(today.getFullYear(), today.getMonth(), today.getDate());
+      const isToday = date.toDateString() === today.toDateString();
+
+      if (isPast)               el.classList.add('is-past');
+      else if (occupied.includes(d)) el.classList.add('is-occupied');
+      else if (blocked.includes(d))  el.classList.add('is-disabled');
+      else                           el.classList.add('is-available');
+
+      if (isToday) el.classList.add('is-today');
+
+      // Selección de rango
+      if (selStart && selEnd) {
+        const cur = new Date(year, month, d);
+        const s   = new Date(year, month, selStart);
+        const e   = new Date(year, month, selEnd);
+        if (d === selStart) el.classList.add('is-sel-start');
+        if (d === selEnd)   el.classList.add('is-sel-end');
+        if (cur > s && cur < e) el.classList.add('is-sel-range');
+      } else if (selStart && d === selStart) {
+        el.classList.add('is-sel-start');
+      }
+
+      el.addEventListener('click', function() {
+        if (el.classList.contains('is-past') || el.classList.contains('is-occupied') || el.classList.contains('is-disabled')) return;
+
+        if (!selecting || selEnd) {
+          selStart = d; selEnd = null; selecting = true;
+          updateDates(null, null);
+        } else {
+          if (d < selStart) { selEnd = selStart; selStart = d; }
+          else { selEnd = d; }
+          selecting = false;
+          updateDates(selStart, selEnd);
+        }
+        renderCalendar();
+        lucide.createIcons();
+      });
+
+      daysEl.appendChild(el);
+    }
+  }
+
+  function pad(n) { return String(n).padStart(2,'0'); }
+
+  function updateDates(start, end) {
+    const llegadaEl  = document.getElementById('cal-llegada');
+    const salidaEl   = document.getElementById('cal-salida');
+    const nochesEl   = document.getElementById('cal-noches');
+    if (!llegadaEl) return;
+
+    if (start) {
+      const d = new Date(year, month, start);
+      llegadaEl.textContent = pad(d.getDate()) + ' ' + monthNames[d.getMonth()].slice(0,3) + ' ' + d.getFullYear();
+    } else {
+      llegadaEl.textContent = '— Seleccionar —';
+    }
+    if (end) {
+      const d = new Date(year, month, end);
+      salidaEl.textContent = pad(d.getDate()) + ' ' + monthNames[d.getMonth()].slice(0,3) + ' ' + d.getFullYear();
+      const noches = end - start;
+      nochesEl.textContent = noches + (noches === 1 ? ' noche seleccionada' : ' noches seleccionadas');
+    } else {
+      salidaEl.textContent = '— Seleccionar —';
+      nochesEl.textContent = '';
+    }
+  }
+
+  document.getElementById('cal-prev')?.addEventListener('click', () => {
+    month--; if (month < 0) { month = 11; year--; }
+    selStart = null; selEnd = null; selecting = false;
+    renderCalendar(); lucide.createIcons();
+  });
+  document.getElementById('cal-next')?.addEventListener('click', () => {
+    month++; if (month > 11) { month = 0; year++; }
+    selStart = null; selEnd = null; selecting = false;
+    renderCalendar(); lucide.createIcons();
+  });
+
+  renderCalendar();
+})();
+
+// ── TABS ──
+document.querySelectorAll('.ds-tabs__tab').forEach(tab => {
+  tab.addEventListener('click', function() {
+    const group   = this.dataset.group;
+    const target  = this.dataset.tab;
+    const container = document.getElementById(group);
+    if (!container) return;
+
+    container.querySelectorAll('.ds-tabs__tab').forEach(t => t.classList.remove('is-active'));
+    container.querySelectorAll('.ds-tabs__panel').forEach(p => p.classList.remove('is-active'));
+
+    this.classList.add('is-active');
+    const panel = document.getElementById(target);
+    if (panel) panel.classList.add('is-active');
+  });
+});
+
+// ── DROPDOWNS ──
+function toggleDropdown(menuId) {
+  const menu = document.getElementById(menuId);
+  if (!menu) return;
+  const isOpen = menu.classList.contains('is-open');
+  // Cerrar todos
+  document.querySelectorAll('.ds-dropdown__menu').forEach(m => m.classList.remove('is-open'));
+  if (!isOpen) menu.classList.add('is-open');
+}
+// Cerrar al click fuera
+document.addEventListener('click', function(e) {
+  if (!e.target.closest('.ds-dropdown')) {
+    document.querySelectorAll('.ds-dropdown__menu').forEach(m => m.classList.remove('is-open'));
+  }
+});
+
+// ── CERRAR MODAL AL CLICK EN BACKDROP ──
+document.querySelectorAll('.ds-modal-backdrop').forEach(backdrop => {
+  backdrop.addEventListener('click', function(e) {
+    if (e.target === this) this.classList.remove('is-open');
+  });
+});
+
+// ── RE-RENDER ICONS AFTER DYNAMIC CONTENT ──
+lucide.createIcons();
+</script>
+</body>
+</html>

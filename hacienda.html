@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hacienda Potosí | Naturaleza y Descanso</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/hacienda.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="hacienda-page">
+    <div class="page-bg">
+        <div class="page-bg__glow"></div>
+        <div class="page-bg__leaf page-bg__leaf--left"></div>
+        <div class="page-bg__leaf page-bg__leaf--right"></div>
+    </div>
+
+    <!-- Header -->
+    <header class="header header--scrolled">
+        <nav class="nav">
+            <a href="index.html" class="nav__logo">
+                <img src="assets/images/logo.png" alt="Hacienda Potosí" class="nav__logo-img">
+            </a>
+            <ul class="nav__links">
+                <li><a href="index.html" class="nav__link">INICIO</a></li>
+                <li><a href="hacienda.html" class="nav__link nav__link--active">HACIENDA</a></li>
+                <li><a href="apartamentos.html" class="nav__link">APARTAMENTOS</a></li>
+                <li><a href="#experiencias" class="nav__link">EXPERIENCIAS</a></li>
+                <li><a href="#galeria" class="nav__link">GALERÍA</a></li>
+                <li><a href="#nosotros" class="nav__link">NOSOTROS</a></li>
+                <li><a href="#contacto" class="nav__link">CONTACTO</a></li>
+            </ul>
+            <a href="reservas.html" class="nav__btn">
+                <span>RESERVAR AHORA</span>
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                    <line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/>
+                    <line x1="3" y1="10" x2="21" y2="10"/>
+                </svg>
+            </a>
+            <button class="nav__hamburger" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+        </nav>
+    </header>
+
+    <!-- Hero Gallery -->
+    <section class="hac-hero">
+        <div class="hac-hero__gallery">
+            <!-- Left: Main large image -->
+            <div class="hac-hero__main">
+                <img src="assets/images/hacienda-hero.jpg" alt="Hacienda Potosí - Vista principal de la finca">
+                <div class="hac-hero__main-overlay"></div>
+                <div class="hac-hero__main-text">
+                    <h1 class="hac-hero__title">Hacienda Potosí</h1>
+                    <p class="hac-hero__subtitle">Un refugio de privacidad & naturaleza en el corazón del Quindío</p>
+                </div>
+            </div>
+            <!-- Right: 2x2 grid -->
+            <div class="hac-hero__right">
+                <div class="hac-hero__thumb">
+                    <img src="assets/images/hero-bg.jpg" alt="Paisaje cafetero">
+                </div>
+                <div class="hac-hero__thumb">
+                    <img src="assets/images/apartamento-hero.jpg" alt="Interior hacienda">
+                </div>
+                <div class="hac-hero__thumb hac-hero__thumb--wide">
+                    <img src="assets/images/imagen de noche editada.png" alt="Vista interior sala">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section class="hac-content">
+        <div class="hac-content__grid">
+            <!-- Left: Description -->
+            <div class="hac-content__left">
+                <div class="hac-content__badge">
+                    <span class="hac-content__badge-pill">VILLA RODAS, QUIMBAYA, QUINDÍO</span>
+                    <div class="hac-content__stars">★★★★★</div>
+                </div>
+                <h2 class="hac-content__title">Un Refugio Privado en el Corazón del Paisaje Cafetero</h2>
+                <p class="hac-content__text">Hacienda Potosí es un alojamiento rural diseñado para quienes buscan desconectarse de la rutina y disfrutar de la naturaleza en un entorno privado y tranquilo.</p>
+                <p class="hac-content__text">La finca ofrece espacios amplios para grupos familiares, vistas panorámicas al paisaje cafetero, senderos naturales, zonas de descanso y actividades al aire libre, convirtiéndose en una experiencia ideal para compartir en familia o con amigos.</p>
+
+
+            </div>
+
+            <!-- Right: Booking Card -->
+            <div class="hac-content__right">
+                <div class="hac-booking">
+                    <div class="hac-booking__header">
+                        <div>
+                            <span class="hac-booking__label">RESERVA COMPLETA</span>
+                            <div class="hac-booking__price">Finca Privada</div>
+                        </div>
+                        <div class="hac-booking__stars">★★★★★</div>
+                    </div>
+                    <div class="hac-booking__fields">
+                        <div class="hac-booking__field">
+                            <label>LLEGADA</label>
+                            <input type="date" placeholder="Fecha de entrada">
+                        </div>
+                        <div class="hac-booking__field">
+                            <label>SALIDA</label>
+                            <input type="date" placeholder="Fecha de salida">
+                        </div>
+                    </div>
+                    <div class="hac-booking__field hac-booking__field--full">
+                        <label>HUÉSPEDES</label>
+                        <select>
+                            <option>Seleccionar cantidad </option>
+                            <option>1 </option>
+                            <option>2 </option>
+                            <option>3 </option>
+                            <option>4 </option>
+                            <option>5 </option>
+                            <option>6 </option>
+                            <option>7 </option>
+                            <option>8 </option>
+                            <option>9 </option>
+                            <option>10 </option>
+                        </select>
+                    </div>
+                    <button class="hac-booking__btn" onclick="window.location.href='reservas.html'">Consultar disponibilidad</button>
+                    <div class="hac-booking__summary">
+                        <div class="hac-booking__line"><span>Modalidad</span><span>Finca completa</span></div>
+                        <div class="hac-booking__line"><span>Capacidad máxima</span><span>14 personas</span></div>
+                        <div class="hac-booking__line"><span>Incluye</span><span>Desayuno + Servicios</span></div>
+                    </div>
+                    <a href="reservas.html" class="hac-booking__reserve">
+                        <span>Reserva Protegida</span>
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Finca Completa: Highlights Banner -->
+    <section class="hac-highlights">
+        <div class="hac-highlights__inner">
+            <div class="hac-highlight">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <div><strong>Finca Completa</strong><span>Uso exclusivo</span></div>
+            </div>
+            <div class="hac-highlight__divider"></div>
+            <div class="hac-highlight">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+                <div><strong>14 Personas</strong><span>Capacidad máxima</span></div>
+            </div>
+            <div class="hac-highlight__divider"></div>
+            <div class="hac-highlight">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <div><strong>5 Habitaciones</strong><span>Privacidad para grupos</span></div>
+            </div>
+            <div class="hac-highlight__divider"></div>
+            <div class="hac-highlight">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+                <div><strong>Desayuno</strong><span>Incluido cada mañana</span></div>
+            </div>
+            <div class="hac-highlight__divider"></div>
+            <div class="hac-highlight">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                <div><strong>Cocina Equipada</strong><span>Alojamiento completo</span></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Incluye + Diferenciadores -->
+    <section class="hac-includes">
+        <div class="hac-includes__inner">
+            <div class="hac-includes__col">
+                <span class="hac-includes__label">— INCLUYE —</span>
+                <h3 class="hac-includes__title">Todo lo que necesitas,<br><em>ya está aquí</em></h3>
+                <div class="hac-includes__list">
+                    <div class="hac-includes__item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Alojamiento completo de la finca</span></div>
+                    <div class="hac-includes__item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Desayuno para todos los huéspedes</span></div>
+                    <div class="hac-includes__item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Cocina totalmente equipada</span></div>
+                    <div class="hac-includes__item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Toallas y amenidades básicas</span></div>
+                    <div class="hac-includes__item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Internet WiFi en toda la propiedad</span></div>
+                    <div class="hac-includes__item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Piscina tipo tanque</span></div>
+                    <div class="hac-includes__item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Sala de hamacas</span></div>
+                    <div class="hac-includes__item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Zona para asados</span></div>
+                    <div class="hac-includes__item"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg><span>Mesa de ping pong y juegos de mesa</span></div>
+                </div>
+                <div class="hac-includes__optional">
+                    <span class="hac-includes__opt-label">OPCIONAL</span>
+                    <p>Transporte típico de la región</p>
+                </div>
+            </div>
+            <div class="hac-includes__col">
+                <span class="hac-includes__label">— LO QUE NOS HACE ÚNICOS —</span>
+                <h3 class="hac-includes__title">Diferenciadores<br><em>de la experiencia</em></h3>
+                <div class="hac-includes__tags">
+                    <span class="hac-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/></svg>Aire puro</span>
+                    <span class="hac-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>Privacidad total</span>
+                    <span class="hac-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/></svg>Nacimiento de aguas</span>
+                    <span class="hac-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Arquitectura colonial</span>
+                    <span class="hac-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>Paisajismo cafetero</span>
+                    <span class="hac-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>Vista al Nevado</span>
+                    <span class="hac-tag"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Ideal para familias</span>
+                </div>
+                <div class="hac-includes__map">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3975.5!2d-75.890633!3d4.624948!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zNMKwMzcnMjkuOCJOIDc1wrA1MycyNi4zIlc!5e0!3m2!1ses!2sco!4v1700000000000!5m2!1ses!2sco" width="100%" height="200" style="border:0;border-radius:14px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                    <p class="hac-includes__address"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>Villa Rodas, Quimbaya, Quindío</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experiencias y Actividades -->
+    <section id="experiencias" class="hac-activities">
+        <div class="hac-activities__header">
+            <span class="hac-activities__label">— VIVE LA HACIENDA —</span>
+            <h3 class="hac-activities__title">Experiencias & Actividades</h3>
+            <p class="hac-activities__subtitle">Cada rincón de Hacienda Potosí tiene algo especial que ofrecerte</p>
+        </div>
+        <div class="hac-activities__grid">
+            <div class="hac-activity-card">
+                <div class="hac-activity-card__img">
+                    <img src="assets/images/exp-cabalgatas.png" alt="Cabalgatas">
+                    <div class="hac-activity-card__img-overlay"></div>
+                </div>
+                <div class="hac-activity-card__body">
+                    <div class="hac-activity-card__icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                    </div>
+                    <h4>Cabalgatas</h4>
+                    <p>Recorre los paisajes rurales del Quindío a caballo. Una experiencia auténtica por senderos y cafetales.</p>
+                </div>
+            </div>
+            <div class="hac-activity-card">
+                <div class="hac-activity-card__img">
+                    <img src="assets/images/exp-naturaleza.png" alt="Senderismo">
+                    <div class="hac-activity-card__img-overlay"></div>
+                </div>
+                <div class="hac-activity-card__body">
+                    <div class="hac-activity-card__icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    </div>
+                    <h4>Senderismo</h4>
+                    <p>Caminatas por senderos naturales, nacimientos de agua y quebradas. Naturaleza pura a cada paso.</p>
+                </div>
+            </div>
+            <div class="hac-activity-card">
+                <div class="hac-activity-card__img">
+                    <img src="assets/images/avistamiento.jpg" alt="Avistamiento de aves">
+                    <div class="hac-activity-card__img-overlay"></div>
+                </div>
+                <div class="hac-activity-card__body">
+                    <div class="hac-activity-card__icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+                    </div>
+                    <h4>Avistamiento de Aves</h4>
+                    <p>Observa aves nativas en su hábitat natural. El entorno cafetero es hogar de especies únicas.</p>
+                </div>
+            </div>
+            <div class="hac-activity-card">
+                <div class="hac-activity-card__img">
+                    <img src="assets/images/imagen de noche editada.png" alt="Mirador de estrellas">
+                    <div class="hac-activity-card__img-overlay"></div>
+                </div>
+                <div class="hac-activity-card__body">
+                    <div class="hac-activity-card__icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+                    </div>
+                    <h4>Mirador de Estrellas</h4>
+                    <p>Noches despejadas con cielo abierto y vista privilegiada al Nevado. Una experiencia única e irrepetible.</p>
+                </div>
+            </div>
+            <div class="hac-activity-card">
+                <div class="hac-activity-card__img">
+                    <img src="assets/images/hero-bg.jpg" alt="Zonas de hamacas">
+                    <div class="hac-activity-card__img-overlay"></div>
+                </div>
+                <div class="hac-activity-card__body">
+                    <div class="hac-activity-card__icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                    </div>
+                    <h4>Zonas de Hamacas</h4>
+                    <p>Relájate en nuestra sala de hamacas con vistas al paisaje. El descanso perfecto rodeado de naturaleza.</p>
+                </div>
+            </div>
+            <div class="hac-activity-card">
+                <div class="hac-activity-card__img">
+                    <img src="assets/images/hacienda-hero.jpg" alt="Juegos y recreación">
+                    <div class="hac-activity-card__img-overlay"></div>
+                </div>
+                <div class="hac-activity-card__body">
+                    <div class="hac-activity-card__icon">
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                    </div>
+                    <h4>Ping Pong & Juegos</h4>
+                    <p>Mesa de ping pong y juegos de mesa para toda la familia. Diversión garantizada para grandes y chicos.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galería -->
+    <section id="galeria" class="hac-galeria">
+        <div class="hac-galeria__header">
+            <span>GALERÍA</span>
+            <h3>Momentos que inspiran</h3>
+        </div>
+        <div class="hac-galeria__grid">
+            <div class="hac-galeria__item"><img src="assets/images/hacienda-hero.jpg" alt="Vista principal Hacienda"></div>
+            <div class="hac-galeria__item"><img src="assets/images/hero-bg.jpg" alt="Paisaje cafetero"></div>
+            <div class="hac-galeria__item"><img src="assets/images/exp-naturaleza.png" alt="Senderos naturales"></div>
+            <div class="hac-galeria__item"><img src="assets/images/exp-cabalgatas.png" alt="Cabalgatas"></div>
+            <div class="hac-galeria__item"><img src="assets/images/apartamento-hero.jpg" alt="Interior"></div>
+            <div class="hac-galeria__item"><img src="assets/images/imagen de noche editada.png" alt="Vista nocturna"></div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contacto" class="footer">
+        <div class="footer__content">
+            <div class="footer__brand">
+                <img src="assets/images/logo.png" alt="Hacienda Potosí" class="footer__logo">
+                <p class="footer__brand-text">Naturaleza y descanso en el corazón del paisaje cafetero. Una experiencia ideal para compartir en familia o con amigos.</p>
+                <div class="footer__social">
+                    <a href="#" aria-label="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></a>
+                    <a href="#" aria-label="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+                    <a href="#" aria-label="WhatsApp"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></a>
+                </div>
+            </div>
+            <div class="footer__column">
+                <h4 class="footer__column-title">NAVEGACIÓN</h4>
+                <ul><li><a href="index.html">Inicio</a></li><li><a href="hacienda.html">Hacienda</a></li><li><a href="apartamentos.html">Apartamentos</a></li><li><a href="#">Experiencias</a></li><li><a href="#">Galería</a></li><li><a href="#">Nosotros</a></li><li><a href="#">Contacto</a></li></ul>
+            </div>
+            <div class="footer__column">
+                <h4 class="footer__column-title">EXPERIENCIAS</h4>
+                <ul><li><a href="#">Cabalgatas</a></li><li><a href="#">Senderismo</a></li><li><a href="#">Avistamiento de aves</a></li><li><a href="#">Descanso</a></li><li><a href="#">Observación de estrellas</a></li></ul>
+            </div>
+            <div class="footer__column">
+                <h4 class="footer__column-title">CONTACTO</h4>
+                <ul class="footer__contact-list">
+                    <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg><span>+57 300 123 4567</span></li>
+                    <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg><span>reservas@haciendapotosi.com</span></li>
+                    <li><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg><span>Villa Rodas, Quimbaya, Quindío</span></li>
+                </ul>
+                <a href="reservas.html" class="footer__reservar-btn"><span>RESERVAR AHORA</span><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+            </div>
+        </div>
+        <div class="footer__bottom"><p>© 2025 Hacienda Potosí. Todos los derechos reservados.</p><div class="footer__legal"><a href="#">Política de privacidad</a><span>|</span><a href="#">Términos y condiciones</a></div></div>
+    </footer>
+    <script src="js/main.js"></script>
+</body>
+</html>
